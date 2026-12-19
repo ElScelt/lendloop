@@ -260,3 +260,9 @@ Store the signed message data when the loan changes. Rebuilding it at delivery t
 notify the wrong person after an approval. Check that the loan and both people still exist
 before sending. Fail old pending rows without snapshots explicitly because the original
 names and message cannot be recovered reliably. Existing completed rows remain valid.
+
+## 2026-12-19 - Page overdue reads in the HTTP action
+
+Follow Convex cursors even when a whole page has already received reminders. Keeping the
+loop in the action preserves the signed n8n request and response. For larger deployments,
+move the cursor to the workflow so each HTTP response also has a size bound.

@@ -4,8 +4,8 @@ import { internalMutation, internalQuery } from "./_generated/server";
 import { listLoansToRemind, recordReminder } from "./model/reminders";
 
 export const listOverdue = internalQuery({
-  args: { today: v.string() },
-  handler: (ctx, { today }) => listLoansToRemind(ctx, today),
+  args: { today: v.string(), cursor: v.union(v.null(), v.string()) },
+  handler: (ctx, { today, cursor }) => listLoansToRemind(ctx, today, cursor),
 });
 
 export const record = internalMutation({

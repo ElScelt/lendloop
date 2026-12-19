@@ -1,3 +1,4 @@
+// Signed HTTP requests and reminder write-backs.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { api } from "../_generated/api";
 import type { Id } from "../_generated/dataModel";
@@ -49,6 +50,34 @@ async function setupOverdueLoan(t: TestBackend) {
 }
 
 describe("POST /n8n/overdue-loans", () => {
+  it("continues past a full page of already reminded loans", async () => {
+    const t = setupBackend();
+    const { loanId } = await setupOverdueLoan(t);
+    await t.run(async (ctx) => {
+      const first = await ctx.db.get("loans", loanId);
+      if (!first) throw new Error("Missing test loan");
+      const { toolId, toolName, toolCategory, lenderId, borrowerId, startDate, endDate, status } = first;
+      for (let index = 0; index < 100; index++) {
+        const id = await ctx.db.insert("loans", {
+          toolId,
+          toolName,
+          toolCategory,
+          lenderId,
+          borrowerId,
+          startDate,
+          endDate,
+          status,
+        });
+        await ctx.db.insert("reminders", { loanId: id, reminderKey: `${id}:${TODAY}`, sentAt: NOW });
+      }
+      await ctx.db.patch("loans", loanId, { endDate: "2026-12-18" });
+    });
+
+    const response = await signedPost(t, HTTP_PATHS.overdueLoans, {});
+
+    expect((await response.json()).loans).toEqual([expect.objectContaining({ loanId })]);
+  });
+
   it("returns overdue loans with only the fields a reminder needs", async () => {
     const t = setupBackend();
     const { loanId, reminderKey } = await setupOverdueLoan(t);

@@ -4,7 +4,7 @@ import { internal } from "./_generated/api";
 import { httpAction } from "./_generated/server";
 import { HTTP_PATHS } from "./model/constants";
 import { dayFromTimestamp } from "./model/dates";
-import type { ReminderResult } from "./model/reminders";
+import type { ReminderResult, listLoansToRemind } from "./model/reminders";
 import { jsonResponse, parseJsonObject, readSignedBody } from "./model/signedRequests";
 
 const STATUS_BY_RESULT: Record<ReminderResult, number> = {
@@ -19,7 +19,14 @@ const overdueLoans = httpAction(async (ctx, request) => {
   if (signed.response) return signed.response;
 
   const today = dayFromTimestamp(Date.now());
-  const loans = await ctx.runQuery(internal.reminders.listOverdue, { today });
+  type Page = Awaited<ReturnType<typeof listLoansToRemind>>;
+  const loans: Page["loans"] = [];
+  let cursor: string | null = null;
+  do {
+    const page: Page = await ctx.runQuery(internal.reminders.listOverdue, { today, cursor });
+    loans.push(...page.loans);
+    cursor = page.nextCursor;
+  } while (cursor !== null);
   return jsonResponse(200, { today, loans });
 });
 

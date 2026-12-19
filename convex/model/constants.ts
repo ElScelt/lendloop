@@ -36,7 +36,7 @@ export const NOTIFICATION_RETRY = {
   requestTimeoutMs: 10_000,
 } as const;
 
-/** How many overdue loans one n8n run receives at most. */
+/** Overdue records read in each Convex query. */
 export const OVERDUE_BATCH_LIMIT = 100;
 
 export const ENV = {

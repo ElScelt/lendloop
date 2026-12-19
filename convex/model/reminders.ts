@@ -12,18 +12,18 @@ export function reminderKeyFor(loanId: string, day: string): string {
 }
 
 /** Overdue loans that have not had a reminder today, with only what the message needs. */
-export async function listLoansToRemind(ctx: Pick<QueryCtx, "db">, today: string) {
+export async function listLoansToRemind(ctx: Pick<QueryCtx, "db">, today: string, cursor: string | null) {
   const overdue = await ctx.db
     .query("loans")
     .withIndex("by_status_end", (q) => q.eq("status", "approved").lt("endDate", today))
-    .take(OVERDUE_BATCH_LIMIT);
+    .paginate({ cursor, numItems: OVERDUE_BATCH_LIMIT });
   const toRemind = [];
-  for (const loan of overdue) {
+  for (const loan of overdue.page) {
     const reminderKey = reminderKeyFor(loan._id, today);
     if (await findReminder(ctx, reminderKey)) continue;
     toRemind.push(await toReminderItem(ctx, loan, reminderKey, today));
   }
-  return toRemind;
+  return { loans: toRemind, nextCursor: overdue.isDone ? null : overdue.continueCursor };
 }
 
 export async function recordReminder(
