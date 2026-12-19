@@ -4,7 +4,7 @@ import type { Doc, Id } from "../_generated/dataModel";
 import type { MutationCtx } from "../_generated/server";
 import { findOverlappingLoan } from "./availability";
 import { LIST_LIMIT } from "./constants";
-import type { DayRange } from "./dates";
+import { dayFromTimestamp, type DayRange } from "./dates";
 import { canChangeStatus, checkLoanDates } from "./loanRules";
 import { queueLoanNotification } from "./notifications";
 import { requireTool } from "./tools";
@@ -77,8 +77,14 @@ export async function changeLoanStatus(
 export async function applyStatusChange(ctx: MutationCtx, loan: Doc<"loans">, to: LoanChange) {
   if (loan.status === to) return;
   if (!canChangeStatus(loan.status, to)) throw new ConvexError(WHY_NOT_ALLOWED[loan.status]);
-  if (to === "approved" && (await findOverlappingLoan(ctx, loan.toolId, loan))) {
-    throw new ConvexError("These dates overlap a loan you already approved for this tool.");
+  if (to === "approved") {
+    await requireTool(ctx, loan.toolId);
+    if (loan.endDate < dayFromTimestamp(Date.now())) {
+      throw new ConvexError("This borrowing period has ended. Ask for a new request.");
+    }
+    if (await findOverlappingLoan(ctx, loan.toolId, loan)) {
+      throw new ConvexError("These dates overlap a loan you already approved for this tool.");
+    }
   }
   await ctx.db.patch("loans", loan._id, { status: to });
   await queueLoanNotification(ctx, loan._id, to);

@@ -1,3 +1,4 @@
+// Borrowing permissions, transitions and approval boundaries.
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { api } from "../_generated/api";
 import {
@@ -187,5 +188,37 @@ describe("loan lists", () => {
 
     expect(await admin.as.query(api.admin.listAllLoans, {})).toHaveLength(1);
     await expect(jaan.as.query(api.admin.listAllLoans, {})).rejects.toThrow(/admin/i);
+  });
+});
+
+describe("approval eligibility", () => {
+  it("rejects approval after the requested end date", async () => {
+    const t = setupBackend();
+    const { mari, loanId } = await setupRequest(t);
+
+    vi.setSystemTime(Date.UTC(2026, 11, 22));
+
+    await expect(mari.as.mutation(api.loans.approve, { loanId })).rejects.toThrow(/ended/);
+    expect(await statusOf(t, loanId)).toBe("requested");
+  });
+
+  it("allows approval on the last day", async () => {
+    const t = setupBackend();
+    const { mari, loanId } = await setupRequest(t);
+
+    vi.setSystemTime(Date.UTC(2026, 11, 21, 23, 59));
+    await mari.as.mutation(api.loans.approve, { loanId });
+
+    expect(await statusOf(t, loanId)).toBe("approved");
+  });
+
+  it("rejects a pending request left behind after listing removal", async () => {
+    const t = setupBackend();
+    const { mari, loanId, toolId } = await setupRequest(t);
+
+    await t.run((ctx) => ctx.db.delete("tools", toolId));
+
+    await expect(mari.as.mutation(api.loans.approve, { loanId })).rejects.toThrow(/no longer listed/);
+    expect(await statusOf(t, loanId)).toBe("requested");
   });
 });
