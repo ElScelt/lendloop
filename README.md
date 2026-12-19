@@ -9,9 +9,9 @@ borrow them for a date range, and get automatic notifications and overdue remind
 | ---------------------------------------- | --------------------------------------------- | ------------------------------------ | ------------------------------------------------- |
 | ![Landing](docs/screenshots/landing.png) | ![Borrow](docs/screenshots/borrow-dialog.png) | ![Admin](docs/screenshots/admin.png) | ![Incoming](docs/screenshots/incoming-mobile.png) |
 
-The look is a colour-coded tool catalogue: each category has one flat colour, used the same way on
-every screen. The references and the reason for each design choice are in
-[docs/DECISIONS.md](docs/DECISIONS.md).
+The illustrated catalogue uses a local drawing and matching tool icons. The screenshots use
+synthetic data. See the [before and after gallery](docs/design-audits/2026-12-19-full-app/gallery.md),
+[design audit](docs/design-audits/2026-12-19-full-app/report.md) and [design decisions](docs/DECISIONS.md).
 
 ## What it does
 

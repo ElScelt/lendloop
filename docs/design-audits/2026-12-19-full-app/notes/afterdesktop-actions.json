@@ -1,0 +1,58 @@
+{
+  "tools-add-pending": {
+    "disabled": true,
+    "summary": "{\"section\":\"summary\",\"page\":\"/tools\",\"w\":1280,\"h\":900,\"dpr\":1,\"lang\":\"en\",\"overflowX\":false,\"touch\":0,\"scanned\":361,\"distinct\":{\"fontSizes\":6,\"families\":1,\"weights\":3,\"textColors\":6,\"bgColors\":13,\"radii\":3,\"shadows\":2,\"spacing\":13,\"tokens\":68},\"contrast\":{\"solid\":100,\"gradient\":0,\"unknown\":0,\"failing\":0},\"targets\":{\"interactive\":33,\"under24\":2,\"under44\":0},\"semantics\":{\"h1\":1,\"skips\":0,\"unnamed\":2,\"imgNoAlt\":0,\"landmarks\":3}}"
+  },
+  "tools-add-retry": {
+    "disabled": false,
+    "summary": "{\"section\":\"summary\",\"page\":\"/tools\",\"w\":1280,\"h\":900,\"dpr\":1,\"lang\":\"en\",\"overflowX\":false,\"touch\":0,\"scanned\":359,\"distinct\":{\"fontSizes\":6,\"families\":1,\"weights\":3,\"textColors\":7,\"bgColors\":13,\"radii\":3,\"shadows\":2,\"spacing\":13,\"tokens\":68},\"contrast\":{\"solid\":101,\"gradient\":0,\"unknown\":0,\"failing\":0},\"targets\":{\"interactive\":33,\"under24\":2,\"under44\":0},\"semantics\":{\"h1\":1,\"skips\":0,\"unnamed\":2,\"imgNoAlt\":0,\"landmarks\":3}}"
+  },
+  "my-listings-update-pending": {
+    "disabled": true,
+    "summary": "{\"section\":\"summary\",\"page\":\"/my-listings\",\"w\":1280,\"h\":900,\"dpr\":1,\"lang\":\"en\",\"overflowX\":false,\"touch\":0,\"scanned\":264,\"distinct\":{\"fontSizes\":6,\"families\":1,\"weights\":3,\"textColors\":6,\"bgColors\":6,\"radii\":2,\"shadows\":2,\"spacing\":13,\"tokens\":68},\"contrast\":{\"solid\":51,\"gradient\":0,\"unknown\":0,\"failing\":0},\"targets\":{\"interactive\":23,\"under24\":2,\"under44\":1},\"semantics\":{\"h1\":1,\"skips\":0,\"unnamed\":2,\"imgNoAlt\":0,\"landmarks\":3}}"
+  },
+  "my-listings-update-retry": {
+    "disabled": false,
+    "summary": "{\"section\":\"summary\",\"page\":\"/my-listings\",\"w\":1280,\"h\":900,\"dpr\":1,\"lang\":\"en\",\"overflowX\":false,\"touch\":0,\"scanned\":262,\"distinct\":{\"fontSizes\":6,\"families\":1,\"weights\":3,\"textColors\":7,\"bgColors\":7,\"radii\":2,\"shadows\":2,\"spacing\":13,\"tokens\":68},\"contrast\":{\"solid\":52,\"gradient\":0,\"unknown\":0,\"failing\":0},\"targets\":{\"interactive\":23,\"under24\":2,\"under44\":1},\"semantics\":{\"h1\":1,\"skips\":0,\"unnamed\":2,\"imgNoAlt\":0,\"landmarks\":3}}"
+  },
+  "admin-trust-pending": {
+    "disabled": true,
+    "summary": "{\"section\":\"summary\",\"page\":\"/admin\",\"w\":1280,\"h\":900,\"dpr\":1,\"lang\":\"en\",\"overflowX\":false,\"touch\":0,\"scanned\":492,\"distinct\":{\"fontSizes\":5,\"families\":2,\"weights\":3,\"textColors\":7,\"bgColors\":8,\"radii\":3,\"shadows\":1,\"spacing\":12,\"tokens\":68},\"contrast\":{\"solid\":106,\"gradient\":0,\"unknown\":0,\"failing\":0},\"targets\":{\"interactive\":18,\"under24\":0,\"under44\":4},\"semantics\":{\"h1\":1,\"skips\":0,\"unnamed\":0,\"imgNoAlt\":0,\"landmarks\":3}}"
+  },
+  "admin-trust-retry": {
+    "disabled": false,
+    "summary": "{\"section\":\"summary\",\"page\":\"/admin\",\"w\":1280,\"h\":900,\"dpr\":1,\"lang\":\"en\",\"overflowX\":false,\"touch\":0,\"scanned\":507,\"distinct\":{\"fontSizes\":5,\"families\":2,\"weights\":3,\"textColors\":7,\"bgColors\":9,\"radii\":3,\"shadows\":2,\"spacing\":12,\"tokens\":68},\"contrast\":{\"solid\":108,\"gradient\":0,\"unknown\":0,\"failing\":0},\"targets\":{\"interactive\":20,\"under24\":0,\"under44\":4},\"semantics\":{\"h1\":1,\"skips\":0,\"unnamed\":0,\"imgNoAlt\":0,\"landmarks\":3}}"
+  },
+  "my-requests-cancel-pending": {
+    "disabled": true,
+    "summary": "{\"section\":\"summary\",\"page\":\"/my-requests\",\"w\":1280,\"h\":900,\"dpr\":1,\"lang\":\"en\",\"overflowX\":false,\"touch\":0,\"scanned\":256,\"distinct\":{\"fontSizes\":5,\"families\":2,\"weights\":3,\"textColors\":7,\"bgColors\":6,\"radii\":2,\"shadows\":1,\"spacing\":12,\"tokens\":68},\"contrast\":{\"solid\":46,\"gradient\":0,\"unknown\":0,\"failing\":0},\"targets\":{\"interactive\":7,\"under24\":0,\"under44\":0},\"semantics\":{\"h1\":1,\"skips\":0,\"unnamed\":0,\"imgNoAlt\":0,\"landmarks\":3}}"
+  },
+  "my-requests-cancel-retry": {
+    "disabled": false,
+    "summary": "{\"section\":\"summary\",\"page\":\"/my-requests\",\"w\":1280,\"h\":900,\"dpr\":1,\"lang\":\"en\",\"overflowX\":false,\"touch\":0,\"scanned\":269,\"distinct\":{\"fontSizes\":5,\"families\":2,\"weights\":3,\"textColors\":7,\"bgColors\":8,\"radii\":2,\"shadows\":2,\"spacing\":12,\"tokens\":68},\"contrast\":{\"solid\":48,\"gradient\":0,\"unknown\":0,\"failing\":0},\"targets\":{\"interactive\":9,\"under24\":0,\"under44\":0},\"semantics\":{\"h1\":1,\"skips\":0,\"unnamed\":0,\"imgNoAlt\":0,\"landmarks\":3}}"
+  },
+  "incoming-approve-pending": {
+    "disabled": true,
+    "summary": "{\"section\":\"summary\",\"page\":\"/incoming\",\"w\":1280,\"h\":900,\"dpr\":1,\"lang\":\"en\",\"overflowX\":false,\"touch\":0,\"scanned\":260,\"distinct\":{\"fontSizes\":5,\"families\":2,\"weights\":3,\"textColors\":7,\"bgColors\":7,\"radii\":2,\"shadows\":1,\"spacing\":12,\"tokens\":68},\"contrast\":{\"solid\":48,\"gradient\":0,\"unknown\":0,\"failing\":0},\"targets\":{\"interactive\":10,\"under24\":0,\"under44\":0},\"semantics\":{\"h1\":1,\"skips\":0,\"unnamed\":0,\"imgNoAlt\":0,\"landmarks\":3}}"
+  },
+  "incoming-approve-retry": {
+    "disabled": false,
+    "summary": "{\"section\":\"summary\",\"page\":\"/incoming\",\"w\":1280,\"h\":900,\"dpr\":1,\"lang\":\"en\",\"overflowX\":false,\"touch\":0,\"scanned\":273,\"distinct\":{\"fontSizes\":5,\"families\":2,\"weights\":3,\"textColors\":7,\"bgColors\":8,\"radii\":2,\"shadows\":2,\"spacing\":12,\"tokens\":68},\"contrast\":{\"solid\":50,\"gradient\":0,\"unknown\":0,\"failing\":0},\"targets\":{\"interactive\":12,\"under24\":0,\"under44\":0},\"semantics\":{\"h1\":1,\"skips\":0,\"unnamed\":0,\"imgNoAlt\":0,\"landmarks\":3}}"
+  },
+  "incoming-decline-pending": {
+    "disabled": true,
+    "summary": "{\"section\":\"summary\",\"page\":\"/incoming\",\"w\":1280,\"h\":900,\"dpr\":1,\"lang\":\"en\",\"overflowX\":false,\"touch\":0,\"scanned\":260,\"distinct\":{\"fontSizes\":5,\"families\":2,\"weights\":3,\"textColors\":7,\"bgColors\":7,\"radii\":2,\"shadows\":1,\"spacing\":12,\"tokens\":68},\"contrast\":{\"solid\":48,\"gradient\":0,\"unknown\":0,\"failing\":0},\"targets\":{\"interactive\":10,\"under24\":0,\"under44\":0},\"semantics\":{\"h1\":1,\"skips\":0,\"unnamed\":0,\"imgNoAlt\":0,\"landmarks\":3}}"
+  },
+  "incoming-decline-retry": {
+    "disabled": false,
+    "summary": "{\"section\":\"summary\",\"page\":\"/incoming\",\"w\":1280,\"h\":900,\"dpr\":1,\"lang\":\"en\",\"overflowX\":false,\"touch\":0,\"scanned\":273,\"distinct\":{\"fontSizes\":5,\"families\":2,\"weights\":3,\"textColors\":7,\"bgColors\":8,\"radii\":2,\"shadows\":2,\"spacing\":12,\"tokens\":68},\"contrast\":{\"solid\":50,\"gradient\":0,\"unknown\":0,\"failing\":0},\"targets\":{\"interactive\":12,\"under24\":0,\"under44\":0},\"semantics\":{\"h1\":1,\"skips\":0,\"unnamed\":0,\"imgNoAlt\":0,\"landmarks\":3}}"
+  },
+  "incoming-return-pending": {
+    "disabled": true,
+    "summary": "{\"section\":\"summary\",\"page\":\"/incoming\",\"w\":1280,\"h\":900,\"dpr\":1,\"lang\":\"en\",\"overflowX\":false,\"touch\":0,\"scanned\":260,\"distinct\":{\"fontSizes\":5,\"families\":2,\"weights\":3,\"textColors\":7,\"bgColors\":7,\"radii\":2,\"shadows\":1,\"spacing\":12,\"tokens\":68},\"contrast\":{\"solid\":48,\"gradient\":0,\"unknown\":0,\"failing\":0},\"targets\":{\"interactive\":10,\"under24\":0,\"under44\":0},\"semantics\":{\"h1\":1,\"skips\":0,\"unnamed\":0,\"imgNoAlt\":0,\"landmarks\":3}}"
+  },
+  "incoming-return-retry": {
+    "disabled": false,
+    "summary": "{\"section\":\"summary\",\"page\":\"/incoming\",\"w\":1280,\"h\":900,\"dpr\":1,\"lang\":\"en\",\"overflowX\":false,\"touch\":0,\"scanned\":273,\"distinct\":{\"fontSizes\":5,\"families\":2,\"weights\":3,\"textColors\":7,\"bgColors\":8,\"radii\":2,\"shadows\":2,\"spacing\":12,\"tokens\":68},\"contrast\":{\"solid\":50,\"gradient\":0,\"unknown\":0,\"failing\":0},\"targets\":{\"interactive\":12,\"under24\":0,\"under44\":0},\"semantics\":{\"h1\":1,\"skips\":0,\"unnamed\":0,\"imgNoAlt\":0,\"landmarks\":3}}"
+  }
+}

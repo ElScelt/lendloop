@@ -1,0 +1,166 @@
+{
+  "home-default": {
+    "summary": "{\"section\":\"summary\",\"page\":\"/\",\"w\":768,\"h\":900,\"dpr\":1,\"lang\":\"en\",\"overflowX\":false,\"touch\":0,\"scanned\":277,\"distinct\":{\"fontSizes\":6,\"families\":1,\"weights\":3,\"textColors\":4,\"bgColors\":3,\"radii\":1,\"shadows\":0,\"spacing\":7,\"tokens\":68},\"contrast\":{\"solid\":34,\"gradient\":0,\"unknown\":0,\"failing\":0},\"targets\":{\"interactive\":11,\"under24\":0,\"under44\":1},\"semantics\":{\"h1\":1,\"skips\":0,\"unnamed\":0,\"imgNoAlt\":0,\"landmarks\":4}}",
+    "dims": [768, 900, 768, "BODY", "LENDLOOP\nSign in\nBorrow it from next door.\n\nFind a"],
+    "tabs": [
+      ["LENDLOOP", "solid", 49.5],
+      ["Sign in", "solid", 57.5],
+      ["Sign in to lend or b", "solid", 347.53125],
+      ["Power tools", "solid", 485.328125],
+      ["Hand tools", "solid", 485.328125],
+      ["Garden", "solid", 485.328125],
+      ["Ladders", "solid", 485.328125],
+      ["Cleaning", "solid", 570.125],
+      ["Painting", "solid", 570.125],
+      ["Outdoor & camping", "solid", 570.125],
+      ["Other", "solid", 570.125],
+      ["LENDLOOP\nSign in\nBor", "none", 1371.71875],
+      ["LENDLOOP", "solid", 49.5],
+      ["Sign in", "solid", 57.5],
+      ["Sign in to lend or b", "solid", 347.53125],
+      ["Power tools", "solid", 485.328125]
+    ]
+  },
+  "tools-default": {
+    "summary": "{\"section\":\"summary\",\"page\":\"/tools\",\"w\":768,\"h\":900,\"dpr\":1,\"lang\":\"en\",\"overflowX\":false,\"touch\":0,\"scanned\":311,\"distinct\":{\"fontSizes\":5,\"families\":1,\"weights\":3,\"textColors\":5,\"bgColors\":12,\"radii\":3,\"shadows\":1,\"spacing\":11,\"tokens\":68},\"contrast\":{\"solid\":86,\"gradient\":0,\"unknown\":0,\"failing\":0},\"targets\":{\"interactive\":24,\"under24\":0,\"under44\":1},\"semantics\":{\"h1\":1,\"skips\":0,\"unnamed\":0,\"imgNoAlt\":0,\"landmarks\":3}}",
+    "dims": [768, 900, 768, "BODY", "LENDLOOP\nA\nBrowse\nMy listings\nMy requests\nIncoming"],
+    "tabs": [
+      ["LENDLOOP", "solid", 42.5],
+      ["Browse", "solid", 64],
+      ["My listings", "solid", 64],
+      ["My requests", "solid", 64],
+      ["Incoming", "solid", 64],
+      ["Admin", "solid", 64],
+      ["List a tool", "solid", 157],
+      ["All", "solid", 242],
+      ["Borrow", "solid", 576.5],
+      ["Borrow", "solid", 576.5],
+      ["Manage in My listing", "solid", 832.5],
+      ["Borrow", "solid", 832.5],
+      ["Borrow", "solid", 563],
+      ["Borrow", "solid", 563],
+      ["Borrow", "solid", 819],
+      ["Borrow", "solid", 819]
+    ]
+  },
+  "my-listings-default": {
+    "summary": "{\"section\":\"summary\",\"page\":\"/my-listings\",\"w\":768,\"h\":900,\"dpr\":1,\"lang\":\"en\",\"overflowX\":false,\"touch\":0,\"scanned\":215,\"distinct\":{\"fontSizes\":5,\"families\":1,\"weights\":3,\"textColors\":6,\"bgColors\":5,\"radii\":2,\"shadows\":1,\"spacing\":10,\"tokens\":68},\"contrast\":{\"solid\":37,\"gradient\":0,\"unknown\":0,\"failing\":0},\"targets\":{\"interactive\":14,\"under24\":0,\"under44\":2},\"semantics\":{\"h1\":1,\"skips\":0,\"unnamed\":0,\"imgNoAlt\":0,\"landmarks\":3}}",
+    "dims": [768, 900, 768, "BODY", "LENDLOOP\nA\nBrowse\nMy listings\nMy requests\nIncoming"],
+    "tabs": [
+      ["LENDLOOP", "solid", 42.5],
+      ["Browse", "solid", 64],
+      ["My listings", "solid", 64],
+      ["My requests", "solid", 64],
+      ["Incoming", "solid", 64],
+      ["Admin", "solid", 64],
+      ["List a tool", "solid", 157],
+      ["2 requests waiting", "solid", 365],
+      ["Edit", "solid", 425],
+      ["Remove", "solid", 425],
+      ["Edit", "solid", 425],
+      ["Remove", "solid", 425],
+      ["Edit", "solid", 681],
+      ["Remove", "solid", 681],
+      ["LENDLOOP\nA\nBrowse\nMy", "none", 900],
+      ["LENDLOOP", "solid", 42.5]
+    ]
+  },
+  "my-requests-default": {
+    "summary": "{\"section\":\"summary\",\"page\":\"/my-requests\",\"w\":768,\"h\":900,\"dpr\":1,\"lang\":\"en\",\"overflowX\":false,\"touch\":0,\"scanned\":254,\"distinct\":{\"fontSizes\":5,\"families\":2,\"weights\":3,\"textColors\":7,\"bgColors\":6,\"radii\":2,\"shadows\":1,\"spacing\":11,\"tokens\":68},\"contrast\":{\"solid\":46,\"gradient\":0,\"unknown\":0,\"failing\":0},\"targets\":{\"interactive\":7,\"under24\":0,\"under44\":1},\"semantics\":{\"h1\":1,\"skips\":0,\"unnamed\":0,\"imgNoAlt\":0,\"landmarks\":3}}",
+    "dims": [768, 900, 768, "BODY", "LENDLOOP\nA\nBrowse\nMy listings\nMy requests\nIncoming"],
+    "tabs": [
+      ["LENDLOOP", "solid", 42.5],
+      ["Browse", "solid", 64],
+      ["My listings", "solid", 64],
+      ["My requests", "solid", 64],
+      ["Incoming", "solid", 64],
+      ["Admin", "solid", 64],
+      ["Cancel request", "solid", 276.75],
+      ["LENDLOOP\nA\nBrowse\nMy", "none", 1165],
+      ["LENDLOOP", "solid", 42.5],
+      ["Browse", "solid", 64],
+      ["My listings", "solid", 64],
+      ["My requests", "solid", 64],
+      ["Incoming", "solid", 64],
+      ["Admin", "solid", 64],
+      ["Cancel request", "solid", 276.75],
+      ["LENDLOOP\nA\nBrowse\nMy", "none", 1165]
+    ]
+  },
+  "incoming-default": {
+    "summary": "{\"section\":\"summary\",\"page\":\"/incoming\",\"w\":768,\"h\":900,\"dpr\":1,\"lang\":\"en\",\"overflowX\":false,\"touch\":0,\"scanned\":258,\"distinct\":{\"fontSizes\":5,\"families\":2,\"weights\":3,\"textColors\":7,\"bgColors\":7,\"radii\":2,\"shadows\":1,\"spacing\":11,\"tokens\":68},\"contrast\":{\"solid\":48,\"gradient\":0,\"unknown\":0,\"failing\":0},\"targets\":{\"interactive\":10,\"under24\":0,\"under44\":1},\"semantics\":{\"h1\":1,\"skips\":0,\"unnamed\":0,\"imgNoAlt\":0,\"landmarks\":3}}",
+    "dims": [768, 900, 768, "BODY", "LENDLOOP\nA\nBrowse\nMy listings\nMy requests\nIncoming"],
+    "tabs": [
+      ["LENDLOOP", "solid", 42.5],
+      ["Browse", "solid", 64],
+      ["My listings", "solid", 64],
+      ["My requests", "solid", 64],
+      ["Incoming", "solid", 64],
+      ["Admin", "solid", 64],
+      ["Approve", "solid", 276.75],
+      ["Decline", "solid", 276.75],
+      ["Mark returned", "solid", 442.75],
+      ["Mark returned", "solid", 608.75],
+      ["LENDLOOP\nA\nBrowse\nMy", "none", 1165],
+      ["LENDLOOP", "solid", 42.5],
+      ["Browse", "solid", 64],
+      ["My listings", "solid", 64],
+      ["My requests", "solid", 64],
+      ["Incoming", "solid", 64]
+    ]
+  },
+  "incoming-long": {
+    "summary": "{\"section\":\"summary\",\"page\":\"/incoming\",\"w\":768,\"h\":900,\"dpr\":1,\"lang\":\"en\",\"overflowX\":false,\"touch\":0,\"scanned\":258,\"distinct\":{\"fontSizes\":5,\"families\":2,\"weights\":3,\"textColors\":7,\"bgColors\":7,\"radii\":2,\"shadows\":1,\"spacing\":11,\"tokens\":68},\"contrast\":{\"solid\":48,\"gradient\":0,\"unknown\":0,\"failing\":0},\"targets\":{\"interactive\":10,\"under24\":0,\"under44\":1},\"semantics\":{\"h1\":1,\"skips\":0,\"unnamed\":0,\"imgNoAlt\":0,\"landmarks\":3}}",
+    "dims": [768, 900, 768, "BODY", "LENDLOOP\nA\nBrowse\nMy listings\nMy requests\nIncoming"]
+  },
+  "admin-default": {
+    "summary": "{\"section\":\"summary\",\"page\":\"/admin\",\"w\":768,\"h\":900,\"dpr\":1,\"lang\":\"en\",\"overflowX\":false,\"touch\":0,\"scanned\":492,\"distinct\":{\"fontSizes\":5,\"families\":2,\"weights\":3,\"textColors\":7,\"bgColors\":9,\"radii\":3,\"shadows\":1,\"spacing\":11,\"tokens\":68},\"contrast\":{\"solid\":106,\"gradient\":0,\"unknown\":0,\"failing\":0},\"targets\":{\"interactive\":18,\"under24\":0,\"under44\":5},\"semantics\":{\"h1\":1,\"skips\":0,\"unnamed\":0,\"imgNoAlt\":0,\"landmarks\":3}}",
+    "dims": [768, 900, 768, 736, 736, "BODY", "LENDLOOP\nA\nBrowse\nMy listings\nMy requests\nIncoming"],
+    "tabs": [
+      ["LENDLOOP", "solid", 42.5],
+      ["Browse", "solid", 64],
+      ["My listings", "solid", 64],
+      ["My requests", "solid", 64],
+      ["Incoming", "solid", 64],
+      ["Admin", "solid", 64],
+      ["Remove", "solid", 365],
+      ["Remove", "solid", 434],
+      ["Remove", "solid", 503],
+      ["Remove", "solid", 572],
+      ["Remove", "solid", 641],
+      ["Remove", "solid", 710],
+      ["Remove", "solid", 779],
+      ["Remove", "solid", 848],
+      ["", "solid", 496],
+      ["", "solid", 549]
+    ]
+  },
+  "admin-long": {
+    "summary": "{\"section\":\"summary\",\"page\":\"/admin\",\"w\":768,\"h\":900,\"dpr\":1,\"lang\":\"en\",\"overflowX\":false,\"touch\":0,\"scanned\":492,\"distinct\":{\"fontSizes\":5,\"families\":2,\"weights\":3,\"textColors\":7,\"bgColors\":9,\"radii\":3,\"shadows\":1,\"spacing\":11,\"tokens\":68},\"contrast\":{\"solid\":106,\"gradient\":0,\"unknown\":0,\"failing\":0},\"targets\":{\"interactive\":18,\"under24\":0,\"under44\":5},\"semantics\":{\"h1\":1,\"skips\":0,\"unnamed\":0,\"imgNoAlt\":0,\"landmarks\":3}}",
+    "dims": [768, 900, 768, 736, 736, "BODY", "LENDLOOP\nA\nBrowse\nMy listings\nMy requests\nIncoming"]
+  },
+  "tools-none": {
+    "summary": "{\"section\":\"summary\",\"page\":\"/tools\",\"w\":768,\"h\":900,\"dpr\":1,\"lang\":\"en\",\"overflowX\":false,\"touch\":0,\"scanned\":169,\"distinct\":{\"fontSizes\":3,\"families\":1,\"weights\":3,\"textColors\":3,\"bgColors\":12,\"radii\":3,\"shadows\":1,\"spacing\":9,\"tokens\":68},\"contrast\":{\"solid\":22,\"gradient\":0,\"unknown\":0,\"failing\":0},\"targets\":{\"interactive\":17,\"under24\":0,\"under44\":1},\"semantics\":{\"h1\":1,\"skips\":0,\"unnamed\":0,\"imgNoAlt\":0,\"landmarks\":3}}",
+    "dims": [768, 900, 768, "BODY", "LENDLOOP\nA\nBrowse\nMy listings\nMy requests\nIncoming"]
+  },
+  "tools-borrow": {
+    "summary": "{\"section\":\"summary\",\"page\":\"/tools\",\"w\":768,\"h\":900,\"dpr\":1,\"lang\":\"en\",\"overflowX\":false,\"touch\":0,\"scanned\":338,\"distinct\":{\"fontSizes\":5,\"families\":1,\"weights\":3,\"textColors\":6,\"bgColors\":13,\"radii\":3,\"shadows\":2,\"spacing\":12,\"tokens\":68},\"contrast\":{\"solid\":94,\"gradient\":0,\"unknown\":0,\"failing\":0},\"targets\":{\"interactive\":31,\"under24\":2,\"under44\":1},\"semantics\":{\"h1\":1,\"skips\":0,\"unnamed\":2,\"imgNoAlt\":0,\"landmarks\":3}}",
+    "dims": [768, 900, 768, "INPUT", "LENDLOOP\nA\nBrowse\nMy listings\nMy requests\nIncoming"],
+    "escape": 0
+  },
+  "tools-invalid": {
+    "summary": "{\"section\":\"summary\",\"page\":\"/tools\",\"w\":768,\"h\":900,\"dpr\":1,\"lang\":\"en\",\"overflowX\":false,\"touch\":0,\"scanned\":337,\"distinct\":{\"fontSizes\":5,\"families\":1,\"weights\":3,\"textColors\":7,\"bgColors\":14,\"radii\":3,\"shadows\":2,\"spacing\":12,\"tokens\":68},\"contrast\":{\"solid\":93,\"gradient\":0,\"unknown\":0,\"failing\":0},\"targets\":{\"interactive\":31,\"under24\":2,\"under44\":1},\"semantics\":{\"h1\":1,\"skips\":0,\"unnamed\":2,\"imgNoAlt\":0,\"landmarks\":3}}",
+    "dims": [768, 900, 768, "INPUT", "LENDLOOP\nA\nBrowse\nMy listings\nMy requests\nIncoming"],
+    "escape": 0
+  },
+  "tools-new": {
+    "summary": "{\"section\":\"summary\",\"page\":\"/tools\",\"w\":768,\"h\":900,\"dpr\":1,\"lang\":\"en\",\"overflowX\":false,\"touch\":0,\"scanned\":358,\"distinct\":{\"fontSizes\":5,\"families\":1,\"weights\":3,\"textColors\":6,\"bgColors\":13,\"radii\":3,\"shadows\":2,\"spacing\":12,\"tokens\":68},\"contrast\":{\"solid\":100,\"gradient\":0,\"unknown\":0,\"failing\":0},\"targets\":{\"interactive\":33,\"under24\":2,\"under44\":1},\"semantics\":{\"h1\":1,\"skips\":0,\"unnamed\":2,\"imgNoAlt\":0,\"landmarks\":3}}",
+    "dims": [768, 900, 768, "INPUT", "LENDLOOP\nA\nBrowse\nMy listings\nMy requests\nIncoming"],
+    "escape": 0
+  },
+  "tools-select": {
+    "summary": "{\"section\":\"summary\",\"page\":\"/tools\",\"w\":768,\"h\":900,\"dpr\":1,\"lang\":\"en\",\"overflowX\":false,\"touch\":0,\"scanned\":388,\"distinct\":{\"fontSizes\":5,\"families\":1,\"weights\":3,\"textColors\":6,\"bgColors\":13,\"radii\":3,\"shadows\":2,\"spacing\":12,\"tokens\":72},\"contrast\":{\"solid\":108,\"gradient\":0,\"unknown\":0,\"failing\":0},\"targets\":{\"interactive\":38,\"under24\":6,\"under44\":1},\"semantics\":{\"h1\":1,\"skips\":0,\"unnamed\":6,\"imgNoAlt\":0,\"landmarks\":3}}",
+    "dims": [768, 900, 768, "DIV", "LENDLOOP\nA\nBrowse\nMy listings\nMy requests\nIncoming"],
+    "escape": 1
+  }
+}
