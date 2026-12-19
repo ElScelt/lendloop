@@ -11,6 +11,7 @@ export async function toLoanView(ctx: DbCtx, loan: Doc<"loans">) {
   return {
     id: loan._id,
     toolName: loan.toolName,
+    toolCategory: loan.toolCategory,
     startDate: loan.startDate,
     endDate: loan.endDate,
     status: loan.status,

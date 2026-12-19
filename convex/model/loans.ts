@@ -49,6 +49,7 @@ export async function createLoanRequest(
   const loanId = await ctx.db.insert("loans", {
     ...input,
     toolName: tool.name,
+    toolCategory: tool.category,
     lenderId: tool.ownerId,
     borrowerId: borrower._id,
     status: "requested",

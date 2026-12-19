@@ -37,6 +37,7 @@ async function setupOverdueLoan(t: TestBackend) {
     ctx.db.insert("loans", {
       toolId,
       toolName: "Cordless drill",
+      toolCategory: "Power tools",
       lenderId: mari.userId,
       borrowerId: jaan.userId,
       startDate: "2026-12-10",

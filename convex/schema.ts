@@ -22,11 +22,12 @@ export default defineSchema({
     .index("by_owner", ["ownerId"])
     .index("by_category", ["category"]),
 
-  // A borrow request and, once approved, the loan itself. toolName and lenderId are copied
-  // from the tool, so a loan stays readable and returnable even if the listing is removed.
+  // A borrow request and, once approved, the loan itself. toolName, toolCategory and lenderId are
+  // copied from the tool, so a loan stays readable and returnable even if the listing is removed.
   loans: defineTable({
     toolId: v.id("tools"),
     toolName: v.string(),
+    toolCategory: toolCategory,
     lenderId: v.id("users"),
     borrowerId: v.id("users"),
     startDate: v.string(), // YYYY-MM-DD
