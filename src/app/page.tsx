@@ -19,7 +19,6 @@ export default function LandingPage() {
       <main>
         <section className={styles.hero}>
           <div className={styles.heroText}>
-            <p className={styles.eyebrow}>A tool library for your street</p>
             <h1 className={styles.title}>{TAGLINE}</h1>
             <p className={styles.lead}>
               Neighbors lend drills, ladders and garden tools they rarely use. Ask for the days you need one,

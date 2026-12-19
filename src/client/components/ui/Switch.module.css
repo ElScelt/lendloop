@@ -8,10 +8,7 @@
 }
 
 .state {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
+  font-size: var(--text-sm);
   color: var(--color-gray-700);
 }
 

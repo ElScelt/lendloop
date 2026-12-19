@@ -20,10 +20,13 @@
   --color-brand: #ffc81e;
   --color-brand-soft: #fff1bd;
 
-  /* Status colours (text colours pass 4.5:1 on their soft backgrounds). */
+  /* Status colours (text colours pass 4.5:1 on their soft backgrounds; the 500s are for rails
+     and dots next to text, where 3:1 is enough). */
   --color-success-700: #11663a;
   --color-success-100: #d3efdc;
+  --color-success-500: #1f9d55;
   --color-warning-700: #7a4a00;
+  --color-warning-500: #e08a00;
   --color-warning-100: #ffe7a3;
   --color-danger-700: #b8231b;
   --color-danger-100: #fddcd8;
@@ -57,8 +60,8 @@
   --space-7: 3rem;
   --space-8: 4rem;
 
-  /* Type scale: 12, 14, 16, 20, 28, and a fluid display size. */
-  --text-xs: 0.75rem;
+  /* Type scale: 13, 14, 16, 20, 28, and a fluid display size. Nothing smaller than 13px. */
+  --text-xs: 0.8125rem;
   --text-sm: 0.875rem;
   --text-md: 1rem;
   --text-lg: 1.25rem;
@@ -67,7 +70,10 @@
   --leading-tight: 1;
   --leading-snug: 1.2;
   --leading-body: 1.5;
-  --tracking-label: 0.06em;
+  /* Three weights only: body, interface (labels, buttons, headings) and display (wide caps). */
+  --weight-body: 400;
+  --weight-ui: 600;
+  --weight-display: 900;
   --stretch-wide: 125%;
   --stretch-normal: 100%;
 

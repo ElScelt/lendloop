@@ -34,7 +34,7 @@
   color: var(--color-ink);
   font: inherit;
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: var(--weight-ui);
   white-space: nowrap;
   flex-shrink: 0;
   cursor: pointer;

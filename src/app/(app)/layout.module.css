@@ -1,5 +1,12 @@
 .main {
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: var(--space-6) var(--space-4) var(--space-8);
+  /* On phones, leave room for the fixed tab bar at the bottom. */
+  padding: var(--space-5) var(--space-4) calc(var(--space-8) + 3.5rem + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 48rem) {
+  .main {
+    padding: var(--space-6) var(--space-4) var(--space-8);
+  }
 }

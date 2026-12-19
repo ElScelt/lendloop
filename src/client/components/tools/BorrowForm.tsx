@@ -17,14 +17,19 @@ const DEFAULT_LOAN_LENGTH_DAYS = 2;
 
 type Props = {
   today: string;
+  /** The start date the form opens with: today, or the first free day of a lent-out tool. */
+  firstDay: string;
   isPending: boolean;
   onSubmit: (dates: LoanDates) => void;
   onCancel: () => void;
 };
 
-export function BorrowForm({ today, isPending, onSubmit, onCancel }: Props) {
+export function BorrowForm({ today, firstDay, isPending, onSubmit, onCancel }: Props) {
   const errorId = useId();
-  const [dates, setDates] = useState({ startDate: today, endDate: addDays(today, DEFAULT_LOAN_LENGTH_DAYS) });
+  const [dates, setDates] = useState({
+    startDate: firstDay,
+    endDate: addDays(firstDay, DEFAULT_LOAN_LENGTH_DAYS),
+  });
   const [error, setError] = useState<string | null>(null);
   const startInput = useRef<HTMLInputElement>(null);
 

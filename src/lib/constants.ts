@@ -10,14 +10,15 @@ export const ROUTES = {
   admin: "/admin",
 } as const;
 
+/** shortLabel is for the phone tab bar, where five items share 390px. */
 export const NAV_ITEMS = [
-  { href: ROUTES.tools, label: "Browse" },
-  { href: ROUTES.myListings, label: "My listings" },
-  { href: ROUTES.myRequests, label: "My requests" },
-  { href: ROUTES.incoming, label: "Incoming" },
+  { href: ROUTES.tools, label: "Browse", shortLabel: "Browse" },
+  { href: ROUTES.myListings, label: "My listings", shortLabel: "Listings" },
+  { href: ROUTES.myRequests, label: "My requests", shortLabel: "Requests" },
+  { href: ROUTES.incoming, label: "Incoming", shortLabel: "Incoming" },
 ] as const;
 
-export const ADMIN_NAV_ITEM = { href: ROUTES.admin, label: "Admin" } as const;
+export const ADMIN_NAV_ITEM = { href: ROUTES.admin, label: "Admin", shortLabel: "Admin" } as const;
 
 export const APP_NAME = "LendLoop";
 export const TAGLINE = "Borrow it from next door.";

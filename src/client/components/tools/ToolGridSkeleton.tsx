@@ -11,15 +11,11 @@ export function ToolGridSkeleton({ label }: { label: string }) {
         {Array.from({ length: SKELETON_COUNT }, (_, index) => (
           <li key={index}>
             <div className={styles.tag}>
-              <div className={styles.skeletonHead}>
-                <Skeleton width="6rem" height="0.75rem" />
-                <Skeleton width="75%" height="1.5rem" />
-              </div>
-              <div className={styles.body}>
-                <Skeleton width="100%" height="1rem" />
-                <Skeleton width="85%" />
-                <Skeleton width="40%" height="2.25rem" />
-              </div>
+              <Skeleton width="6rem" height="0.8rem" />
+              <Skeleton width="75%" height="1.4rem" />
+              <Skeleton width="45%" />
+              <Skeleton width="90%" height="0.875rem" />
+              <Skeleton width="60%" height="0.875rem" />
             </div>
           </li>
         ))}

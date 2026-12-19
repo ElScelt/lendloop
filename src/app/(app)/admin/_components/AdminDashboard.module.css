@@ -1,24 +1,26 @@
 .section {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* lets a wide table scroll inside its box */
   gap: var(--space-4);
   margin-bottom: var(--space-7);
 }
 
 .heading {
-  padding-bottom: var(--space-2);
-  border-bottom: var(--line-soft);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--text-sm);
-  font-weight: 500;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
+  font-size: var(--text-lg);
+  font-weight: var(--weight-ui);
 }
 
 .quiet {
   color: var(--color-gray-600);
 }
 
-/* A ledger-style table: ink outline, hairline rows, mono caps headers. */
+/* Wide tables scroll inside their box on a phone instead of widening the page. */
+.scroller {
+  position: relative; /* keeps the hidden column label inside the scroll box */
+  overflow-x: auto;
+}
+
+/* A ledger-style table: ink outline, hairline rows, plain bold headers. */
 .table {
   width: 100%;
   border: var(--line);
@@ -31,31 +33,57 @@
   padding: var(--space-3) var(--space-4);
   border-bottom: var(--line-soft);
   text-align: left;
+  vertical-align: middle;
 }
 
 .table th {
   border-bottom: var(--line);
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--text-xs);
-  font-weight: 500;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-ui);
   color: var(--color-gray-700);
+  white-space: nowrap;
 }
 
 .table td:first-child {
-  font-weight: 600;
+  font-weight: var(--weight-ui);
 }
 
 .table tr:last-child td {
   border-bottom: 0;
 }
 
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.subtle {
+  display: block;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-body);
+  color: var(--color-gray-600);
+}
+
 .number {
-  font-family: var(--font-mono), ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
 }
 
 .table .end {
   text-align: right;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

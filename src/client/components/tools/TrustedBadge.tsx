@@ -4,7 +4,7 @@ import { Badge } from "../ui/Badge";
 
 export function TrustedBadge() {
   return (
-    <Badge tone="brand" icon={<BadgeCheck aria-hidden />}>
+    <Badge tone="outline" icon={<BadgeCheck aria-hidden />}>
       Trusted lender
     </Badge>
   );

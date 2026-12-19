@@ -1,4 +1,4 @@
-/* Status tags: square, mono, uppercase, with a thin outline in the text colour.
+/* Status tags: square, outlined in their text colour, sentence case in the body font.
    The words always carry the meaning; colour only helps scanning. */
 
 .badge {
@@ -8,12 +8,9 @@
   padding: 1px var(--space-2);
   border: 1px solid currentColor;
   border-radius: var(--radius-sm);
-  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: var(--text-xs);
-  font-weight: 500;
-  letter-spacing: var(--tracking-label);
+  font-weight: var(--weight-ui);
   line-height: 1.5;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -42,8 +39,8 @@
   color: var(--color-danger-700);
 }
 
-.brand {
-  border-color: var(--color-ink);
-  background: var(--color-brand);
+/* Ink outline with no fill: used for "Trusted lender", so yellow keeps one meaning. */
+.outline {
+  background: var(--color-surface);
   color: var(--color-ink);
 }

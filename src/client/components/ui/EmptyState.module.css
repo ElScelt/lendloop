@@ -28,10 +28,8 @@
 
 .title {
   font-size: var(--text-xl);
-  font-stretch: var(--stretch-wide);
-  font-weight: 800;
+  font-weight: var(--weight-ui);
   line-height: var(--leading-snug);
-  text-transform: uppercase;
 }
 
 .text {

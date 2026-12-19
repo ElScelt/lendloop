@@ -1,4 +1,4 @@
-/* Three columns between ink rules, each opened by a big mono step number. */
+/* Three columns between ink rules, each opened by an icon of the step. */
 
 .steps {
   display: grid;
@@ -19,18 +19,15 @@
   border-top: var(--line-soft);
 }
 
-.number {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--text-xl);
-  line-height: 1;
+.icon {
+  width: 1.75rem;
+  height: 1.75rem;
 }
 
 .title {
-  margin-top: var(--space-3);
+  margin-top: var(--space-2);
   font-size: var(--text-lg);
-  font-stretch: var(--stretch-wide);
-  font-weight: 800;
-  text-transform: uppercase;
+  font-weight: var(--weight-ui);
 }
 
 .text {

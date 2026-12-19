@@ -1,7 +1,7 @@
 // A small status label. Tone adds colour, but the text always says the meaning too.
 import styles from "./Badge.module.css";
 
-export type BadgeTone = "neutral" | "good" | "warn" | "bad" | "brand";
+export type BadgeTone = "neutral" | "good" | "warn" | "bad" | "outline";
 
 type Props = { tone?: BadgeTone; icon?: React.ReactNode; children: React.ReactNode };
 

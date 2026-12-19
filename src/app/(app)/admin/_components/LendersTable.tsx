@@ -19,28 +19,30 @@ export function LendersTable() {
   if (lenders.length === 0) return <p className={styles.quiet}>Nobody has listed a tool yet.</p>;
 
   return (
-    <table className={styles.table}>
-      <thead>
-        <tr>
-          <th scope="col">Name</th>
-          <th scope="col">Tools</th>
-          <th scope="col" className={styles.end}>
-            Trusted lender
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {lenders.map((lender) => (
-          <tr key={lender.id}>
-            <td>{lender.name}</td>
-            <td className={styles.number}>{lender.toolCount}</td>
-            <td className={styles.end}>
-              <TrustToggle userId={lender.id} name={lender.name} isTrusted={lender.isTrustedLender} />
-            </td>
+    <div className={styles.scroller}>
+      <table className={styles.table}>
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Tools</th>
+            <th scope="col" className={styles.end}>
+              Trusted lender
+            </th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {lenders.map((lender) => (
+            <tr key={lender.id}>
+              <td>{lender.name}</td>
+              <td className={styles.number}>{lender.toolCount}</td>
+              <td className={styles.end}>
+                <TrustToggle userId={lender.id} name={lender.name} isTrusted={lender.isTrustedLender} />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   );
 }
 

@@ -1,9 +1,10 @@
 "use client";
 // One borrow request or loan, as the lender, the borrower or an admin sees it.
+// The left rail is coloured by status (what needs attention), not by category.
 import type { LoanView } from "@convex/model/loanViews";
-import { categorySlug } from "@/lib/categories";
 import { formatDayRange } from "@/lib/dates";
-import { actionsFor, type LoanViewer } from "@/lib/loanStatus";
+import { actionsFor, displayStatus, type LoanViewer } from "@/lib/loanStatus";
+import { CategoryIcon } from "../tools/CategoryIcon";
 import { TrustedBadge } from "../tools/TrustedBadge";
 import { ActivityNote } from "./ActivityNote";
 import { LoanActionButton } from "./LoanActionButton";
@@ -15,27 +16,30 @@ type Props = { loan: LoanView; viewer: LoanViewer | "admin"; today: string };
 export function LoanCard({ loan, viewer, today }: Props) {
   const actions = viewer === "admin" ? [] : actionsFor(loan.status, viewer);
   return (
-    <article className={styles.card} data-category={categorySlug(loan.toolCategory)}>
-      <div className={styles.main}>
-        <p className={styles.category}>{loan.toolCategory}</p>
-        <h3 className={styles.tool}>{loan.toolName}</h3>
-        <p className={styles.people}>
-          <PeopleLine loan={loan} viewer={viewer} />
-          {viewer === "borrower" && loan.isTrustedLender && <TrustedBadge />}
-        </p>
-        <p className={styles.dates}>{formatDayRange(loan.startDate, loan.endDate)}</p>
-        <ActivityNote activity={loan.activity} />
-      </div>
-      <div className={styles.side}>
+    <article className={styles.card} data-status={displayStatus(loan, today)}>
+      <div className={styles.header}>
+        <div className={styles.title}>
+          <p className={styles.category}>
+            <CategoryIcon category={loan.toolCategory} className={styles.icon} />
+            {loan.toolCategory}
+          </p>
+          <h3 className={styles.tool}>{loan.toolName}</h3>
+        </div>
         <LoanStatusBadge status={loan.status} endDate={loan.endDate} today={today} />
-        {actions.length > 0 && (
-          <div className={styles.actions}>
-            {actions.map((action) => (
-              <LoanActionButton key={action} action={action} loanId={loan.id} />
-            ))}
-          </div>
-        )}
       </div>
+      <p className={styles.people}>
+        <PeopleLine loan={loan} viewer={viewer} />
+        {viewer === "borrower" && loan.isTrustedLender && <TrustedBadge />}
+      </p>
+      <p className={styles.dates}>{formatDayRange(loan.startDate, loan.endDate)}</p>
+      <ActivityNote activity={loan.activity} />
+      {actions.length > 0 && (
+        <div className={styles.actions}>
+          {actions.map((action) => (
+            <LoanActionButton key={action} action={action} loanId={loan.id} />
+          ))}
+        </div>
+      )}
     </article>
   );
 }

@@ -3,7 +3,7 @@
 import type { FunctionReturnType } from "convex/server";
 import Link from "next/link";
 import type { api } from "@convex/_generated/api";
-import { AvailabilityBadge } from "@/client/components/tools/AvailabilityBadge";
+import { AvailabilityLine } from "@/client/components/tools/AvailabilityLine";
 import { EditToolButton } from "@/client/components/tools/EditToolButton";
 import { RemoveToolButton } from "@/client/components/tools/RemoveToolButton";
 import { ToolTag } from "@/client/components/tools/ToolTag";
@@ -20,7 +20,7 @@ export function MyToolCard({ tool }: { tool: MyTool }) {
       category={category}
       condition={condition}
       description={description}
-      status={<AvailabilityBadge availability={tool.availability} />}
+      status={<AvailabilityLine availability={tool.availability} />}
       meta={<RequestsLink count={tool.openRequestCount} />}
       actions={
         <>

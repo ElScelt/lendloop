@@ -28,8 +28,7 @@
 }
 
 .length {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-weight: 500;
+  font-weight: var(--weight-ui);
   color: var(--color-ink);
 }
 
@@ -37,5 +36,5 @@
   border-left-color: var(--color-danger-700);
   background: var(--color-danger-100);
   color: var(--color-danger-700);
-  font-weight: 600;
+  font-weight: var(--weight-ui);
 }

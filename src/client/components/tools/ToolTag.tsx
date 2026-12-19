@@ -1,8 +1,9 @@
-// A tool shown as a catalogue card: a flat block in its category colour with the name,
-// then a white spec area. Every tool list uses it; each list adds its own "meta" line
-// (who lends it, waiting requests) and its own buttons.
+// A tool on a catalogue card. A band in the category colour ties it to the filter and the
+// landing page; the first thing under the name is whether it is free (the deciding fact).
+// Each list adds its own "meta" (who lends it, waiting requests) and its own buttons.
 import type { ToolCategory, ToolCondition } from "@convex/model/validators";
 import { categorySlug } from "@/lib/categories";
+import { CategoryIcon } from "./CategoryIcon";
 import styles from "./ToolTag.module.css";
 
 type Props = {
@@ -18,32 +19,21 @@ type Props = {
 export function ToolTag({ name, category, condition, description, status, meta, actions }: Props) {
   return (
     <article className={styles.tag} data-category={categorySlug(category)}>
-      <div className={styles.head}>
-        <div className={styles.top}>
-          <span className={styles.category}>{category}</span>
-          {status}
-        </div>
-        <h3 className={styles.name}>{name}</h3>
-      </div>
-      {(condition || description || meta || actions) && (
-        <div className={styles.body}>
-          {condition && (
-            <dl className={styles.specs}>
-              <div className={styles.spec}>
-                <dt>Condition</dt>
-                <dd>{condition}</dd>
-              </div>
-            </dl>
-          )}
-          {description && <p className={styles.description}>{description}</p>}
-          {(meta || actions) && (
-            <div className={styles.footer}>
-              {meta && <div className={styles.meta}>{meta}</div>}
-              {actions && <div className={styles.actions}>{actions}</div>}
-            </div>
-          )}
-        </div>
+      <p className={styles.category}>
+        <CategoryIcon category={category} className={styles.icon} />
+        {category}
+      </p>
+      <h3 className={styles.name}>{name}</h3>
+      {status}
+      {description && <p className={styles.description}>{description}</p>}
+      {(condition || meta) && (
+        <p className={styles.meta}>
+          {condition && <span>{condition} condition</span>}
+          {condition && meta && <span aria-hidden>·</span>}
+          {meta}
+        </p>
       )}
+      {actions && <div className={styles.actions}>{actions}</div>}
     </article>
   );
 }

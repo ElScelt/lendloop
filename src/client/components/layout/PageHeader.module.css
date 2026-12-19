@@ -19,7 +19,7 @@
 .title {
   font-size: var(--text-xl);
   font-stretch: var(--stretch-wide);
-  font-weight: 850;
+  font-weight: var(--weight-display);
   line-height: var(--leading-tight);
   text-transform: uppercase;
 }

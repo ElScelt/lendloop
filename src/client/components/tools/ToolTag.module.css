@@ -1,9 +1,9 @@
-/* Catalogue card: ink outline, a flat category-colour block on top (set by data-category in
-   globals.css), then a white spec sheet. No soft shadows and no rounded corners. */
+/* Catalogue card: ink outline with an 8px band in the category colour (set by data-category
+   in globals.css). Name, then availability, then details: the order people decide in. */
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
   gap: var(--space-4);
   margin: 0;
   padding: 0;
@@ -17,110 +17,53 @@
 .tag {
   display: flex;
   flex-direction: column;
+  gap: var(--space-2);
   width: 100%;
+  padding: var(--space-3) var(--space-4) var(--space-4);
   border: var(--line);
+  border-top: 0.5rem solid var(--cat, var(--color-gray-300));
   border-radius: var(--radius-sm);
   background: var(--color-surface);
-  overflow: hidden;
-}
-
-.head {
-  display: grid;
-  gap: var(--space-4);
-  min-height: 6.5rem;
-  padding: var(--space-3) var(--space-4) var(--space-4);
-  background: var(--cat, var(--color-gray-100));
-  color: var(--cat-ink, var(--color-ink));
-}
-
-/* A card with no spec area (the public list) is all colour block. */
-.head:only-child {
-  flex: 1;
-}
-
-.top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-2);
-  min-height: 1.5rem;
 }
 
 .category {
-  padding-top: 2px;
-  font-family: var(--font-mono), ui-monospace, monospace;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   font-size: var(--text-xs);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
+  color: var(--color-gray-700);
+}
+
+.icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: var(--color-ink);
 }
 
 .name {
-  align-self: end;
   font-size: var(--text-lg);
   font-stretch: var(--stretch-wide);
-  font-weight: 800;
-  line-height: 1.05;
+  font-weight: var(--weight-display);
+  line-height: 1.1;
   text-transform: uppercase;
   overflow-wrap: anywhere;
-}
-
-.body {
-  display: flex;
-  flex: 1 1 auto;
-  border-top: var(--line);
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-4) var(--space-4);
-}
-
-.specs {
-  margin: 0;
-}
-
-.spec {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-3);
-  padding-bottom: var(--space-2);
-  border-bottom: var(--line-soft);
-  font-size: var(--text-sm);
-}
-
-.spec dt {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: var(--text-xs);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--color-gray-600);
-}
-
-.spec dd {
-  margin: 0;
-  font-weight: 600;
 }
 
 .description {
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
+  font-size: var(--text-sm);
   color: var(--color-gray-700);
-}
-
-.footer {
-  display: grid;
-  gap: var(--space-3);
-  margin-top: auto;
-  padding-top: var(--space-3);
-  border-top: var(--line-soft);
 }
 
 .meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
-  min-height: 1.5rem;
+  gap: var(--space-1) var(--space-2);
   font-size: var(--text-sm);
   color: var(--color-gray-700);
 }
@@ -130,20 +73,6 @@
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--space-2);
-}
-
-/* Loading placeholders keep the same two-part shape as the real card. */
-.skeletonHead {
-  display: grid;
-  align-content: space-between;
-  min-height: 6.5rem;
-  padding: var(--space-3) var(--space-4) var(--space-4);
-  border-bottom: var(--line-soft);
-}
-
-@media (min-width: 40rem) {
-  .head,
-  .skeletonHead {
-    min-height: 7.5rem;
-  }
+  margin-top: auto;
+  padding-top: var(--space-2);
 }

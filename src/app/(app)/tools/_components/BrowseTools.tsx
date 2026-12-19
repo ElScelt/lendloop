@@ -21,7 +21,6 @@ export function BrowseTools() {
   const today = useToday();
   const category = useCategoryFromUrl();
   const tools = useQuery(api.tools.list, today ? { today, category: category ?? undefined } : "skip");
-  const me = useQuery(api.users.current);
   const hasTools = tools !== undefined && tools.length > 0;
 
   return (
@@ -39,14 +38,14 @@ export function BrowseTools() {
           </p>
         )}
       </div>
-      <ToolBoard tools={tools} category={category} isAdmin={me?.role === "admin"} />
+      <ToolBoard tools={tools} category={category} />
     </>
   );
 }
 
-type ToolBoardProps = { tools: BoardTools | undefined; category: ToolCategory | null; isAdmin: boolean };
+type ToolBoardProps = { tools: BoardTools | undefined; category: ToolCategory | null };
 
-function ToolBoard({ tools, category, isAdmin }: ToolBoardProps) {
+function ToolBoard({ tools, category }: ToolBoardProps) {
   if (tools === undefined) return <ToolGridSkeleton label="Loading tools" />;
   if (tools.length === 0) {
     const text = category
@@ -60,7 +59,7 @@ function ToolBoard({ tools, category, isAdmin }: ToolBoardProps) {
     <ToolGrid label="Tools">
       {tools.map((tool) => (
         <li key={tool.id}>
-          <BoardToolCard tool={tool} isAdmin={isAdmin} />
+          <BoardToolCard tool={tool} />
         </li>
       ))}
     </ToolGrid>

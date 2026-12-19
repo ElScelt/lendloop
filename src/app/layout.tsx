@@ -1,5 +1,5 @@
 // Root layout: fonts, page metadata, and the providers every page needs.
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { AppProviders } from "@/client/providers/AppProviders";
 import { APP_NAME, TAGLINE } from "@/lib/constants";
@@ -23,6 +23,9 @@ export const metadata: Metadata = {
   title: { default: `${APP_NAME} · ${TAGLINE}`, template: `%s · ${APP_NAME}` },
   description: "A neighborhood board for lending and borrowing tools.",
 };
+
+// "cover" lets the phone tab bar reach the screen edge; it pads itself for the home indicator.
+export const viewport: Viewport = { viewportFit: "cover" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

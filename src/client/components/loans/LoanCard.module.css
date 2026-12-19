@@ -1,5 +1,6 @@
-/* A loan reads like a ticket: a strip in the tool's category colour on the left (same colour as
-   on the board), the tool in wide caps, people and dates as spec lines, status and buttons right. */
+/* A loan card: a 0.5rem rail on the left in the status colour (red overdue, amber waiting,
+   green lent out, grey closed), the status badge in the header row, and one action row at the
+   bottom: full-width buttons on phones, right-aligned from tablet width. */
 
 .list {
   display: grid;
@@ -10,37 +11,60 @@
 }
 
 .card {
+  --rail: var(--color-gray-300);
   display: grid;
-  gap: var(--space-3);
-  padding: var(--space-4) var(--space-4) var(--space-4) calc(var(--space-4) + 0.75rem);
+  gap: var(--space-2);
+  padding: var(--space-4);
   border: var(--line);
+  border-left: 0.5rem solid var(--rail);
   border-radius: var(--radius-sm);
-  background:
-    linear-gradient(var(--cat, var(--color-gray-200)), var(--cat, var(--color-gray-200))) left / 0.75rem 100%
-      no-repeat,
-    var(--color-surface);
-  /* The strip is drawn as a background so it never shifts the content. */
-  box-shadow: inset calc(0.75rem + var(--line-width)) 0 0 -0.75rem var(--color-ink);
+  background: var(--color-surface);
 }
 
-.main {
+.card[data-status="requested"] {
+  --rail: var(--color-warning-500);
+}
+
+.card[data-status="approved"] {
+  --rail: var(--color-success-500);
+}
+
+.card[data-status="overdue"] {
+  --rail: var(--color-danger-700);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.title {
   display: grid;
   gap: var(--space-1);
   min-width: 0;
 }
 
 .category {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
   font-size: var(--text-xs);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--color-gray-600);
+  color: var(--color-gray-700);
+}
+
+.icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  color: var(--color-ink);
 }
 
 .tool {
   font-size: var(--text-lg);
   font-stretch: var(--stretch-wide);
-  font-weight: 800;
+  font-weight: var(--weight-display);
   line-height: 1.1;
   text-transform: uppercase;
   overflow-wrap: anywhere;
@@ -51,7 +75,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
-  margin-top: var(--space-1);
   color: var(--color-gray-700);
 }
 
@@ -65,7 +88,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1) var(--space-4);
-  margin: var(--space-2) 0 0;
+  margin: var(--space-1) 0 0;
   padding: var(--space-2) 0 0;
   border-top: var(--line-soft);
   list-style: none;
@@ -90,31 +113,20 @@
 
 .warning {
   color: var(--color-warning-700);
-  font-weight: 600;
-}
-
-.side {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
+  font-weight: var(--weight-ui);
 }
 
 .actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   gap: var(--space-2);
+  margin-top: var(--space-2);
 }
 
 @media (min-width: 40rem) {
-  .card {
-    grid-template-columns: 1fr auto;
-    align-items: start;
-  }
-
-  .side {
-    flex-direction: column;
-    align-items: flex-end;
+  .actions {
+    display: flex;
+    justify-content: flex-end;
   }
 }

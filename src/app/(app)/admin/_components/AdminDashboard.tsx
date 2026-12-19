@@ -9,6 +9,7 @@ import { LoanList } from "@/client/components/loans/LoanList";
 import { EmptyState } from "@/client/components/ui/EmptyState";
 import { LoadingRegion, Skeleton } from "@/client/components/ui/Skeleton";
 import { LendersTable } from "./LendersTable";
+import { ListingsTable } from "./ListingsTable";
 import styles from "./AdminDashboard.module.css";
 
 export function AdminDashboard() {
@@ -29,8 +30,14 @@ export function AdminDashboard() {
     <>
       <PageHeader
         title="Admin"
-        description="Mark reliable lenders as trusted and keep an eye on every loan. To remove a listing, use Remove on the Browse page."
+        description="Remove listings that break the rules, mark reliable lenders as trusted, and keep an eye on every loan."
       />
+      <section className={styles.section} aria-labelledby="listings-heading">
+        <h2 id="listings-heading" className={styles.heading}>
+          Listings
+        </h2>
+        <ListingsTable />
+      </section>
       <section className={styles.section} aria-labelledby="lenders-heading">
         <h2 id="lenders-heading" className={styles.heading}>
           Lenders
