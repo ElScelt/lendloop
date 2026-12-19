@@ -14,7 +14,8 @@ functions), n8n (automations, Docker locally), CSS Modules + Base UI primitives,
 - Typecheck: `npm run typecheck` (`tsc --noEmit`)
 - Lint: `npm run lint`
 - Test all: `npm test` (`vitest run`) - one file: `npx vitest run convex/tests/loans.test.ts`
-- Everything: `npm run check` (typecheck + lint + test). Run it before you say a task is done.
+- Format: `npm run format` (Prettier)
+- Everything: `npm run check` (typecheck + lint + format check + test). Run it before you say a task is done.
 - n8n locally: `docker compose up -d n8n` (editor on http://localhost:5678)
 
 If a script is missing from package.json, add it first.
@@ -192,3 +193,21 @@ docker-compose.yml       local n8n
 - `.env.local` and any real secret
 - Workflow JSON in `n8n/workflows/` must match what runs in n8n. If you write or edit it as a file,
   Edgar imports it into n8n, tests it, and exports it again before it is committed.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
