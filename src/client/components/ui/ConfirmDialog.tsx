@@ -10,12 +10,15 @@ type Props = {
   title: string;
   description: string;
   confirmLabel: string;
+  /** Says what keeping things as they are means, e.g. "Keep listing" (not a vague "Cancel"). */
+  cancelLabel: string;
   pendingLabel: string;
   /** Returns true when the action worked, so the dialog can close. */
   onConfirm: () => Promise<boolean>;
 };
 
-export function ConfirmDialog({ trigger, title, description, confirmLabel, pendingLabel, onConfirm }: Props) {
+export function ConfirmDialog(props: Props) {
+  const { trigger, title, description, confirmLabel, cancelLabel, pendingLabel, onConfirm } = props;
   const [open, setOpen] = useState(false);
   const [isPending, setIsPending] = useState(false);
 
@@ -35,7 +38,8 @@ export function ConfirmDialog({ trigger, title, description, confirmLabel, pendi
           <AlertDialog.Title className={styles.title}>{title}</AlertDialog.Title>
           <AlertDialog.Description className={styles.description}>{description}</AlertDialog.Description>
           <div className={styles.actions}>
-            <AlertDialog.Close render={<Button variant="ghost" />}>Keep it</AlertDialog.Close>
+            {/* First in order, so focus starts on the safe choice and Enter never deletes by accident. */}
+            <AlertDialog.Close render={<Button variant="secondary" />}>{cancelLabel}</AlertDialog.Close>
             <Button variant="danger" isPending={isPending} pendingLabel={pendingLabel} onClick={confirm}>
               {confirmLabel}
             </Button>

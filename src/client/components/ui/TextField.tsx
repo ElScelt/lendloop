@@ -1,5 +1,7 @@
-// A labelled text input or textarea with its hint, character count and error linked for screen readers.
-import { useId } from "react";
+// A labelled text input or textarea (Base UI Field). Field links the label, hint and error to the
+// input for screen readers, and marks the whole field invalid so the error styling stays in one place.
+import { Field } from "@base-ui/react/field";
+import { CircleAlert } from "lucide-react";
 import styles from "./TextField.module.css";
 
 type Props = {
@@ -16,36 +18,32 @@ type Props = {
 
 export function TextField(props: Props) {
   const { label, value, onChange, maxLength, error, hint, isMultiline, isRequired, inputRef } = props;
-  const id = useId();
-  const messageId = `${id}-message`;
-  const inputProps = {
-    id,
-    value,
-    maxLength,
-    required: isRequired,
-    "aria-invalid": error ? true : undefined,
-    "aria-describedby": messageId,
-    className: styles.input,
-    onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
-      onChange(event.target.value),
-  };
-
   return (
-    <div className={styles.field}>
-      <label htmlFor={id} className={styles.label}>
-        {label}
-      </label>
-      {isMultiline ? (
-        <textarea rows={3} {...inputProps} />
-      ) : (
-        <input type="text" ref={inputRef} {...inputProps} />
-      )}
-      <div id={messageId} className={styles.message}>
-        <span className={error ? styles.error : undefined}>{error ?? hint}</span>
-        <span className={styles.count}>
+    <Field.Root className={styles.field} invalid={Boolean(error)}>
+      <Field.Label className={styles.label}>{label}</Field.Label>
+      <Field.Control
+        ref={isMultiline ? undefined : inputRef}
+        render={isMultiline ? <textarea rows={3} /> : undefined}
+        className={styles.input}
+        value={value}
+        maxLength={maxLength}
+        required={isRequired}
+        onValueChange={onChange}
+      />
+      <div className={styles.message}>
+        {error ? (
+          <Field.Error className={styles.error} match>
+            <CircleAlert aria-hidden />
+            {error}
+          </Field.Error>
+        ) : (
+          hint && <Field.Description>{hint}</Field.Description>
+        )}
+        {/* The browser already stops at the limit, so the count is a visual aid only. */}
+        <span className={styles.count} aria-hidden>
           {value.length}/{maxLength}
         </span>
       </div>
-    </div>
+    </Field.Root>
   );
 }

@@ -1,0 +1,58 @@
+/* A square switch in the same ink-and-paper style. "On" fills with the brand yellow and the
+   thumb moves right; the visible state word beside it means colour is never the only signal. */
+
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.state {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-gray-700);
+}
+
+.root {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 3.25rem;
+  height: 1.75rem;
+  padding: 2px;
+  border: var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--color-gray-100);
+  cursor: pointer;
+  transition: background-color var(--duration-fast);
+}
+
+/* A larger invisible hit area, so the switch is easy to tap (at least 44px tall). */
+.root::before {
+  content: "";
+  position: absolute;
+  inset: -0.5rem;
+}
+
+.root[data-checked] {
+  background: var(--color-brand);
+}
+
+.root[data-disabled] {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.thumb {
+  width: calc(1.75rem - 4px - 2 * var(--line-width));
+  height: 100%;
+  border-radius: 1px;
+  background: var(--color-ink);
+  transition: transform var(--duration-fast);
+}
+
+.thumb[data-checked] {
+  transform: translateX(calc(3.25rem - 1.75rem));
+}

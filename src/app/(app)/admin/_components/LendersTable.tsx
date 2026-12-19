@@ -3,9 +3,8 @@
 import { useMutation, useQuery } from "convex/react";
 import { api } from "@convex/_generated/api";
 import type { Id } from "@convex/_generated/dataModel";
-import { TrustedBadge } from "@/client/components/tools/TrustedBadge";
-import { Button } from "@/client/components/ui/Button";
 import { LoadingRegion, Skeleton } from "@/client/components/ui/Skeleton";
+import { Switch } from "@/client/components/ui/Switch";
 import { useMutationAction } from "@/client/hooks/useMutationAction";
 import styles from "./AdminDashboard.module.css";
 
@@ -49,17 +48,13 @@ function TrustToggle({ userId, name, isTrusted }: { userId: Id<"users">; name: s
   const message = isTrusted ? `${name} is no longer marked trusted` : `${name} is now a trusted lender`;
   const { run, isPending } = useMutationAction(useMutation(api.admin.setTrustedLender), message);
   return (
-    <span className={styles.toggle}>
-      {isTrusted && <TrustedBadge />}
-      <Button
-        size="sm"
-        variant={isTrusted ? "ghost" : "secondary"}
-        isPending={isPending}
-        pendingLabel="Saving…"
-        onClick={() => run({ userId, isTrusted: !isTrusted })}
-      >
-        {isTrusted ? "Remove mark" : "Mark trusted"}
-      </Button>
-    </span>
+    <Switch
+      label={`Trusted lender: ${name}`}
+      // While saving, show the new state straight away; on an error it flips back.
+      checked={isPending ? !isTrusted : isTrusted}
+      disabled={isPending}
+      stateText={["Trusted", "Not trusted"]}
+      onCheckedChange={(next) => run({ userId, isTrusted: next })}
+    />
   );
 }

@@ -21,6 +21,7 @@ export function RemoveToolButton({ toolId, toolName }: { toolId: Id<"tools">; to
       title={`Remove ${toolName}?`}
       description="The listing disappears for everyone, and requests still waiting for an answer are declined. Loans already approved stay visible until the tool is returned."
       confirmLabel="Remove listing"
+      cancelLabel="Keep listing"
       pendingLabel="Removing…"
       onConfirm={() => removeTool.run({ toolId })}
     />

@@ -1,5 +1,6 @@
-// A labelled native date picker: phones show their own calendar, keyboards can type the date.
-import { useId } from "react";
+// A labelled native date picker (inside a Base UI Field): phones show their own calendar,
+// keyboards can type the date. The form shows one shared message under both dates.
+import { Field } from "@base-ui/react/field";
 import styles from "./TextField.module.css";
 
 type Props = {
@@ -15,14 +16,10 @@ type Props = {
 
 export function DateField(props: Props) {
   const { label, value, min, max, onChange, hasError, describedBy, inputRef } = props;
-  const id = useId();
   return (
-    <div className={styles.field}>
-      <label htmlFor={id} className={styles.label}>
-        {label}
-      </label>
-      <input
-        id={id}
+    <Field.Root className={styles.field} invalid={hasError}>
+      <Field.Label className={styles.label}>{label}</Field.Label>
+      <Field.Control
         ref={inputRef}
         type="date"
         className={styles.input}
@@ -30,10 +27,9 @@ export function DateField(props: Props) {
         min={min}
         max={max}
         required
-        aria-invalid={hasError || undefined}
         aria-describedby={describedBy}
-        onChange={(event) => onChange(event.target.value)}
+        onValueChange={onChange}
       />
-    </div>
+    </Field.Root>
   );
 }
