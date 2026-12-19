@@ -19,7 +19,7 @@ export function LoanCard({ loan, viewer, today }: Props) {
         <h3 className={styles.tool}>{loan.toolName}</h3>
         <p className={styles.people}>
           <PeopleLine loan={loan} viewer={viewer} />
-          {viewer !== "lender" && loan.isTrustedLender && <TrustedBadge />}
+          {viewer === "borrower" && loan.isTrustedLender && <TrustedBadge />}
         </p>
         <p className={styles.dates}>{formatDayRange(loan.startDate, loan.endDate)}</p>
         <ActivityNote activity={loan.activity} />
@@ -39,7 +39,7 @@ export function LoanCard({ loan, viewer, today }: Props) {
 }
 
 function PeopleLine({ loan, viewer }: Pick<Props, "loan" | "viewer">) {
-  if (viewer === "lender") return <span>{loan.borrowerName} wants to borrow</span>;
+  if (viewer === "lender") return <span>Requested by {loan.borrowerName}</span>;
   if (viewer === "borrower") return <span>From {loan.lenderName}</span>;
   return (
     <span>

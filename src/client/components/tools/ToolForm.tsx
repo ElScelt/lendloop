@@ -2,7 +2,7 @@
 // The form for listing a tool or editing a listing. The server checks the same rules again.
 import { TEXT_LIMITS } from "@convex/model/constants";
 import { TOOL_CATEGORIES, TOOL_CONDITIONS, type ToolInput } from "@convex/model/validators";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "../ui/Button";
 import { Select } from "../ui/Select";
 import { TextField } from "../ui/TextField";
@@ -30,11 +30,16 @@ type Props = {
 export function ToolForm({ initialValues, submitLabel, isPending, onSubmit, onCancel }: Props) {
   const [values, setValues] = useState(initialValues);
   const [nameError, setNameError] = useState<string | null>(null);
+  const nameInput = useRef<HTMLInputElement>(null);
   const update = (change: Partial<ToolInput>) => setValues((current) => ({ ...current, ...change }));
 
   function submit(event: React.FormEvent) {
     event.preventDefault();
-    if (values.name.trim() === "") return setNameError("Please give the tool a name.");
+    if (values.name.trim() === "") {
+      setNameError("Please give the tool a name.");
+      nameInput.current?.focus(); // take keyboard and screen-reader users straight to the problem
+      return;
+    }
     setNameError(null);
     onSubmit(values);
   }
@@ -46,6 +51,7 @@ export function ToolForm({ initialValues, submitLabel, isPending, onSubmit, onCa
         value={values.name}
         maxLength={TEXT_LIMITS.toolName}
         error={nameError}
+        inputRef={nameInput}
         hint="For example: Cordless drill"
         isRequired
         onChange={(name) => update({ name })}

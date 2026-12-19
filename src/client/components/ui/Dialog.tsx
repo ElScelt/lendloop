@@ -18,16 +18,15 @@ export function Dialog({ open, onOpenChange, title, description, children }: Pro
       <BaseDialog.Portal>
         <BaseDialog.Backdrop className={styles.backdrop} />
         <BaseDialog.Popup className={styles.popup}>
-          <header className={styles.header}>
-            <BaseDialog.Title className={styles.title}>{title}</BaseDialog.Title>
-            <BaseDialog.Close className={styles.close} aria-label="Close">
-              <X aria-hidden />
-            </BaseDialog.Close>
-          </header>
+          <BaseDialog.Title className={styles.title}>{title}</BaseDialog.Title>
           {description && (
             <BaseDialog.Description className={styles.description}>{description}</BaseDialog.Description>
           )}
           {children}
+          {/* Last in the page order, so opening the dialog focuses the first field, not the X. */}
+          <BaseDialog.Close className={styles.close} aria-label="Close">
+            <X aria-hidden />
+          </BaseDialog.Close>
         </BaseDialog.Popup>
       </BaseDialog.Portal>
     </BaseDialog.Root>

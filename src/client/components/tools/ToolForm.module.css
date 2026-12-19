@@ -19,12 +19,12 @@
   }
 }
 
-.error {
+.dateMessage {
   font-size: var(--text-sm);
   color: var(--color-gray-600);
 }
 
-.error[role="alert"] {
+.dateMessage[role="alert"] {
   color: var(--color-danger-700);
   font-weight: 600;
 }

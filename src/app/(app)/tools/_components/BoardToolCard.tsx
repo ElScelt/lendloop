@@ -10,7 +10,6 @@ import { ToolTag } from "@/client/components/tools/ToolTag";
 import { TrustedBadge } from "@/client/components/tools/TrustedBadge";
 import { buttonClassName } from "@/client/components/ui/Button";
 import { ROUTES } from "@/lib/constants";
-import styles from "./BrowseTools.module.css";
 
 type BoardTool = FunctionReturnType<typeof api.tools.list>[number];
 
@@ -22,24 +21,30 @@ export function BoardToolCard({ tool, isAdmin }: { tool: BoardTool; isAdmin: boo
       condition={tool.condition}
       description={tool.description}
       status={<AvailabilityBadge availability={tool.availability} />}
-      footer={
+      meta={
         <>
-          <span className={styles.owner}>
-            {tool.isMine ? "Your listing" : `Lent by ${tool.ownerName}`}
-            {tool.isTrustedLender && <TrustedBadge />}
-          </span>
-          <span className={styles.actions}>
-            {isAdmin && !tool.isMine && <RemoveToolButton toolId={tool.id} toolName={tool.name} />}
-            {tool.isMine ? (
-              <Link href={ROUTES.myListings} className={buttonClassName("ghost", "sm")}>
-                Manage
-              </Link>
-            ) : (
-              <BorrowButton toolId={tool.id} toolName={tool.name} ownerName={tool.ownerName} />
-            )}
-          </span>
+          {tool.isMine ? "Your listing" : `Lent by ${tool.ownerName}`}
+          {tool.isTrustedLender && <TrustedBadge />}
         </>
       }
+      actions={tool.isMine ? <ManageLink /> : <NeighborActions tool={tool} isAdmin={isAdmin} />}
     />
+  );
+}
+
+function NeighborActions({ tool, isAdmin }: { tool: BoardTool; isAdmin: boolean }) {
+  return (
+    <>
+      {isAdmin && <RemoveToolButton toolId={tool.id} toolName={tool.name} />}
+      <BorrowButton toolId={tool.id} toolName={tool.name} ownerName={tool.ownerName} />
+    </>
+  );
+}
+
+function ManageLink() {
+  return (
+    <Link href={ROUTES.myListings} className={buttonClassName("secondary", "sm")}>
+      Manage in My listings
+    </Link>
   );
 }

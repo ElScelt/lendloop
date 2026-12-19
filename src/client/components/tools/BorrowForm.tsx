@@ -3,7 +3,7 @@
 import { MAX_LOAN_DAYS } from "@convex/model/constants";
 import { addDays, type DayRange } from "@convex/model/dates";
 import { checkLoanDates } from "@convex/model/loanRules";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { Button } from "../ui/Button";
 import { DateField } from "../ui/DateField";
 import dialogStyles from "../ui/Dialog.module.css";
@@ -25,18 +25,21 @@ export function BorrowForm({ today, isPending, onSubmit, onCancel }: Props) {
   const errorId = useId();
   const [dates, setDates] = useState({ startDate: today, endDate: addDays(today, DEFAULT_LOAN_LENGTH_DAYS) });
   const [error, setError] = useState<string | null>(null);
+  const startInput = useRef<HTMLInputElement>(null);
 
   function submit(event: React.FormEvent) {
     event.preventDefault();
     const problem = checkLoanDates(dates, today);
     setError(problem);
     if (problem === null) onSubmit(dates);
+    else startInput.current?.focus();
   }
 
   return (
     <form className={styles.form} onSubmit={submit} noValidate>
       <div className={styles.row}>
         <DateField
+          inputRef={startInput}
           label="From"
           value={dates.startDate}
           min={today}
@@ -54,7 +57,7 @@ export function BorrowForm({ today, isPending, onSubmit, onCancel }: Props) {
           onChange={(endDate) => setDates((current) => ({ ...current, endDate }))}
         />
       </div>
-      <p id={errorId} className={styles.error} role={error ? "alert" : undefined}>
+      <p id={errorId} className={styles.dateMessage} role={error ? "alert" : undefined}>
         {error ?? `You can borrow for up to ${MAX_LOAN_DAYS} days.`}
       </p>
       <div className={dialogStyles.actions}>

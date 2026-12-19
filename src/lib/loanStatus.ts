@@ -19,3 +19,21 @@ export function actionsFor(status: LoanStatus, viewer: LoanViewer): LoanAction[]
 export function displayStatus(loan: { status: LoanStatus; endDate: string }, today: string): DisplayStatus {
   return loan.status === "approved" && loan.endDate < today ? "overdue" : loan.status;
 }
+
+/** Lower number = shown higher: what needs someone's attention comes first. */
+const URGENCY: Record<DisplayStatus, number> = {
+  requested: 0,
+  overdue: 1,
+  approved: 2,
+  returned: 3,
+  declined: 3,
+  cancelled: 3,
+};
+
+/** Keeps the newest-first order inside each group (the sort is stable). */
+export function sortByUrgency<Loan extends { status: LoanStatus; endDate: string }>(
+  loans: readonly Loan[],
+  today: string,
+): Loan[] {
+  return [...loans].sort((a, b) => URGENCY[displayStatus(a, today)] - URGENCY[displayStatus(b, today)]);
+}

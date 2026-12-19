@@ -38,14 +38,8 @@
   transform: translateY(calc(-50% + 0.75rem));
 }
 
-.header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-4);
-}
-
 .title {
+  padding-right: var(--space-7);
   font-size: var(--text-lg);
 }
 
@@ -55,12 +49,13 @@
 }
 
 .close {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
   display: grid;
   place-items: center;
-  flex-shrink: 0;
   width: var(--tap-target);
   height: var(--tap-target);
-  margin: calc(var(--space-2) * -1) calc(var(--space-2) * -1) 0 0;
   border: 0;
   border-radius: var(--radius-pill);
   background: transparent;

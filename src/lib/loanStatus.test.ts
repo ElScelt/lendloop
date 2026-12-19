@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { actionsFor, displayStatus } from "./loanStatus";
+import { actionsFor, displayStatus, sortByUrgency } from "./loanStatus";
 
 describe("actionsFor", () => {
   it("lets the lender answer a new request", () => {
@@ -27,5 +27,22 @@ describe("displayStatus", () => {
 
   it("keeps the stored status otherwise", () => {
     expect(displayStatus({ status: "approved", endDate: "2026-12-19" }, "2026-12-19")).toBe("approved");
+  });
+});
+
+describe("sortByUrgency", () => {
+  const today = "2026-12-19";
+
+  it("puts waiting requests first, then overdue and current loans, then finished ones", () => {
+    const loans = [
+      { id: "returned", status: "returned" as const, endDate: "2026-12-10" },
+      { id: "current", status: "approved" as const, endDate: "2026-12-25" },
+      { id: "waiting", status: "requested" as const, endDate: "2026-12-22" },
+      { id: "overdue", status: "approved" as const, endDate: "2026-12-17" },
+    ];
+
+    const sorted = sortByUrgency(loans, today);
+
+    expect(sorted.map((loan) => loan.id)).toEqual(["waiting", "overdue", "current", "returned"]);
   });
 });

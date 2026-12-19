@@ -3,7 +3,7 @@
 import type { LoanView } from "@convex/model/loanViews";
 import { useToday } from "@/client/hooks/useToday";
 import { SKELETON_COUNT } from "@/lib/constants";
-import type { LoanViewer } from "@/lib/loanStatus";
+import { sortByUrgency, type LoanViewer } from "@/lib/loanStatus";
 import { LoadingRegion, Skeleton } from "../ui/Skeleton";
 import { LoanCard } from "./LoanCard";
 import styles from "./LoanCard.module.css";
@@ -21,7 +21,7 @@ export function LoanList({ loans, viewer, label, emptyState }: Props) {
   if (loans.length === 0) return emptyState;
   return (
     <ul className={styles.list} aria-label={label}>
-      {loans.map((loan) => (
+      {sortByUrgency(loans, today).map((loan) => (
         <li key={loan.id}>
           <LoanCard loan={loan} viewer={viewer} today={today} />
         </li>
@@ -38,6 +38,7 @@ function LoanListSkeleton({ label }: { label: string }) {
           <div key={index} className={styles.card}>
             <Skeleton width="40%" height="1.5rem" />
             <Skeleton width="60%" />
+            <Skeleton width="25%" height="0.75rem" />
           </div>
         ))}
       </div>

@@ -10,9 +10,11 @@ type Props = {
   onChange: (value: string) => void;
   hasError?: boolean;
   describedBy?: string;
+  inputRef?: React.Ref<HTMLInputElement>;
 };
 
-export function DateField({ label, value, min, max, onChange, hasError, describedBy }: Props) {
+export function DateField(props: Props) {
+  const { label, value, min, max, onChange, hasError, describedBy, inputRef } = props;
   const id = useId();
   return (
     <div className={styles.field}>
@@ -21,6 +23,7 @@ export function DateField({ label, value, min, max, onChange, hasError, describe
       </label>
       <input
         id={id}
+        ref={inputRef}
         type="date"
         className={styles.input}
         value={value}

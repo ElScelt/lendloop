@@ -1,16 +1,8 @@
-.actions {
-  display: inline-flex;
-  gap: var(--space-1);
-  margin-left: auto;
-}
-
 .quiet {
-  font-size: var(--text-sm);
   color: var(--color-gray-600);
 }
 
 .requests {
-  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--color-brand-700);
 }

@@ -21,13 +21,11 @@ export function MyToolCard({ tool }: { tool: MyTool }) {
       condition={condition}
       description={description}
       status={<AvailabilityBadge availability={tool.availability} />}
-      footer={
+      meta={<RequestsLink count={tool.openRequestCount} />}
+      actions={
         <>
-          <RequestsLink count={tool.openRequestCount} />
-          <span className={styles.actions}>
-            <EditToolButton toolId={id} values={{ name, category, condition, description }} />
-            <RemoveToolButton toolId={id} toolName={name} />
-          </span>
+          <EditToolButton toolId={id} values={{ name, category, condition, description }} />
+          <RemoveToolButton toolId={id} toolName={name} />
         </>
       }
     />

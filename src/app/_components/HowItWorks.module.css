@@ -21,7 +21,7 @@
   right: var(--space-4);
   font-family: var(--font-mono), monospace;
   font-size: var(--text-sm);
-  color: var(--color-gray-500);
+  color: var(--color-gray-600);
 }
 
 .icon {

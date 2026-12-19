@@ -11,18 +11,11 @@ type Props = {
   hint?: string;
   isMultiline?: boolean;
   isRequired?: boolean;
+  inputRef?: React.Ref<HTMLInputElement>;
 };
 
-export function TextField({
-  label,
-  value,
-  onChange,
-  maxLength,
-  error,
-  hint,
-  isMultiline,
-  isRequired,
-}: Props) {
+export function TextField(props: Props) {
+  const { label, value, onChange, maxLength, error, hint, isMultiline, isRequired, inputRef } = props;
   const id = useId();
   const messageId = `${id}-message`;
   const inputProps = {
@@ -42,7 +35,11 @@ export function TextField({
       <label htmlFor={id} className={styles.label}>
         {label}
       </label>
-      {isMultiline ? <textarea rows={3} {...inputProps} /> : <input type="text" {...inputProps} />}
+      {isMultiline ? (
+        <textarea rows={3} {...inputProps} />
+      ) : (
+        <input type="text" ref={inputRef} {...inputProps} />
+      )}
       <div id={messageId} className={styles.message}>
         <span className={error ? styles.error : undefined}>{error ?? hint}</span>
         <span className={styles.count}>
