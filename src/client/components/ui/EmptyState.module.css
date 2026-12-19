@@ -1,11 +1,13 @@
+/* An empty list reads like a blank catalogue page: a ruled box with a big caption and one action. */
+
 .empty {
   display: grid;
-  justify-items: center;
+  justify-items: start;
   gap: var(--space-3);
-  padding: var(--space-7) var(--space-5);
-  border: 1px dashed var(--color-gray-300);
-  border-radius: var(--radius-md);
-  text-align: center;
+  padding: var(--space-6);
+  border: var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
 }
 
 .icon {
@@ -13,9 +15,10 @@
   place-items: center;
   width: 3rem;
   height: 3rem;
-  border-radius: var(--radius-pill);
-  background: var(--color-brand-50);
-  color: var(--color-brand-600);
+  border: var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--color-brand);
+  color: var(--color-ink);
 }
 
 .icon svg {
@@ -24,10 +27,21 @@
 }
 
 .title {
-  font-size: var(--text-lg);
+  font-size: var(--text-xl);
+  font-stretch: var(--stretch-wide);
+  font-weight: 800;
+  line-height: var(--leading-snug);
+  text-transform: uppercase;
 }
 
 .text {
-  max-width: 36ch;
-  color: var(--color-gray-600);
+  max-width: 46ch;
+  color: var(--color-gray-700);
+}
+
+/* Errors keep the same layout but switch the icon tag to the danger colours. */
+.empty[data-tone="error"] .icon {
+  border-color: var(--color-danger-700);
+  background: var(--color-danger-100);
+  color: var(--color-danger-700);
 }

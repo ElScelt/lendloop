@@ -1,3 +1,6 @@
+/* A loan reads like a ticket: a strip in the tool's category colour on the left (same colour as
+   on the board), the tool in wide caps, people and dates as spec lines, status and buttons right. */
+
 .list {
   display: grid;
   gap: var(--space-3);
@@ -9,19 +12,38 @@
 .card {
   display: grid;
   gap: var(--space-3);
-  padding: var(--space-4);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-sm);
+  padding: var(--space-4) var(--space-4) var(--space-4) calc(var(--space-4) + 0.75rem);
+  border: var(--line);
+  border-radius: var(--radius-sm);
+  background:
+    linear-gradient(var(--cat, var(--color-gray-200)), var(--cat, var(--color-gray-200))) left / 0.75rem 100%
+      no-repeat,
+    var(--color-surface);
+  /* The strip is drawn as a background so it never shifts the content. */
+  box-shadow: inset calc(0.75rem + var(--line-width)) 0 0 -0.75rem var(--color-ink);
 }
 
 .main {
   display: grid;
   gap: var(--space-1);
+  min-width: 0;
+}
+
+.category {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-gray-600);
 }
 
 .tool {
   font-size: var(--text-lg);
+  font-stretch: var(--stretch-wide);
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
 
 .people {
@@ -29,24 +51,30 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
+  margin-top: var(--space-1);
   color: var(--color-gray-700);
 }
 
 .dates {
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: var(--text-sm);
-  color: var(--color-gray-600);
+  color: var(--color-ink);
 }
 
 .activity {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1) var(--space-4);
-  margin: var(--space-1) 0 0;
-  padding: 0;
+  margin: var(--space-2) 0 0;
+  padding: var(--space-2) 0 0;
+  border-top: var(--line-soft);
   list-style: none;
   font-size: var(--text-xs);
   color: var(--color-gray-600);
+}
+
+.activity:empty {
+  display: none;
 }
 
 .activity li {

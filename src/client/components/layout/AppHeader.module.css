@@ -1,3 +1,6 @@
+/* Top bar: paper background closed by an ink rule. Nav items are mono caps; the current page is
+   shown inverted (ink fill), so "where am I" is readable at a glance and not by colour alone. */
+
 .header {
   position: sticky;
   top: 0;
@@ -7,9 +10,9 @@
     "logo account"
     "nav nav";
   align-items: center;
-  padding: var(--space-3) max(var(--space-4), (100% - var(--content-width)) / 2 + var(--space-4)) 0;
+  padding: var(--space-2) max(var(--space-4), (100% - var(--content-width)) / 2 + var(--space-4)) 0;
   background: var(--color-paper);
-  border-bottom: 1px solid var(--color-gray-200);
+  border-bottom: var(--line);
 }
 
 .logo {
@@ -27,6 +30,7 @@
 .nav {
   grid-area: nav;
   display: flex;
+  margin-inline: calc(var(--space-2) * -1);
   overflow-x: auto;
   scrollbar-width: none;
   /* On a narrow phone the last link may scroll; the fade shows there is more. */
@@ -38,20 +42,25 @@
   align-items: center;
   min-height: var(--tap-target);
   padding: 0 var(--space-2);
-  border-bottom: 3px solid transparent;
-  color: var(--color-gray-600);
-  font-weight: 600;
+  color: var(--color-gray-700);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-label);
   text-decoration: none;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
 .link:hover {
   color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
 }
 
 .link[aria-current="page"] {
-  border-bottom-color: var(--color-brand-600);
-  color: var(--color-ink);
+  background: var(--color-ink);
+  color: var(--color-surface);
+  text-decoration: none;
 }
 
 @media (min-width: 48rem) {
@@ -63,13 +72,13 @@
   }
 
   .nav {
-    align-self: end;
-    gap: var(--space-2);
-    min-height: 4rem;
+    align-self: stretch;
+    margin-inline: 0;
     mask-image: none;
   }
 
   .link {
     min-height: 4rem;
+    padding: 0 var(--space-3);
   }
 }

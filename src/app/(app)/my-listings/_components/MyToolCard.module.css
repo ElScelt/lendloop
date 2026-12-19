@@ -2,7 +2,12 @@
   color: var(--color-gray-600);
 }
 
+/* Waiting requests are the one thing an owner must act on, so the link is a yellow tag. */
 .requests {
-  font-weight: 600;
-  color: var(--color-brand-700);
+  padding: 1px var(--space-2);
+  border: 1px solid var(--color-ink);
+  background: var(--color-brand);
+  color: var(--color-ink);
+  font-weight: 700;
+  text-decoration-thickness: 1px;
 }

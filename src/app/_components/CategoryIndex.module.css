@@ -1,0 +1,53 @@
+/* Two columns of colour tiles with shared ink rules, like a type specimen's colour chips.
+   The rules are the ink background showing through a 1.5px gap, so they never double up. */
+
+.index {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--line-width);
+  margin: 0;
+  padding: 0;
+  border: var(--line);
+  background: var(--color-ink);
+  list-style: none;
+}
+
+.tile {
+  display: grid;
+  align-content: space-between;
+  gap: var(--space-4);
+  min-height: 6.5rem;
+  padding: var(--space-3);
+  background: var(--cat);
+  color: var(--cat-ink);
+}
+
+.number {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-label);
+}
+
+.name {
+  font-size: var(--text-md);
+  font-stretch: var(--stretch-wide);
+  font-weight: 800;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+@media (min-width: 40rem) {
+  .index {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .tile {
+    min-height: 8rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .index {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

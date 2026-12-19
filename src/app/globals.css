@@ -1,29 +1,51 @@
-/* LendLoop design tokens and base styles. Components use only these variables. */
+/* LendLoop design tokens and base styles. Components use only these variables.
+   Direction: a colour-coded tool catalogue. Black ink rules on light paper, square corners,
+   one flat colour per tool category, and type that does the decorating (see docs/DECISIONS.md). */
 
 :root {
-  /* Colour: warm paper, dark ink, one hardware-orange accent. */
-  --color-paper: #f4f0e6;
-  --color-surface: #fffdf8;
-  --color-ink: #1c1a16;
-  --color-gray-800: #2e2b25;
-  --color-gray-700: #47433b;
-  --color-gray-600: #5f5a50;
-  --color-gray-500: #7a7468;
-  --color-gray-400: #a19a8d;
-  --color-gray-300: #cdc6b8;
-  --color-gray-200: #e3ddd0;
-  --color-gray-100: #ece7db;
-  --color-brand-700: #9c3a0d;
-  --color-brand-600: #c2410c;
-  --color-brand-100: #fbe2d4;
-  --color-brand-50: #fdf2eb;
-  --color-success-700: #2c6a44;
-  --color-success-100: #dcefe1;
-  --color-warning-700: #845400;
-  --color-warning-100: #faecc8;
-  --color-danger-700: #b3261e;
-  --color-danger-100: #f9dedc;
-  --color-focus: #2563eb;
+  /* Neutrals: near-black ink on a light, neutral paper. */
+  --color-paper: #f1f0eb;
+  --color-surface: #ffffff;
+  --color-ink: #111111;
+  --color-gray-800: #262624;
+  --color-gray-700: #3d3d39;
+  --color-gray-600: #55554f;
+  --color-gray-500: #73736b;
+  --color-gray-400: #9c9c93;
+  --color-gray-300: #c6c6bc;
+  --color-gray-200: #dcdcd3;
+  --color-gray-100: #e8e7e0;
+
+  /* One brand accent: signal yellow, as on tool cases and warning tape. Always with ink text. */
+  --color-brand: #ffc81e;
+  --color-brand-soft: #fff1bd;
+
+  /* Status colours (text colours pass 4.5:1 on their soft backgrounds). */
+  --color-success-700: #11663a;
+  --color-success-100: #d3efdc;
+  --color-warning-700: #7a4a00;
+  --color-warning-100: #ffe7a3;
+  --color-danger-700: #b8231b;
+  --color-danger-100: #fddcd8;
+  --color-focus: #2b5bff;
+
+  /* Category colours: each category has one flat colour and a text colour that reads on it. */
+  --cat-power: #ffc81e;
+  --cat-power-ink: #111111;
+  --cat-hand: #2b4bff;
+  --cat-hand-ink: #ffffff;
+  --cat-garden: #167a3e;
+  --cat-garden-ink: #ffffff;
+  --cat-ladders: #ff5c1f;
+  --cat-ladders-ink: #111111;
+  --cat-cleaning: #4cc4d6;
+  --cat-cleaning-ink: #111111;
+  --cat-painting: #ff8fc4;
+  --cat-painting-ink: #111111;
+  --cat-outdoor: #6f5228;
+  --cat-outdoor-ink: #ffffff;
+  --cat-other: #c6c6bc;
+  --cat-other-ink: #111111;
 
   /* Spacing scale (px): 4, 8, 12, 16, 24, 32, 48, 64. */
   --space-1: 0.25rem;
@@ -35,26 +57,67 @@
   --space-7: 3rem;
   --space-8: 4rem;
 
-  /* Type scale. */
+  /* Type scale: 12, 14, 16, 20, 28, and a fluid display size. */
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-md: 1rem;
   --text-lg: 1.25rem;
   --text-xl: 1.75rem;
-  --text-2xl: clamp(2.25rem, 5vw, 3.5rem);
-  --leading-tight: 1.15;
+  --text-2xl: clamp(2.5rem, 6.5vw, 5rem);
+  --leading-tight: 1;
+  --leading-snug: 1.2;
   --leading-body: 1.5;
+  --tracking-label: 0.06em;
+  --stretch-wide: 125%;
+  --stretch-normal: 100%;
 
-  --radius-sm: 0.5rem;
-  --radius-md: 0.875rem;
-  --radius-pill: 999px;
-  --shadow-sm: 0 1px 2px rgb(28 26 22 / 0.06), 0 1px 1px rgb(28 26 22 / 0.04);
-  --shadow-md: 0 8px 24px rgb(28 26 22 / 0.1), 0 2px 6px rgb(28 26 22 / 0.06);
-  --shadow-lg: 0 24px 64px rgb(28 26 22 / 0.18);
+  /* Lines and corners: ink rules do the separating, corners stay square. */
+  --line-width: 1.5px;
+  --line: var(--line-width) solid var(--color-ink);
+  --line-soft: 1px solid var(--color-gray-200);
+  --radius-sm: 2px;
+  --radius-dot: 999px;
+  /* Only floating layers (dialogs, menus, toasts) get a shadow: a hard offset, like a printed card. */
+  --shadow-float: 6px 6px 0 var(--color-ink);
 
   --content-width: 72rem;
   --tap-target: 2.75rem;
-  --duration-fast: 150ms;
+  --duration-fast: 120ms;
+}
+
+/* Category colours: an element with data-category gets --cat (the fill) and --cat-ink (text on it).
+   The slugs come from src/lib/categories.ts. */
+[data-category="power"] {
+  --cat: var(--cat-power);
+  --cat-ink: var(--cat-power-ink);
+}
+[data-category="hand"] {
+  --cat: var(--cat-hand);
+  --cat-ink: var(--cat-hand-ink);
+}
+[data-category="garden"] {
+  --cat: var(--cat-garden);
+  --cat-ink: var(--cat-garden-ink);
+}
+[data-category="ladders"] {
+  --cat: var(--cat-ladders);
+  --cat-ink: var(--cat-ladders-ink);
+}
+[data-category="cleaning"] {
+  --cat: var(--cat-cleaning);
+  --cat-ink: var(--cat-cleaning-ink);
+}
+[data-category="painting"] {
+  --cat: var(--cat-painting);
+  --cat-ink: var(--cat-painting-ink);
+}
+[data-category="outdoor"] {
+  --cat: var(--cat-outdoor);
+  --cat-ink: var(--cat-outdoor-ink);
+}
+[data-category="other"] {
+  --cat: var(--cat-other);
+  --cat-ink: var(--cat-other-ink);
 }
 
 *,
@@ -82,9 +145,8 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-family: var(--font-display), system-ui, sans-serif;
-  line-height: var(--leading-tight);
-  letter-spacing: -0.02em;
+  font-family: var(--font-body), system-ui, sans-serif;
+  line-height: var(--leading-snug);
   text-wrap: balance;
 }
 
@@ -95,11 +157,17 @@ p {
 
 a {
   color: inherit;
+  text-underline-offset: 0.2em;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-focus);
+  outline: 3px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-brand);
+  color: var(--color-ink);
 }
 
 @media (prefers-reduced-motion: reduce) {

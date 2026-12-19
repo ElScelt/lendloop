@@ -4,8 +4,11 @@
 }
 
 .label {
-  font-size: var(--text-sm);
-  font-weight: 600;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
 }
 
 .hiddenLabel {
@@ -25,7 +28,7 @@
   min-width: 12rem;
   min-height: var(--tap-target);
   padding: 0 var(--space-3) 0 var(--space-4);
-  border: 1px solid var(--color-gray-300);
+  border: var(--line);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
   color: var(--color-ink);
@@ -35,12 +38,12 @@
 
 .trigger:hover,
 .trigger[data-popup-open] {
-  border-color: var(--color-gray-500);
+  background: var(--color-paper);
 }
 
 .icon {
   display: flex;
-  color: var(--color-gray-500);
+  color: var(--color-ink);
 }
 
 .icon svg,
@@ -59,10 +62,10 @@
   max-height: var(--available-height);
   overflow-y: auto;
   padding: var(--space-1);
-  border: 1px solid var(--color-gray-200);
+  border: var(--line);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-float);
 }
 
 .item {
@@ -72,19 +75,19 @@
   gap: var(--space-2);
   min-height: 2.5rem;
   padding: 0 var(--space-3) 0 var(--space-2);
-  border-radius: calc(var(--radius-sm) - 2px);
+  border-radius: 0;
   outline: 0;
   cursor: default;
 }
 
 .item[data-highlighted] {
-  background: var(--color-brand-50);
+  background: var(--color-brand);
 }
 
 .indicator {
   grid-column: 1;
   display: flex;
-  color: var(--color-brand-600);
+  color: var(--color-ink);
 }
 
 .item > :last-child {

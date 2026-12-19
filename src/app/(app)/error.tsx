@@ -8,6 +8,7 @@ import { errorMessage } from "@/lib/errors";
 export default function SignedInError({ error, reset }: { error: Error; reset: () => void }) {
   return (
     <EmptyState
+      tone="error"
       icon={<RefreshCw />}
       title="This page didn't load"
       text={errorMessage(error)}

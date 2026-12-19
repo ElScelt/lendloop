@@ -1,9 +1,10 @@
 "use client";
 // Start and return dates, checked with the same rules the server uses (convex/model/loanRules.ts).
 import { MAX_LOAN_DAYS } from "@convex/model/constants";
-import { addDays, type DayRange } from "@convex/model/dates";
+import { addDays, daysBetween, type DayRange } from "@convex/model/dates";
 import { checkLoanDates } from "@convex/model/loanRules";
 import { useId, useRef, useState } from "react";
+import { formatDayRange } from "@/lib/dates";
 import { Button } from "../ui/Button";
 import { DateField } from "../ui/DateField";
 import dialogStyles from "../ui/Dialog.module.css";
@@ -58,7 +59,7 @@ export function BorrowForm({ today, isPending, onSubmit, onCancel }: Props) {
         />
       </div>
       <p id={errorId} className={styles.dateMessage} role={error ? "alert" : undefined}>
-        {error ?? `You can borrow for up to ${MAX_LOAN_DAYS} days.`}
+        {error ?? <DatesSummary dates={dates} today={today} />}
       </p>
       <div className={dialogStyles.actions}>
         <Button variant="ghost" onClick={onCancel}>
@@ -69,5 +70,20 @@ export function BorrowForm({ today, isPending, onSubmit, onCancel }: Props) {
         </Button>
       </div>
     </form>
+  );
+}
+
+/** While the dates are fine, says how long the loan is, so nobody has to count days. */
+function DatesSummary({ dates, today }: { dates: LoanDates; today: string }) {
+  const limit = `You can borrow for up to ${MAX_LOAN_DAYS} days.`;
+  if (checkLoanDates(dates, today) !== null) return limit;
+  const days = daysBetween(dates.startDate, dates.endDate) + 1;
+  return (
+    <>
+      <strong className={styles.length}>
+        {days} {days === 1 ? "day" : "days"}
+      </strong>{" "}
+      · {formatDayRange(dates.startDate, dates.endDate)}. {limit}
+    </>
   );
 }

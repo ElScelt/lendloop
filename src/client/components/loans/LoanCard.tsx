@@ -1,6 +1,7 @@
 "use client";
 // One borrow request or loan, as the lender, the borrower or an admin sees it.
 import type { LoanView } from "@convex/model/loanViews";
+import { categorySlug } from "@/lib/categories";
 import { formatDayRange } from "@/lib/dates";
 import { actionsFor, type LoanViewer } from "@/lib/loanStatus";
 import { TrustedBadge } from "../tools/TrustedBadge";
@@ -14,8 +15,9 @@ type Props = { loan: LoanView; viewer: LoanViewer | "admin"; today: string };
 export function LoanCard({ loan, viewer, today }: Props) {
   const actions = viewer === "admin" ? [] : actionsFor(loan.status, viewer);
   return (
-    <article className={styles.card}>
+    <article className={styles.card} data-category={categorySlug(loan.toolCategory)}>
       <div className={styles.main}>
+        <p className={styles.category}>{loan.toolCategory}</p>
         <h3 className={styles.tool}>{loan.toolName}</h3>
         <p className={styles.people}>
           <PeopleLine loan={loan} viewer={viewer} />

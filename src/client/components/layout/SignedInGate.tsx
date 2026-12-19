@@ -15,7 +15,7 @@ export function SignedInGate({ children }: { children: React.ReactNode }) {
   if (status === "ready") return children;
   if (status === "loading") return <AccountSkeleton />;
   const text = status === "notConnected" ? NOT_CONNECTED_MESSAGE : GENERIC_ERROR_MESSAGE;
-  return <EmptyState icon={<RefreshCw />} title="We couldn't load your account" text={text} />;
+  return <EmptyState tone="error" icon={<RefreshCw />} title="We couldn't load your account" text={text} />;
 }
 
 function AccountSkeleton() {

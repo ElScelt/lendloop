@@ -1,3 +1,5 @@
+/* Each page opens like a catalogue section: a big wide title, one line of help, an ink rule. */
+
 .header {
   display: flex;
   flex-wrap: wrap;
@@ -5,6 +7,8 @@
   justify-content: space-between;
   gap: var(--space-4);
   margin-bottom: var(--space-5);
+  padding-bottom: var(--space-4);
+  border-bottom: var(--line);
 }
 
 .text {
@@ -14,9 +18,13 @@
 
 .title {
   font-size: var(--text-xl);
+  font-stretch: var(--stretch-wide);
+  font-weight: 850;
+  line-height: var(--leading-tight);
+  text-transform: uppercase;
 }
 
 .description {
   max-width: 60ch;
-  color: var(--color-gray-600);
+  color: var(--color-gray-700);
 }

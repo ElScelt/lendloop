@@ -1,39 +1,58 @@
+/* Three columns between ink rules, each opened by a big mono step number. */
+
 .steps {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: var(--space-4);
   margin: 0;
   padding: 0;
+  border-block: var(--line);
   list-style: none;
 }
 
 .step {
-  position: relative;
   display: grid;
+  align-content: start;
   gap: var(--space-2);
-  padding: var(--space-5);
-  border-top: 3px solid var(--color-ink);
+  padding: var(--space-5) 0;
+}
+
+.step + .step {
+  border-top: var(--line-soft);
 }
 
 .number {
-  position: absolute;
-  top: var(--space-4);
-  right: var(--space-4);
-  font-family: var(--font-mono), monospace;
-  font-size: var(--text-sm);
-  color: var(--color-gray-600);
-}
-
-.icon {
-  width: 1.75rem;
-  height: 1.75rem;
-  color: var(--color-brand-600);
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: var(--text-xl);
+  line-height: 1;
 }
 
 .title {
+  margin-top: var(--space-3);
   font-size: var(--text-lg);
+  font-stretch: var(--stretch-wide);
+  font-weight: 800;
+  text-transform: uppercase;
 }
 
 .text {
-  color: var(--color-gray-600);
+  max-width: 36ch;
+  color: var(--color-gray-700);
+}
+
+@media (min-width: 48rem) {
+  .steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .step {
+    padding: var(--space-5) var(--space-5) var(--space-6);
+  }
+
+  .step:first-child {
+    padding-left: 0;
+  }
+
+  .step + .step {
+    border-top: 0;
+    border-left: var(--line);
+  }
 }

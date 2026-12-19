@@ -36,9 +36,11 @@ function LoanListSkeleton({ label }: { label: string }) {
       <div className={styles.list}>
         {Array.from({ length: SKELETON_COUNT }, (_, index) => (
           <div key={index} className={styles.card}>
-            <Skeleton width="40%" height="1.5rem" />
-            <Skeleton width="60%" />
-            <Skeleton width="25%" height="0.75rem" />
+            <div className={styles.main}>
+              <Skeleton width="6rem" height="0.75rem" />
+              <Skeleton width="40%" height="1.5rem" />
+              <Skeleton width="60%" />
+            </div>
           </div>
         ))}
       </div>
