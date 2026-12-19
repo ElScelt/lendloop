@@ -233,3 +233,7 @@ logo itself was kept on purpose.
 **Checked after the fixes** (mock-data copy, 1280px and 390px): no contrast failures, no
 horizontal overflow (a wide admin table scrolls inside its own box), no control under 24x24px,
 5 font sizes in the app and 6 on the landing page, keyboard and dialog focus as before.
+
+## 2026-12-19 · Phone navigation and moderation
+
+Keep the five labeled tabs. Reserve their height during keyboard scrolling because the second Borrow button could receive focus behind them. Stack listing facts on narrow screens so a moderator sees the tool and the full Remove action together. Horizontal scrolling separated those two facts.

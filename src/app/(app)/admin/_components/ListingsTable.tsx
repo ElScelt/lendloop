@@ -5,6 +5,7 @@ import { api } from "@convex/_generated/api";
 import { CategoryIcon } from "@/client/components/tools/CategoryIcon";
 import { RemoveToolButton } from "@/client/components/tools/RemoveToolButton";
 import { LoadingRegion, Skeleton } from "@/client/components/ui/Skeleton";
+import listingStyles from "./ListingsTable.module.css";
 import styles from "./AdminDashboard.module.css";
 
 export function ListingsTable() {
@@ -19,7 +20,7 @@ export function ListingsTable() {
 
   return (
     <div className={styles.scroller}>
-      <table className={styles.table}>
+      <table className={`${styles.table} ${listingStyles.listings}`}>
         <thead>
           <tr>
             <th scope="col">Tool</th>
@@ -42,8 +43,18 @@ export function ListingsTable() {
                   </span>
                 </span>
               </td>
-              <td>{tool.ownerName}</td>
-              <td className={styles.number}>{tool.openRequestCount}</td>
+              <td>
+                <span className={listingStyles.label} aria-hidden>
+                  Lender{" "}
+                </span>
+                {tool.ownerName}
+              </td>
+              <td className={styles.number}>
+                <span className={listingStyles.label} aria-hidden>
+                  Requests{" "}
+                </span>
+                {tool.openRequestCount}
+              </td>
               <td className={styles.end}>
                 <RemoveToolButton toolId={tool.id} toolName={tool.name} />
               </td>

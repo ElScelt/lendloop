@@ -88,6 +88,8 @@
 
   --content-width: 72rem;
   --tap-target: 2.75rem;
+  --tab-height: 3.5rem;
+  --tab-space: calc(var(--tab-height) + env(safe-area-inset-bottom));
   --duration-fast: 120ms;
 }
 
