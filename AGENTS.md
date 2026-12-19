@@ -183,6 +183,7 @@ docker-compose.yml       local n8n
 
 ## Git
 
+- Never add co-author or AI attribution trailers to commits.
 - Atomic commits: one complete, working change each (code + its tests), Conventional Commits: `feat(loans): approve and decline requests`.
 - Commit only when `npm run check` passes. Never commit `.env*` (except `.env.example`).
 - Never force push, rewrite history or delete branches without asking.
