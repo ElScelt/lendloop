@@ -1,24 +1,16 @@
-/* Filter chips: every option visible at once (no dropdown to open), each with its colour swatch.
-   The pressed chip is inverted to ink, so the state does not depend on colour. */
-
-/* On a phone the chips scroll sideways in one row (the fade shows there are more), so the
-   tools start near the top; from tablet width up they wrap and all show at once. */
+/* Keep the selected category visible even on a narrow phone. */
 .group {
-  display: flex;
-  gap: var(--space-2);
-  max-width: 100%;
-  margin: calc(var(--space-1) * -1);
-  padding: var(--space-1);
-  overflow-x: auto;
-  scrollbar-width: none;
-  mask-image: linear-gradient(to right, black 85%, transparent);
+  display: none;
 }
 
 @media (min-width: 48rem) {
+  .compact {
+    display: none;
+  }
   .group {
+    display: flex;
+    gap: var(--space-2);
     flex-wrap: wrap;
-    overflow-x: visible;
-    mask-image: none;
   }
 }
 
@@ -26,7 +18,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  min-height: 2.25rem;
+  min-height: var(--tap-target);
   padding: 0 var(--space-3);
   border: var(--line);
   border-radius: var(--radius-sm);
@@ -55,10 +47,6 @@
 .swatch {
   width: 0.75rem;
   height: 0.75rem;
-  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-dot);
   background: var(--cat);
-}
-
-.chip[data-pressed] .swatch {
-  border-color: var(--color-surface);
 }

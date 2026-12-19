@@ -1,4 +1,4 @@
-/* Top bar: paper background closed by an ink rule. The current page is inverted (ink fill), so
+/* Top bar: paper background closed by an ink rule. The current page has a yellow rule, so
    "where am I" does not depend on colour. On phones the nav is a fixed bottom tab bar with icons,
    because a sideways-scrolling row hid Incoming and Admin off-screen. */
 
@@ -63,8 +63,8 @@
 }
 
 .link[aria-current="page"] {
-  background: var(--color-ink);
-  color: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: inset 0 var(--space-1) 0 var(--color-brand);
 }
 
 @media (min-width: 48rem) {
@@ -109,6 +109,7 @@
 
   .link[aria-current="page"] {
     text-decoration: none;
+    box-shadow: inset 0 calc(-1 * var(--space-1)) 0 var(--color-brand);
   }
 
   .icon,

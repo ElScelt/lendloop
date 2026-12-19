@@ -241,3 +241,7 @@ Keep the five labeled tabs. Reserve their height during keyboard scrolling becau
 ## 2026-12-19 · Illustrated tool library
 
 A local SVG drill and tape measure introduce the board without implying that listings have photos. Forest ink, warm paper and the existing yellow mark carry through the controls. Category links take one row on wide screens so actual availability comes before instructions. We kept local Archivo instead of adding a font download.
+
+## 2026-12-19 · Browse and listings
+
+The phone filter uses the existing Base UI Select, with the same URL as the wide filter row. A scrolling strip concealed the active category on direct visits. Show complete lender notes in the catalogue because there is no separate detail page. Sentence-case names leave space for the actual instructions.

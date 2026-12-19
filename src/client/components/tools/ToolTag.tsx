@@ -1,12 +1,11 @@
-// A tool on a catalogue card. A band in the category colour ties it to the filter and the
-// landing page; the first thing under the name is whether it is free (the deciding fact).
-// Each list adds its own "meta" (who lends it, waiting requests) and its own buttons.
+// Availability and the complete lender note stay visible before a borrower chooses dates.
 import type { ToolCategory, ToolCondition } from "@convex/model/validators";
 import { categorySlug } from "@/lib/categories";
 import { CategoryIcon } from "./CategoryIcon";
 import styles from "./ToolTag.module.css";
 
 type Props = {
+  heading?: "h2" | "h3";
   name: string;
   category: ToolCategory;
   condition?: ToolCondition;
@@ -16,14 +15,23 @@ type Props = {
   actions?: React.ReactNode;
 };
 
-export function ToolTag({ name, category, condition, description, status, meta, actions }: Props) {
+export function ToolTag({
+  heading: Heading = "h2",
+  name,
+  category,
+  condition,
+  description,
+  status,
+  meta,
+  actions,
+}: Props) {
   return (
     <article className={styles.tag} data-category={categorySlug(category)}>
       <p className={styles.category}>
         <CategoryIcon category={category} className={styles.icon} />
         {category}
       </p>
-      <h3 className={styles.name}>{name}</h3>
+      <Heading className={styles.name}>{name}</Heading>
       {status}
       {description && <p className={styles.description}>{description}</p>}
       {(condition || meta) && (

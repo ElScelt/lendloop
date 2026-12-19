@@ -2,6 +2,9 @@
 // The neighborhood board: every tool with today's availability, filtered by category.
 import { useQuery } from "convex/react";
 import type { FunctionReturnType } from "convex/server";
+import Link from "next/link";
+import { ROUTES } from "@/lib/constants";
+import { buttonClassName } from "@/client/components/ui/Button";
 import { PackageSearch } from "lucide-react";
 import { api } from "@convex/_generated/api";
 import type { ToolCategory } from "@convex/model/validators";
@@ -27,8 +30,8 @@ export function BrowseTools() {
     <>
       <PageHeader
         title="Browse tools"
-        description="Everything your neighbors lend. Pick a tool and ask for the days you need it."
-        action={hasTools && <NewToolButton />}
+        description="Pick a tool and request the days you need."
+        action={(hasTools || category) && <NewToolButton />}
       />
       <div className={styles.toolbar}>
         <CategoryFilter category={category} />
@@ -48,11 +51,26 @@ type ToolBoardProps = { tools: BoardTools | undefined; category: ToolCategory | 
 function ToolBoard({ tools, category }: ToolBoardProps) {
   if (tools === undefined) return <ToolGridSkeleton label="Loading tools" />;
   if (tools.length === 0) {
-    const text = category
-      ? "Nobody lends in this category yet. Try another one, or list yours."
-      : "Be the first to lend something to your neighbors.";
+    if (category)
+      return (
+        <EmptyState
+          icon={<PackageSearch />}
+          title={category}
+          text="No tools in this category yet."
+          action={
+            <Link className={buttonClassName("primary")} href={ROUTES.tools}>
+              Show all tools
+            </Link>
+          }
+        />
+      );
     return (
-      <EmptyState icon={<PackageSearch />} title="No tools here yet" text={text} action={<NewToolButton />} />
+      <EmptyState
+        icon={<PackageSearch />}
+        title="No tools here yet"
+        text="Be the first to lend something to your neighbors."
+        action={<NewToolButton />}
+      />
     );
   }
   return (

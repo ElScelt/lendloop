@@ -26,7 +26,7 @@ export function PublicToolList() {
     <ToolGrid label="Tools free today">
       {tools.map((tool) => (
         <li key={tool.id}>
-          <ToolTag name={tool.name} category={tool.category} />
+          <ToolTag heading="h3" name={tool.name} category={tool.category} />
         </li>
       ))}
     </ToolGrid>

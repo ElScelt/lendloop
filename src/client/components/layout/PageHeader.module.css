@@ -1,4 +1,4 @@
-/* Each page opens like a catalogue section: a big wide title, one line of help, an ink rule. */
+/* Each page opens like a catalogue section: a bold title, one line of help, an ink rule. */
 
 .header {
   display: flex;
@@ -17,11 +17,10 @@
 }
 
 .title {
-  font-size: var(--text-xl);
-  font-stretch: var(--stretch-wide);
+  letter-spacing: -0.03em;
   font-weight: var(--weight-display);
   line-height: var(--leading-tight);
-  text-transform: uppercase;
+  font-size: clamp(var(--text-xl), 3vw, 2.5rem);
 }
 
 .description {
