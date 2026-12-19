@@ -5,9 +5,13 @@ borrow them for a date range, and get automatic notifications and overdue remind
 
 ![Browse tools](docs/screenshots/browse.png)
 
-| Landing page                             | Borrow dialog                                 | Incoming requests on a phone                      |
-| ---------------------------------------- | --------------------------------------------- | ------------------------------------------------- |
-| ![Landing](docs/screenshots/landing.png) | ![Borrow](docs/screenshots/borrow-dialog.png) | ![Incoming](docs/screenshots/incoming-mobile.png) |
+| Landing page                             | Borrow dialog                                 | Admin                                | Incoming requests on a phone                      |
+| ---------------------------------------- | --------------------------------------------- | ------------------------------------ | ------------------------------------------------- |
+| ![Landing](docs/screenshots/landing.png) | ![Borrow](docs/screenshots/borrow-dialog.png) | ![Admin](docs/screenshots/admin.png) | ![Incoming](docs/screenshots/incoming-mobile.png) |
+
+The look is a colour-coded tool catalogue: each category has one flat colour, used the same way on
+every screen. The references and the reason for each design choice are in
+[docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## What it does
 

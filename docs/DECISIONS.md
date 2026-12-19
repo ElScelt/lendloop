@@ -12,7 +12,9 @@ One entry per non-obvious choice: date, decision, why, other options considered.
 
 ## 2026-12-19 - Base UI for interactive widgets
 
-- **Decision:** `@base-ui/react` for Dialog, Alert Dialog, Toast, Select, Menu, Tooltip.
+- **Decision:** `@base-ui/react` for Dialog, Alert Dialog, Toast, Select, Field, Toggle Group and
+  Switch. Every interactive widget with a state or a focus rule comes from Base UI; plain buttons
+  and links stay native HTML.
 - **Why:** dialogs, menus and toasts need correct focus handling, keyboard support and
   screen-reader labels, which are easy to get wrong by hand. Base UI is unstyled, so it fits
   CSS Modules and our own design. It reached v1 in early 2026 (v1.6.0 in June 2026) and is
@@ -82,8 +84,10 @@ One entry per non-obvious choice: date, decision, why, other options considered.
 
 ## 2026-12-19 - Self-hosted fonts
 
-- **Decision:** Bricolage Grotesque (headings), Instrument Sans (body) and IBM Plex Mono (labels),
-  all SIL Open Font License, served from `src/app/fonts` with `next/font/local`.
+- **Decision:** Archivo (one variable file with weight and width axes: wide heavy caps for headings,
+  normal width for body text) and IBM Plex Mono (labels, dates, numbers). Both SIL Open Font License,
+  served from `src/app/fonts` with `next/font/local`. (Replaced Bricolage Grotesque and Instrument
+  Sans in the redesign below.)
 - **Why:** gives LendLoop its own character, and the build needs no request to a font CDN.
 
 ## 2026-12-19 - n8n workflows: secrets from the environment, repeats remembered in static data
@@ -93,3 +97,93 @@ One entry per non-obvious choice: date, decision, why, other options considered.
   handled event ids in workflow static data and answers a repeat with 200 without sending again.
 - **Why:** the exported JSON contains no secret at all, and a Convex retry never double-notifies.
 - **Other options:** n8n credentials (also fine, but HMAC over the raw body needs a Code node anyway).
+
+## 2026-12-19 - Redesign: a colour-coded tool catalogue
+
+The first look (warm paper, rounded white cards, soft shadows, one orange accent) worked but read
+as a generic AI-made app. The redesign takes its direction from real, shipped sites and from
+printed hardware catalogues, where each section has one flat colour.
+
+**References** (screens studied through the Inspo archive, then checked on the live sites):
+
+| Reference                                                         | What LendLoop took from it                                                                                                 |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| [Emigre](https://www.emigre.com)                                  | Type as the decoration: very wide, heavy uppercase headlines on a plain ground.                                            |
+| [Lift Type, typefaces page](https://lift-type.fr/pages/typefaces) | Flat colour tiles per item with the name set large inside: the category colour blocks on cards and the landing page index. |
+| [NoGood Studio shop](https://nogood.studio/shop)                  | Small uppercase mono captions for labels and metadata; plain underlined text links.                                        |
+| [Brethren Design Co. shop](https://brethrendesignco.com/shop)     | A grid held together by thin black rules instead of shadows and rounded corners.                                           |
+
+**Design system** (all in `src/app/globals.css`, components use only these tokens):
+
+- **Colour:** near-black ink `#111` on a neutral paper `#f1f0eb`, white surfaces. One brand
+  accent, signal yellow `#ffc81e`, always with ink text. Eight category colours, each paired with
+  a text colour; every pair passes WCAG AA for normal text (lowest is Garden, 5.4:1).
+- **Type:** Archivo at 125% width and weight 800-900 for titles (uppercase), normal width for
+  body; IBM Plex Mono caps for labels. Measured: 6 font sizes on the landing page, 5 inside the app.
+- **Shape:** 1.5px ink rules, 2px corners, no soft shadows. Only floating layers (dialogs,
+  menus) get a hard 6px offset shadow, so "this is on top" stays clear.
+- **Category colours** live in one map (`src/lib/categories.ts`, `data-category` on the
+  element, selectors in `globals.css`); a test checks every category has a colour.
+
+**Why colour per category:** a study of colour-coded icon layouts found that colour helps search
+only when it is grouped regularly, not scattered at random
+([study on PubMed Central](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9792669/)). So a category
+always has the same colour on the board, the filter, the landing page and the loan lists.
+Colour is never the only signal: the category name is always written next to it
+([WCAG 1.4.1 Use of Color](https://w3.org/WAI/WCAG22/Understanding/use-of-color.html)).
+
+**Other options considered:** a dark theme (looks like every developer tool); keeping the
+rounded "hardware tag" cards with a new palette (still read as a template); a full UI kit theme
+(would look like many other apps).
+
+## 2026-12-19 - Screen-by-screen changes in the redesign
+
+- **Landing:** one huge wide headline; the eight categories as a numbered colour index next to
+  the call to action (shows what you can borrow before signing in); steps as three columns
+  between ink rules with big mono numbers; "Free to borrow today" cards are pure colour blocks
+  (name and category only, as before, no owner data for visitors).
+- **Browse:** the category filter moved from a dropdown to always-visible chips (Base UI Toggle
+  Group). NN/g notes dropdowns hide the choices ("impossible for users to see all their choices
+  in one glance", [Dropdowns](https://www.nngroup.com/articles/drop-down-menus/)) and recommends
+  visible options for short lists ([Listboxes vs. Dropdown Lists](https://www.nngroup.com/articles/listbox-dropdown/)
+  says up to about five). There are nine short labels, so they stay visible on wider screens and
+  scroll in one row on phones, so the tools start near the top. Each chip carries its swatch, so
+  the filter is also the colour key. The pressed chip is inverted to ink, which meets the 3:1
+  state contrast of [WCAG 1.4.11](https://w3.org/WAI/WCAG22/Understanding/non-text-contrast).
+  Keyboard: one Tab stop, arrow keys move, Enter or Space presses (checked in the browser).
+- **Tool cards:** colour block with category, status and the name in wide caps; then a white spec
+  sheet (condition as a label/value row, description, lender, actions). Status tags are square
+  mono labels with their own background, so they read on any category colour.
+- **My listings:** waiting requests became a yellow tag link, the one thing an owner must act on.
+- **My requests, Incoming, Admin loans:** a loan is a "ticket" with a strip in the tool's category
+  colour (the same colour as on the board), the tool in wide caps, dates in mono. This needed the
+  loan to keep its category: `loans.toolCategory` is copied from the tool when the request is made,
+  like `toolName`, so it still shows after a listing is removed.
+- **Admin:** the "Mark trusted / Remove mark" button became a Base UI Switch, because the change
+  applies at once with no Save button, which is when NN/g recommends a toggle
+  ([Toggle-Switch Guidelines](https://www.nngroup.com/articles/toggle-switch-guidelines/)). It shows
+  a visible state word ("Trusted" / "Not trusted") and has the label "Trusted lender: <name>".
+  While saving it shows the new state and flips back if the server refuses.
+- **Borrow dialog:** a live line says how long the loan is ("3 days · Dec 19 – Dec 21"), so nobody
+  counts days. Errors still only appear after Send, not while picking dates
+  ([NN/g form errors](https://www.nngroup.com/articles/errors-forms-design-guidelines/): wait until
+  input is complete).
+- **Form fields:** now Base UI Field (label, control, description, error wired together). Errors
+  sit next to the field in red with an icon and a tinted field, as NN/g recommends (colour plus
+  icon, message next to the field). Focus moves to the first invalid field.
+- **Remove listing:** buttons say what happens, "Keep listing" and "Remove listing", instead of a
+  vague "Keep it" ([NN/g Confirmation Dialogs](https://www.nngroup.com/articles/confirmation-dialog/):
+  labels that "summarize what will happen"). Focus starts on "Keep listing", the least
+  destructive action ([APG Dialog (Modal) Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialogmodal/)).
+- **Empty, loading and error states:** empty states explain the place and offer one action
+  ([NN/g Empty States](https://www.nngroup.com/articles/empty-state-interface-design/)); loading
+  uses placeholders shaped like the real cards (NN/g calls skeletons a placeholder for loading
+  content, [video summary](https://www.nngroup.com/videos/skeleton-screens-vs-progress-bars-vs-spinners/));
+  error pages use the same layout with a red icon tag.
+- **Header:** mono caps navigation; the current page is inverted to ink, so it does not depend on
+  colour alone.
+
+**Checked after the redesign** (headless Chromium on a mock-data copy of the app, 1280px and
+390px): no text below WCAG AA contrast, no horizontal overflow at 390px, no control smaller than
+24x24px ([WCAG 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum)), every
+focus stop has a visible outline, dialogs focus the right element and return focus on Esc.
