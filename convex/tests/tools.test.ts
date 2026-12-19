@@ -160,7 +160,7 @@ describe("tools.list", () => {
     expect(tool).toMatchObject({
       ownerName: "Mari",
       isMine: false,
-      availability: { lentUntil: "2026-12-21" },
+      availability: { isAvailable: false, lentUntil: "2026-12-21", freeFrom: "2026-12-22" },
     });
   });
 });

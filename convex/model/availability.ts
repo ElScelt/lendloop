@@ -2,11 +2,16 @@
 import type { Doc, Id } from "../_generated/dataModel";
 import type { QueryCtx } from "../_generated/server";
 import { LIST_LIMIT } from "./constants";
-import { rangesOverlap, type DayRange } from "./dates";
+import { addDays, rangesOverlap, type DayRange } from "./dates";
 
 type DbCtx = Pick<QueryCtx, "db">;
 
-export type Availability = { isAvailable: boolean; lentUntil: string | null };
+/**
+ * isAvailable: nobody has it today. lentUntil: the return date of the loan running now.
+ * freeFrom: the first day from today with no approved loan, so a borrower knows when to ask for;
+ * null when the tool is free today, or when it is overdue (nobody knows when it comes back).
+ */
+export type Availability = { isAvailable: boolean; lentUntil: string | null; freeFrom: string | null };
 
 export async function availabilityToday(
   ctx: DbCtx,
@@ -16,9 +21,26 @@ export async function availabilityToday(
   const loans = await approvedLoansOf(ctx, toolId);
   // An approved loan that has started and is not returned means the tool is out (also when overdue).
   const current = loans.find((loan) => loan.startDate <= today);
-  return current
-    ? { isAvailable: false, lentUntil: current.endDate }
-    : { isAvailable: true, lentUntil: null };
+  if (!current) return { isAvailable: true, lentUntil: null, freeFrom: null };
+  const isOverdue = current.endDate < today;
+  return {
+    isAvailable: false,
+    lentUntil: current.endDate,
+    freeFrom: isOverdue ? null : firstFreeDay(loans, today),
+  };
+}
+
+/** The first day on or after `from` that no loan covers. Loans can follow each other back to back. */
+export function firstFreeDay(loans: DayRange[], from: string): string {
+  let day = from;
+  for (let covering = coveringLoan(loans, day); covering; covering = coveringLoan(loans, day)) {
+    day = addDays(covering.endDate, 1);
+  }
+  return day;
+}
+
+function coveringLoan(loans: DayRange[], day: string): DayRange | undefined {
+  return loans.find((loan) => loan.startDate <= day && day <= loan.endDate);
 }
 
 export async function findOverlappingLoan(

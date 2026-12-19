@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { api } from "../_generated/api";
-import { listTool, NOW, setupBackend, signUp, signUpAdmin, TODAY } from "./setup.helpers";
+import { listTool, NOW, requestLoan, setupBackend, signUp, signUpAdmin, TODAY } from "./setup.helpers";
 
 beforeEach(() => {
   vi.useFakeTimers({ now: NOW });
@@ -41,5 +41,28 @@ describe("admin.listLenders", () => {
     const lenders = await admin.as.query(api.admin.listLenders, {});
 
     expect(lenders).toEqual([{ id: mari.userId, name: "Mari", toolCount: 2, isTrustedLender: false }]);
+  });
+});
+
+describe("admin.listAllTools", () => {
+  it("lists every listing with its lender and waiting requests", async () => {
+    const t = setupBackend();
+    const mari = await signUp(t, "Mari");
+    const toolId = await listTool(mari);
+    await requestLoan(await signUp(t, "Jaan"), toolId);
+    const admin = await signUpAdmin(t);
+
+    const tools = await admin.as.query(api.admin.listAllTools, {});
+
+    expect(tools).toEqual([
+      { id: toolId, name: "Cordless drill", category: "Power tools", ownerName: "Mari", openRequestCount: 1 },
+    ]);
+  });
+
+  it("is closed to neighbors who are not admins", async () => {
+    const t = setupBackend();
+    const mari = await signUp(t, "Mari");
+
+    await expect(mari.as.query(api.admin.listAllTools, {})).rejects.toThrow(/admin/i);
   });
 });

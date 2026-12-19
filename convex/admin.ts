@@ -2,7 +2,7 @@
 import { v } from "convex/values";
 import { mutation, query } from "./_generated/server";
 import { requireAdmin } from "./model/auth";
-import { LIST_LIMIT } from "./model/constants";
+import { DEFAULT_USER_NAME, LIST_LIMIT } from "./model/constants";
 import { toLoanView } from "./model/loanViews";
 import { toolsOwnedBy } from "./model/tools";
 
@@ -12,6 +12,31 @@ export const listAllLoans = query({
     await requireAdmin(ctx);
     const loans = await ctx.db.query("loans").order("desc").take(LIST_LIMIT);
     return Promise.all(loans.map((loan) => toLoanView(ctx, loan)));
+  },
+});
+
+/** Every listing with its lender and waiting requests, so an admin can moderate from one place. */
+export const listAllTools = query({
+  args: {},
+  handler: async (ctx) => {
+    await requireAdmin(ctx);
+    const tools = await ctx.db.query("tools").order("desc").take(LIST_LIMIT);
+    return Promise.all(
+      tools.map(async (tool) => {
+        const owner = await ctx.db.get("users", tool.ownerId);
+        const openRequests = await ctx.db
+          .query("loans")
+          .withIndex("by_tool_status", (q) => q.eq("toolId", tool._id).eq("status", "requested"))
+          .take(LIST_LIMIT);
+        return {
+          id: tool._id,
+          name: tool.name,
+          category: tool.category,
+          ownerName: owner?.name ?? DEFAULT_USER_NAME,
+          openRequestCount: openRequests.length,
+        };
+      }),
+    );
   },
 });
 
