@@ -35,6 +35,7 @@ import type * as model_validators from "../model/validators.js";
 import type * as model_webhooks from "../model/webhooks.js";
 import type * as notifications from "../notifications.js";
 import type * as reminders from "../reminders.js";
+import type * as seed from "../seed.js";
 import type * as tools from "../tools.js";
 import type * as users from "../users.js";
 
@@ -69,6 +70,7 @@ declare const fullApi: ApiFromModules<{
   "model/webhooks": typeof model_webhooks;
   notifications: typeof notifications;
   reminders: typeof reminders;
+  seed: typeof seed;
   tools: typeof tools;
   users: typeof users;
 }>;
