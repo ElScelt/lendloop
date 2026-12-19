@@ -1,0 +1,239 @@
+{
+  "id": "LLoverdueRemind1",
+  "name": "LendLoop · Daily overdue reminders",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9 * * *"
+            }
+          ]
+        }
+      },
+      "id": "cf5072e3-f521-50ca-89d4-6fa3d441461d",
+      "name": "Every day at 09:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Signs the body for Convex: HMAC-SHA256 over \"<timestamp>.<body>\" with CONVEX_WEBHOOK_SECRET,\n// the same scheme as convex/model/webhooks.ts. The secret comes from the environment, never from this file.\nconst crypto = require('crypto');\nconst secret = $env.CONVEX_WEBHOOK_SECRET;\nif (!secret) throw new Error('CONVEX_WEBHOOK_SECRET is not set');\n\nconst body = JSON.stringify({});\nconst timestamp = Math.floor(Date.now() / 1000);\nconst signature = 'sha256=' + crypto.createHmac('sha256', secret).update(`${timestamp}.${body}`).digest('hex');\nreturn { json: { body, timestamp: String(timestamp), signature, eventId: `overdue-run-${timestamp}` } };\n",
+        "mode": "runOnceForEachItem"
+      },
+      "id": "1946b493-6290-5777-9fbf-b9497a05fc74",
+      "name": "Sign overdue request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CONVEX_SITE_URL }}/n8n/overdue-loans",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-lendloop-timestamp",
+              "value": "={{ $json.timestamp }}"
+            },
+            {
+              "name": "x-lendloop-event-id",
+              "value": "={{ $json.eventId }}"
+            },
+            {
+              "name": "x-lendloop-signature",
+              "value": "={{ $json.signature }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.body }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "35930293-9692-5efd-aa77-99c55cf07f2d",
+      "name": "Fetch overdue loans",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "loans",
+        "options": {}
+      },
+      "id": "98401a96-440a-555b-816d-4edd13cc29b7",
+      "name": "One item per loan",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        660,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Mock delivery: logs the reminder. In production, replace with an Email or Slack node.\nconst loan = $json;\nconst daysLate = `${loan.daysOverdue} ${loan.daysOverdue === 1 ? 'day' : 'days'}`;\nconst text = `Hi ${loan.borrowerFirstName}, the ${loan.toolName} was due back on ${loan.dueDate} (${daysLate} ago). Could you return it soon? Thanks!`;\nconsole.log(`[LendLoop reminder] ${text}`);\nreturn { json: { loanId: loan.loanId, reminderKey: loan.reminderKey, text } };\n",
+        "mode": "runOnceForEachItem"
+      },
+      "id": "32969db6-4cfe-5b03-830f-81e78fae6d98",
+      "name": "Send reminder (mock: log)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Signs the body for Convex: HMAC-SHA256 over \"<timestamp>.<body>\" with CONVEX_WEBHOOK_SECRET,\n// the same scheme as convex/model/webhooks.ts. The secret comes from the environment, never from this file.\nconst crypto = require('crypto');\nconst secret = $env.CONVEX_WEBHOOK_SECRET;\nif (!secret) throw new Error('CONVEX_WEBHOOK_SECRET is not set');\n\nconst body = JSON.stringify({ loanId: $json.loanId, reminderKey: $json.reminderKey });\nconst timestamp = Math.floor(Date.now() / 1000);\nconst signature = 'sha256=' + crypto.createHmac('sha256', secret).update(`${timestamp}.${body}`).digest('hex');\nreturn { json: { body, timestamp: String(timestamp), signature, eventId: $json.reminderKey } };\n",
+        "mode": "runOnceForEachItem"
+      },
+      "id": "c0b67b47-03a5-528b-b402-f57eb1f78eb4",
+      "name": "Sign write-back",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.CONVEX_SITE_URL }}/n8n/reminders",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-lendloop-timestamp",
+              "value": "={{ $json.timestamp }}"
+            },
+            {
+              "name": "x-lendloop-event-id",
+              "value": "={{ $json.eventId }}"
+            },
+            {
+              "name": "x-lendloop-signature",
+              "value": "={{ $json.signature }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "raw",
+        "rawContentType": "application/json",
+        "body": "={{ $json.body }}",
+        "options": {
+          "timeout": 10000
+        }
+      },
+      "id": "9f69f68a-3620-563a-a9f1-ecef1564c608",
+      "name": "Record reminder in Convex",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1320,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "connections": {
+    "Every day at 09:00": {
+      "main": [
+        [
+          {
+            "node": "Sign overdue request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sign overdue request": {
+      "main": [
+        [
+          {
+            "node": "Fetch overdue loans",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch overdue loans": {
+      "main": [
+        [
+          {
+            "node": "One item per loan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per loan": {
+      "main": [
+        [
+          {
+            "node": "Send reminder (mock: log)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send reminder (mock: log)": {
+      "main": [
+        [
+          {
+            "node": "Sign write-back",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sign write-back": {
+      "main": [
+        [
+          {
+            "node": "Record reminder in Convex",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "errorWorkflow": "LLerrorHandler01"
+  },
+  "pinData": {},
+  "tags": []
+}

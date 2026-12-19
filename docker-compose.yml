@@ -1,0 +1,25 @@
+# Local n8n for LendLoop: `docker compose up -d n8n`, then open http://localhost:5678.
+# Secrets come from n8n/.env (git-ignored). Copy n8n/.env.example to n8n/.env and fill it in.
+services:
+  n8n:
+    # The workflows were built and tested on n8n 2.50.16.
+    image: docker.n8n.io/n8nio/n8n:2.50.16
+    ports:
+      - "5678:5678"
+    env_file:
+      - n8n/.env
+    environment:
+      # Code nodes read the secrets and URLs from n8n/.env with $env, so they never sit in workflow JSON.
+      - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
+      # Code nodes use Node's crypto module for HMAC signatures.
+      - NODE_FUNCTION_ALLOW_BUILTIN=crypto
+      # Mock notifications and the error report appear in `docker compose logs -f n8n`.
+      - CODE_ENABLE_STDOUT=true
+      - N8N_DIAGNOSTICS_ENABLED=false
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./n8n/workflows:/workflows:ro
+    restart: unless-stopped
+
+volumes:
+  n8n_data:
