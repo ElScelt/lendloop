@@ -9,9 +9,7 @@ borrow them for a date range, and track mock notifications and overdue reminders
 | ---------------------------------------- | --------------------------------------------- | ------------------------------------ | ------------------------------------------------- |
 | ![Landing](docs/screenshots/landing.png) | ![Borrow](docs/screenshots/borrow-dialog.png) | ![Admin](docs/screenshots/admin.png) | ![Incoming](docs/screenshots/incoming-mobile.png) |
 
-The illustrated catalogue uses a local drawing and matching tool icons. The screenshots use
-synthetic data. See the [desktop and phone comparison](docs/BEFORE-AFTER.md)
-and [design decisions](docs/DECISIONS.md).
+Screenshots use synthetic listings. [Run locally](#run-it-locally) · [Engineering decisions](docs/DECISIONS.md) · [Production plan](docs/PRODUCTION.md)
 
 ## What it does
 
@@ -26,7 +24,7 @@ and [design decisions](docs/DECISIONS.md).
   tools or their own requests.
 - **n8n:** a queued event for each new request and status change (workflow 1), a daily overdue
   reminder run that writes its result back to Convex (workflow 2), and an error workflow (3).
-- **Bonus:** loan cards show the latest recorded activity ("Notified today", "Reminder sent 2 days ago",
+- **Activity:** loan cards show the latest recorded activity ("Notified today", "Reminder sent 2 days ago",
   or "Notification could not be sent").
 
 ## Tech stack
@@ -48,7 +46,7 @@ flowchart LR
 ```
 
 - **Convex is the backend.** Protected functions check the caller (`requireUser`,
-  `requireAdmin`, ownership checks), then calls plain TypeScript rules in `convex/model/`.
+  `requireAdmin`, ownership checks), then call plain TypeScript rules in `convex/model/`.
   The wrappers in `convex/*.ts` stay thin, so the rules are easy to test and to read.
 - **The browser never decides permissions.** The UI hides buttons people can't use, but the
   server checks again. Identity always comes from the verified Clerk token, never from arguments.
@@ -66,7 +64,8 @@ src/
 convex/
   schema.ts       all tables and indexes
   tools.ts loans.ts users.ts admin.ts   public API (thin wrappers)
-  http.ts         endpoints for n8n      notifications.ts  delivery to n8n with retries
+  http.ts         endpoints for n8n
+  notifications.ts  delivery to n8n with retries
   model/          business rules, auth helpers, webhook signing
   tests/          backend tests
 n8n/workflows/    exported workflow JSON (no secrets)
@@ -77,28 +76,37 @@ docs/             DECISIONS.md, PRODUCTION.md, screenshots
 
 You need Node.js 20.9+ (24 recommended), Docker, and free accounts on Clerk and Convex.
 
-1. **Install:** `npm install`
-2. **Clerk:** create an application at [dashboard.clerk.com](https://dashboard.clerk.com). Then:
-   - Copy the API keys into `.env.local` (start from `.env.example`).
-   - Activate the Convex integration at <https://dashboard.clerk.com/apps/setup/convex> and copy
-     the **Frontend API URL** (looks like `https://verb-noun-00.clerk.accounts.dev`).
-   - So the app can greet people by first name: Clerk dashboard → Sessions → Customize session
-     token, add `{ "given_name": "{{user.first_name}}" }`. The app falls back to the first word of the name, then "Neighbor".
-3. **Convex:** run `npx convex dev --once`. It asks you to log in, creates a dev deployment and
-   writes `CONVEX_DEPLOYMENT` and `NEXT_PUBLIC_CONVEX_URL` into `.env.local`. The first push stops
-   with "Missing environment variable CLERK_JWT_ISSUER_DOMAIN"; that is expected. Set the
-   environment (two long random secrets, for example from `openssl rand -hex 32`):
+### App and database
+
+1. Run `npm ci`. On a fresh checkout, copy `.env.example` to `.env.local`. Keep any existing local settings.
+2. Create a [Clerk application](https://dashboard.clerk.com) and copy its publishable and secret
+   keys into `.env.local`. Enable the [Convex integration](https://dashboard.clerk.com/apps/setup/convex)
+   and copy the Frontend API URL. For first names, add `{ "given_name": "{{user.first_name}}" }`
+   to the session token in Clerk. The app falls back to the first word of the name, then "Neighbor".
+3. Run `npx convex dev --once` and follow the prompts to link a development deployment.
+   Convex writes the deployment name and URL to `.env.local`. If the first push stops because
+   `CLERK_JWT_ISSUER_DOMAIN` is missing, set that variable to Clerk's Frontend API URL in
+   the Convex dashboard under the deployment's environment variables.
+4. In that same deployment, set `N8N_WEBHOOK_SECRET` and `CONVEX_WEBHOOK_SECRET` to two
+   different random values. Run `openssl rand -hex 32` once for each. Set `N8N_WEBHOOK_URL`
+   when the [n8n webhook](#n8n) is reachable. Without the webhook, loan changes still save
+   but notifications fail.
+5. Run `npm run dev` to start Convex and Next.js. Open <http://localhost:3000>.
+6. Optionally run `npx convex run seed:demo` in another terminal. It adds three neighbors
+   and six tools only when the tools table is empty.
+7. For admin access, sign in once and find your user row in the Convex dashboard under
+   Data → users. Replace `USER_ID` in the command below with that row's `_id`.
+
    ```bash
-   npx convex env set CLERK_JWT_ISSUER_DOMAIN https://verb-noun-00.clerk.accounts.dev
-   npx convex env set N8N_WEBHOOK_SECRET <secret A>
-   npx convex env set CONVEX_WEBHOOK_SECRET <secret B>
-   npx convex env set N8N_WEBHOOK_URL https://<your-tunnel>/webhook/lendloop-loan-events
+   npx convex run users:setRole '{"userId":"USER_ID","role":"admin"}'
    ```
-4. **Start the app:** `npm run dev` (runs Convex and Next.js together), open <http://localhost:3000>.
-5. **Demo data (optional):** `npx convex run seed:demo` adds three neighbors and six tools.
-6. **Make yourself admin:** sign in once, find your row in the Convex dashboard (Data → users),
-   copy its `_id`, then `npx convex run users:setRole '{"userId":"<_id>","role":"admin"}'`.
-   Roles can only change from the server, never from the browser.
+
+### Try a loan
+
+Use two separate browser profiles. In the first, list a tool. In the second, find it in
+Browse and request it for today. Approve the request in Incoming in the first profile.
+Check My requests in the second profile, then mark the tool returned as the lender.
+The board should show it as available again.
 
 ### n8n
 
@@ -125,15 +133,15 @@ You need Node.js 20.9+ (24 recommended), Docker, and free accounts on Clerk and 
 
 ## Environment variables
 
-| Variable                                                | Where                 | What it is for                                         |
-| ------------------------------------------------------- | --------------------- | ------------------------------------------------------ |
-| `NEXT_PUBLIC_CONVEX_URL`, `CONVEX_DEPLOYMENT`           | `.env.local`          | Written by `npx convex dev`.                           |
-| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY` | `.env.local`          | Clerk keys.                                            |
-| `CLERK_JWT_ISSUER_DOMAIN`                               | Convex                | Convex trusts only tokens from this Clerk issuer.      |
-| `N8N_WEBHOOK_URL`                                       | Convex                | Where loan events go.                                  |
-| `N8N_WEBHOOK_SECRET`                                    | Convex and `n8n/.env` | Signs Convex → n8n events.                             |
-| `CONVEX_WEBHOOK_SECRET`                                 | Convex and `n8n/.env` | Signs n8n → Convex calls.                              |
-| `CONVEX_SITE_URL`, `WEBHOOK_URL`, `GENERIC_TIMEZONE`    | `n8n/.env`            | Convex HTTP URL, n8n's public URL, reminder time zone. |
+| Variable                                                   | Where                 | What it is for                                         |
+| ---------------------------------------------------------- | --------------------- | ------------------------------------------------------ |
+| `NEXT_PUBLIC_CONVEX_URL`, `CONVEX_DEPLOYMENT`              | `.env.local`          | Written by `npx convex dev`.                           |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`    | `.env.local`          | Clerk keys.                                            |
+| `CLERK_JWT_ISSUER_DOMAIN`                                  | Convex                | Convex trusts only tokens from this Clerk issuer.      |
+| `N8N_WEBHOOK_URL`                                          | Convex                | Where loan events go.                                  |
+| `N8N_WEBHOOK_SECRET`                                       | Convex and `n8n/.env` | Signs Convex → n8n events.                             |
+| `CONVEX_WEBHOOK_SECRET`                                    | Convex and `n8n/.env` | Signs n8n → Convex calls.                              |
+| `CONVEX_SITE_URL`, `WEBHOOK_URL`, `GENERIC_TIMEZONE`, `TZ` | `n8n/.env`            | Convex HTTP URL, n8n's public URL, reminder time zone. |
 
 Use `.env.example` and `n8n/.env.example` as templates. Keep real values in the ignored
 environment files and Convex deployment settings.
@@ -176,11 +184,11 @@ verify the send or require the key to be for today.
 
 ## Known limits
 
-- **Bounded reads (H4).** Lists, including admin views, are capped at 200 with no next page.
+- **Bounded reads.** Lists, including admin views, are capped at 200 with no next page.
   Availability and overlap checks can miss approved loans outside that limit. Identical pending
   requests may be missed too. Removal declines up to 200 open requests. Remaining requests can
   stay visible, but approval checks that the listing exists and the end date has not passed.
-- **Duplicate delivery (H5).** The loan workflow remembers the last 500 event IDs after sending.
+- **Duplicate delivery.** The loan workflow remembers the last 500 event IDs after sending.
   Concurrent runs or a forgotten ID can repeat a message. The reminder workflow sends before
   writing back, so a failed write-back or overlapping runs can repeat a reminder even though
   Convex stores only one record per key.
@@ -196,14 +204,8 @@ npm run check   # typecheck, lint, formatting and all 117 tests
 npm run build   # production build
 ```
 
-The tests cover Convex permissions, loan transitions, delayed delivery, signed HTTP requests,
-pagination and duplicate write-backs. Tests also execute the exported mock delivery code with
-synthetic inputs and check the exact log fields. The workflows were checked by automated tests
-and **were not re-run live in n8n after the logging change**. These tests do not exercise the
-live scheduler, workflow connections or error trigger.
-
-## More
-
-- [docs/DECISIONS.md](docs/DECISIONS.md): the non-obvious choices and why.
-- [docs/PRODUCTION.md](docs/PRODUCTION.md): what I would change for production.
-- `AGENTS.md`, `CLAUDE.md` and `.claude/`: the rules the coding agents followed in this repo.
+The suite covers Convex permissions, loan transitions, delayed delivery, signed HTTP
+requests, pagination and duplicate write-backs. Automated tests run the exported n8n
+mock delivery code with synthetic inputs and check the log fields. The workflows were
+not re-run live in n8n after the logging change. The scheduler, workflow connections
+and error trigger still need a live check.
