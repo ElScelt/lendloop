@@ -29,7 +29,12 @@ const WHY_NOT_ALLOWED: Record<LoanStatus, string> = {
   returned: "This tool was already returned.",
 };
 
-export async function createLoanRequest(ctx: MutationCtx, borrower: Doc<"users">, input: RequestInput, today: string) {
+export async function createLoanRequest(
+  ctx: MutationCtx,
+  borrower: Doc<"users">,
+  input: RequestInput,
+  today: string,
+) {
   const tool = await requireTool(ctx, input.toolId);
   if (tool.ownerId === borrower._id) throw new ConvexError("You can't borrow your own tool.");
   const datesProblem = checkLoanDates(input, today);
@@ -53,7 +58,12 @@ export async function createLoanRequest(ctx: MutationCtx, borrower: Doc<"users">
 }
 
 /** A change made by one of the two neighbors: checks that they are the right party first. */
-export async function changeLoanStatus(ctx: MutationCtx, user: Doc<"users">, loanId: Id<"loans">, to: LoanChange) {
+export async function changeLoanStatus(
+  ctx: MutationCtx,
+  user: Doc<"users">,
+  loanId: Id<"loans">,
+  to: LoanChange,
+) {
   const loan = await ctx.db.get("loans", loanId);
   if (loan === null) throw new ConvexError("This request no longer exists.");
   const party = PARTY_FOR_CHANGE[to];
@@ -79,6 +89,7 @@ async function findOpenRequest(ctx: MutationCtx, borrowerId: Id<"users">, input:
     .withIndex("by_tool_status", (q) => q.eq("toolId", input.toolId).eq("status", "requested"))
     .take(LIST_LIMIT);
   return open.find(
-    (loan) => loan.borrowerId === borrowerId && loan.startDate === input.startDate && loan.endDate === input.endDate,
+    (loan) =>
+      loan.borrowerId === borrowerId && loan.startDate === input.startDate && loan.endDate === input.endDate,
   );
 }

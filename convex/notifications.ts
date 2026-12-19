@@ -10,7 +10,9 @@ import type { NotificationStatus } from "./model/validators";
 export const send = internalAction({
   args: { notificationId: v.id("notifications") },
   handler: async (ctx, { notificationId }) => {
-    const event: LoanEvent | null = await ctx.runQuery(internal.notifications.getPendingEvent, { notificationId });
+    const event: LoanEvent | null = await ctx.runQuery(internal.notifications.getPendingEvent, {
+      notificationId,
+    });
     if (event === null) return; // already sent or given up
 
     const outcome = await deliverToN8n(event.eventId, event, Date.now());
@@ -47,7 +49,12 @@ export const recordAttempt = internalMutation({
     const retryDelay = canRetry ? NOTIFICATION_RETRY.delaysMs[attempts - 1] : undefined;
     const status = statusAfterAttempt(isDelivered, retryDelay);
 
-    await ctx.db.patch("notifications", notificationId, { status, attempts, lastError: error, updatedAt: Date.now() });
+    await ctx.db.patch("notifications", notificationId, {
+      status,
+      attempts,
+      lastError: error,
+      updatedAt: Date.now(),
+    });
     if (status === "pending" && retryDelay !== undefined) {
       await ctx.scheduler.runAfter(retryDelay, internal.notifications.send, { notificationId });
     }

@@ -25,7 +25,12 @@ export const listLenders = query({
     for (const user of users) {
       const tools = await toolsOwnedBy(ctx, user._id);
       if (tools.length === 0) continue;
-      lenders.push({ id: user._id, name: user.name, toolCount: tools.length, isTrustedLender: user.isTrustedLender });
+      lenders.push({
+        id: user._id,
+        name: user.name,
+        toolCount: tools.length,
+        isTrustedLender: user.isTrustedLender,
+      });
     }
     return lenders;
   },

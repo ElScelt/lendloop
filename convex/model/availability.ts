@@ -8,11 +8,17 @@ type DbCtx = Pick<QueryCtx, "db">;
 
 export type Availability = { isAvailable: boolean; lentUntil: string | null };
 
-export async function availabilityToday(ctx: DbCtx, toolId: Id<"tools">, today: string): Promise<Availability> {
+export async function availabilityToday(
+  ctx: DbCtx,
+  toolId: Id<"tools">,
+  today: string,
+): Promise<Availability> {
   const loans = await approvedLoansOf(ctx, toolId);
   // An approved loan that has started and is not returned means the tool is out (also when overdue).
   const current = loans.find((loan) => loan.startDate <= today);
-  return current ? { isAvailable: false, lentUntil: current.endDate } : { isAvailable: true, lentUntil: null };
+  return current
+    ? { isAvailable: false, lentUntil: current.endDate }
+    : { isAvailable: true, lentUntil: null };
 }
 
 export async function findOverlappingLoan(

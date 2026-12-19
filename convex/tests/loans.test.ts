@@ -1,6 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { api } from "../_generated/api";
-import { listTool, NOW, requestLoan, setupBackend, signUp, signUpAdmin, type TestBackend } from "./setup.helpers";
+import {
+  listTool,
+  NOW,
+  requestLoan,
+  setupBackend,
+  signUp,
+  signUpAdmin,
+  type TestBackend,
+} from "./setup.helpers";
 
 beforeEach(() => {
   vi.useFakeTimers({ now: NOW });
@@ -26,7 +34,12 @@ describe("loans.request", () => {
     const { loanId, mari, jaan } = await setupRequest(t);
 
     const loan = await t.run((ctx) => ctx.db.get("loans", loanId));
-    expect(loan).toMatchObject({ status: "requested", toolName: "Cordless drill", lenderId: mari.userId, borrowerId: jaan.userId });
+    expect(loan).toMatchObject({
+      status: "requested",
+      toolName: "Cordless drill",
+      lenderId: mari.userId,
+      borrowerId: jaan.userId,
+    });
   });
 
   it("returns the same request when the same dates are sent twice", async () => {
@@ -48,7 +61,9 @@ describe("loans.request", () => {
     const t = setupBackend();
     const { jaan, toolId } = await setupRequest(t);
 
-    await expect(requestLoan(jaan, toolId, { startDate: "2026-12-01", endDate: "2026-12-02" })).rejects.toThrow(/past/);
+    await expect(
+      requestLoan(jaan, toolId, { startDate: "2026-12-01", endDate: "2026-12-02" }),
+    ).rejects.toThrow(/past/);
   });
 
   it("rejects dates that overlap an approved loan", async () => {

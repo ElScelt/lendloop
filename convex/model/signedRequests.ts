@@ -8,7 +8,8 @@ export type SignedRead = { body: string; response?: never } | { response: Respon
 /** Returns the raw body if the request is signed correctly, otherwise the error response to send. */
 export async function readSignedBody(request: Request): Promise<SignedRead> {
   const declaredSize = Number(request.headers.get("content-length") ?? 0);
-  if (declaredSize > WEBHOOK.maxBodyBytes) return { response: jsonResponse(413, { error: "Body too large" }) };
+  if (declaredSize > WEBHOOK.maxBodyBytes)
+    return { response: jsonResponse(413, { error: "Body too large" }) };
   const body = await request.text();
   if (new TextEncoder().encode(body).length > WEBHOOK.maxBodyBytes) {
     return { response: jsonResponse(413, { error: "Body too large" }) };

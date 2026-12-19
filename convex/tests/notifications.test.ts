@@ -41,12 +41,20 @@ describe("loan notifications to n8n", () => {
     const body = String(init?.body);
     const headers = new Headers(init?.headers);
     expect(String(url)).toBe(N8N_URL);
-    expect(await verifySignedRequest({ secret: N8N_SECRET, headers, body, nowSeconds: NOW / 1000 })).toBe(true);
+    expect(await verifySignedRequest({ secret: N8N_SECRET, headers, body, nowSeconds: NOW / 1000 })).toBe(
+      true,
+    );
     expect(headers.get(WEBHOOK.headers.eventId)).toBe(`${loanId}:requested`);
     expect(JSON.parse(body)).toEqual({
       eventId: `${loanId}:requested`,
       type: "loan.requested",
-      loan: { id: loanId, toolName: "Cordless drill", startDate: "2026-12-19", endDate: "2026-12-21", status: "requested" },
+      loan: {
+        id: loanId,
+        toolName: "Cordless drill",
+        startDate: "2026-12-19",
+        endDate: "2026-12-21",
+        status: "requested",
+      },
       recipient: { role: "lender", firstName: "Mari" },
       otherPerson: { firstName: "Jaan" },
     });

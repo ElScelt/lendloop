@@ -1,13 +1,7 @@
 // The whole LendLoop data model: tables, fields and the indexes every query reads through.
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
-import {
-  loanStatus,
-  notificationStatus,
-  toolCategory,
-  toolCondition,
-  userRole,
-} from "./model/validators";
+import { loanStatus, notificationStatus, toolCategory, toolCondition, userRole } from "./model/validators";
 
 export default defineSchema({
   // One row per signed-in person. Only a first name is stored: no email, no phone.

@@ -39,7 +39,12 @@ export async function recordReminder(
   return "recorded";
 }
 
-async function toReminderItem(ctx: Pick<QueryCtx, "db">, loan: Doc<"loans">, reminderKey: string, today: string) {
+async function toReminderItem(
+  ctx: Pick<QueryCtx, "db">,
+  loan: Doc<"loans">,
+  reminderKey: string,
+  today: string,
+) {
   const borrower = await ctx.db.get("users", loan.borrowerId);
   const lastReminder = await ctx.db
     .query("reminders")

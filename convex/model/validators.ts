@@ -30,11 +30,7 @@ export const loanStatus = v.union(
 
 export const userRole = v.union(v.literal("user"), v.literal("admin"));
 
-export const notificationStatus = v.union(
-  v.literal("pending"),
-  v.literal("sent"),
-  v.literal("failed"),
-);
+export const notificationStatus = v.union(v.literal("pending"), v.literal("sent"), v.literal("failed"));
 
 export const toolInput = v.object({
   name: v.string(),

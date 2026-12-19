@@ -1,0 +1,81 @@
+/* Shared by Dialog and ConfirmDialog, so both modals look and move the same way. */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgb(28 26 22 / 0.45);
+  transition: opacity var(--duration-fast);
+}
+
+.backdrop[data-starting-style],
+.backdrop[data-ending-style] {
+  opacity: 0;
+}
+
+.popup {
+  position: fixed;
+  z-index: 41;
+  inset-inline: var(--space-4);
+  top: 50%;
+  max-width: 32rem;
+  max-height: calc(100svh - var(--space-7));
+  margin-inline: auto;
+  overflow-y: auto;
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-50%);
+  transition:
+    opacity var(--duration-fast),
+    transform var(--duration-fast);
+}
+
+.popup[data-starting-style],
+.popup[data-ending-style] {
+  opacity: 0;
+  transform: translateY(calc(-50% + 0.75rem));
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.title {
+  font-size: var(--text-lg);
+}
+
+.description {
+  margin-top: var(--space-2);
+  color: var(--color-gray-600);
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--tap-target);
+  height: var(--tap-target);
+  margin: calc(var(--space-2) * -1) calc(var(--space-2) * -1) 0 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-gray-600);
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--color-gray-100);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}

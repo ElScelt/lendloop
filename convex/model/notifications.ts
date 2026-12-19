@@ -36,7 +36,12 @@ export async function queueLoanNotification(ctx: MutationCtx, loanId: Id<"loans"
 }
 
 /** Only what a message needs: first names, the tool and the dates. No emails, no account ids. */
-export function buildLoanEvent(eventId: string, loan: Doc<"loans">, lender: Doc<"users">, borrower: Doc<"users">) {
+export function buildLoanEvent(
+  eventId: string,
+  loan: Doc<"loans">,
+  lender: Doc<"users">,
+  borrower: Doc<"users">,
+) {
   const recipientRole = RECIPIENT_BY_STATUS[loan.status];
   const [recipient, otherPerson] = recipientRole === "lender" ? [lender, borrower] : [borrower, lender];
   return {

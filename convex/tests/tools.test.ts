@@ -157,7 +157,11 @@ describe("tools.list", () => {
 
     const [tool] = await jaan.as.query(api.tools.list, { today: TODAY });
 
-    expect(tool).toMatchObject({ ownerName: "Mari", isMine: false, availability: { lentUntil: "2026-12-21" } });
+    expect(tool).toMatchObject({
+      ownerName: "Mari",
+      isMine: false,
+      availability: { lentUntil: "2026-12-21" },
+    });
   });
 });
 

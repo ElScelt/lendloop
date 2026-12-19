@@ -1,0 +1,30 @@
+.form {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+}
+
+.row {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 30rem) {
+  .row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .row button {
+    min-width: 0;
+  }
+}
+
+.error {
+  font-size: var(--text-sm);
+  color: var(--color-gray-600);
+}
+
+.error[role="alert"] {
+  color: var(--color-danger-700);
+  font-weight: 600;
+}

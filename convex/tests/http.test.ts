@@ -108,7 +108,9 @@ describe("POST /n8n/overdue-loans", () => {
   it("rejects a body that is too large", async () => {
     const t = setupBackend();
 
-    const response = await signedPost(t, HTTP_PATHS.overdueLoans, { padding: "x".repeat(WEBHOOK.maxBodyBytes) });
+    const response = await signedPost(t, HTTP_PATHS.overdueLoans, {
+      padding: "x".repeat(WEBHOOK.maxBodyBytes),
+    });
 
     expect(response.status).toBe(413);
   });
@@ -150,7 +152,10 @@ describe("POST /n8n/reminders", () => {
   it("answers 404 for a loan that does not exist", async () => {
     const t = setupBackend();
 
-    const response = await signedPost(t, HTTP_PATHS.reminders, { loanId: "not-an-id", reminderKey: `not-an-id:${TODAY}` });
+    const response = await signedPost(t, HTTP_PATHS.reminders, {
+      loanId: "not-an-id",
+      reminderKey: `not-an-id:${TODAY}`,
+    });
 
     expect(response.status).toBe(404);
   });

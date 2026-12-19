@@ -1,0 +1,92 @@
+.field {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.hiddenLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-width: 12rem;
+  min-height: var(--tap-target);
+  padding: 0 var(--space-3) 0 var(--space-4);
+  border: 1px solid var(--color-gray-300);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.trigger:hover,
+.trigger[data-popup-open] {
+  border-color: var(--color-gray-500);
+}
+
+.icon {
+  display: flex;
+  color: var(--color-gray-500);
+}
+
+.icon svg,
+.indicator svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.positioner {
+  z-index: 60;
+  outline: 0;
+}
+
+.popup {
+  min-width: var(--anchor-width);
+  max-height: var(--available-height);
+  overflow-y: auto;
+  padding: var(--space-1);
+  border: 1px solid var(--color-gray-200);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 1rem 1fr;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.5rem;
+  padding: 0 var(--space-3) 0 var(--space-2);
+  border-radius: calc(var(--radius-sm) - 2px);
+  outline: 0;
+  cursor: default;
+}
+
+.item[data-highlighted] {
+  background: var(--color-brand-50);
+}
+
+.indicator {
+  grid-column: 1;
+  display: flex;
+  color: var(--color-brand-600);
+}
+
+.item > :last-child {
+  grid-column: 2;
+}

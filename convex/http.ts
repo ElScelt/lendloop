@@ -33,7 +33,11 @@ const recordReminder = httpAction(async (ctx, request) => {
   if (typeof loanId !== "string" || typeof reminderKey !== "string") {
     return jsonResponse(400, { error: "Expected loanId and reminderKey" });
   }
-  const result = await ctx.runMutation(internal.reminders.record, { loanId, reminderKey, sentAt: Date.now() });
+  const result = await ctx.runMutation(internal.reminders.record, {
+    loanId,
+    reminderKey,
+    sentAt: Date.now(),
+  });
   return jsonResponse(STATUS_BY_RESULT[result], { result });
 });
 

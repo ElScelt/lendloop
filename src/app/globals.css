@@ -1,49 +1,112 @@
+/* LendLoop design tokens and base styles. Components use only these variables. */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Colour: warm paper, dark ink, one hardware-orange accent. */
+  --color-paper: #f4f0e6;
+  --color-surface: #fffdf8;
+  --color-ink: #1c1a16;
+  --color-gray-800: #2e2b25;
+  --color-gray-700: #47433b;
+  --color-gray-600: #5f5a50;
+  --color-gray-500: #7a7468;
+  --color-gray-400: #a19a8d;
+  --color-gray-300: #cdc6b8;
+  --color-gray-200: #e3ddd0;
+  --color-gray-100: #ece7db;
+  --color-brand-700: #9c3a0d;
+  --color-brand-600: #c2410c;
+  --color-brand-100: #fbe2d4;
+  --color-brand-50: #fdf2eb;
+  --color-success-700: #2c6a44;
+  --color-success-100: #dcefe1;
+  --color-warning-700: #845400;
+  --color-warning-100: #faecc8;
+  --color-danger-700: #b3261e;
+  --color-danger-100: #f9dedc;
+  --color-focus: #2563eb;
+
+  /* Spacing scale (px): 4, 8, 12, 16, 24, 32, 48, 64. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Type scale. */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: clamp(2.25rem, 5vw, 3.5rem);
+  --leading-tight: 1.15;
+  --leading-body: 1.5;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgb(28 26 22 / 0.06), 0 1px 1px rgb(28 26 22 / 0.04);
+  --shadow-md: 0 8px 24px rgb(28 26 22 / 0.1), 0 2px 6px rgb(28 26 22 / 0.06);
+  --shadow-lg: 0 24px 64px rgb(28 26 22 / 0.18);
+
+  --content-width: 72rem;
+  --tap-target: 2.75rem;
+  --duration-fast: 150ms;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
   margin: 0;
+  min-height: 100svh;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: var(--text-md);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-display), system-ui, sans-serif;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
 }
 
 a {
   color: inherit;
-  text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

@@ -1,0 +1,9 @@
+.line {
+  margin-top: var(--space-3);
+  max-width: 100%;
+}
+
+.error {
+  color: var(--color-danger-700);
+  font-weight: 600;
+}

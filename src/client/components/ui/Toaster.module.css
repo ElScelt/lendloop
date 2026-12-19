@@ -1,0 +1,87 @@
+.viewport {
+  position: fixed;
+  z-index: 50;
+  inset-block-end: var(--space-4);
+  inset-inline: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  width: min(100%, 26rem);
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-ink);
+  color: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+  pointer-events: auto;
+  transition:
+    opacity var(--duration-fast),
+    transform var(--duration-fast);
+}
+
+.toast[data-starting-style],
+.toast[data-ending-style] {
+  opacity: 0;
+  transform: translateY(0.5rem);
+}
+
+.text {
+  flex: 1;
+  padding-block: 2px;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.description {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-gray-300);
+}
+
+.successIcon,
+.errorIcon {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 3px;
+}
+
+.successIcon {
+  color: var(--color-success-100);
+}
+
+.errorIcon {
+  color: var(--color-brand-100);
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-gray-300);
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--color-gray-800);
+}
+
+.close svg {
+  width: 1rem;
+  height: 1rem;
+}

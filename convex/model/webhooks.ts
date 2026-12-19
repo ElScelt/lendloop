@@ -28,7 +28,10 @@ function signedContent(timestamp: number, body: string): Uint8Array<ArrayBuffer>
 
 function importHmacKey(secret: string): Promise<CryptoKey> {
   const keyBytes = new TextEncoder().encode(secret);
-  return crypto.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
+  return crypto.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-256" }, false, [
+    "sign",
+    "verify",
+  ]);
 }
 
 function parseSignature(header: string | null): Uint8Array<ArrayBuffer> | null {

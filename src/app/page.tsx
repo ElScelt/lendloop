@@ -1,69 +1,80 @@
-import Image from "next/image";
+// Public landing page: what LendLoop is, sign-in, and the tools free to borrow today.
+import { Show, SignInButton } from "@clerk/nextjs";
+import Link from "next/link";
+import { Suspense } from "react";
+import { Logo } from "@/client/components/layout/Logo";
+import { buttonClassName } from "@/client/components/ui/Button";
+import { ROUTES, TAGLINE } from "@/lib/constants";
+import { HowItWorks } from "./_components/HowItWorks";
+import { PublicToolList } from "./_components/PublicToolList";
 import styles from "./page.module.css";
 
-export default function Home() {
+export default function LandingPage() {
   return (
     <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
+      <header className={styles.header}>
+        <Logo href={ROUTES.home} />
+        <AuthAction variant="ghost" signedOutLabel="Sign in" signedInLabel="Open the board" />
+      </header>
+      <main>
+        <section className={styles.hero}>
+          <p className={styles.eyebrow}>A tool library for your street</p>
+          <h1 className={styles.title}>{TAGLINE}</h1>
+          <p className={styles.lead}>
+            Neighbors lend drills, ladders and garden tools they rarely use. Ask for the days you need one,
+            pick it up, bring it back.
           </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          <AuthAction
+            variant="primary"
+            signedOutLabel="Sign in to lend or borrow"
+            signedInLabel="Go to the board"
+          />
+        </section>
+        <HowItWorks />
+        <section className={styles.section} aria-labelledby="free-today">
+          <h2 id="free-today" className={styles.sectionTitle}>
+            Free to borrow today
+          </h2>
+          <PublicToolList />
+        </section>
       </main>
+      <footer className={styles.footer}>LendLoop · a neighborhood tool-lending board</footer>
     </div>
+  );
+}
+
+type AuthActionProps = { variant: "primary" | "ghost"; signedOutLabel: string; signedInLabel: string };
+
+/** Sign-in for visitors, a link to the board for neighbors. Reading the session happens at request
+ * time, so it streams in; until then a plain link (which also leads to sign-in) holds its place. */
+function AuthAction(props: AuthActionProps) {
+  const fallback = (
+    <Link href={ROUTES.tools} className={buttonClassName(props.variant)}>
+      {props.signedOutLabel}
+    </Link>
+  );
+  return (
+    <Suspense fallback={fallback}>
+      <SessionAuthAction {...props} />
+    </Suspense>
+  );
+}
+
+function SessionAuthAction({ variant, signedOutLabel, signedInLabel }: AuthActionProps) {
+  return (
+    <>
+      <Show when="signed-out">
+        <SignInButton mode="modal" forceRedirectUrl={ROUTES.tools}>
+          <button type="button" className={buttonClassName(variant)}>
+            {signedOutLabel}
+          </button>
+        </SignInButton>
+      </Show>
+      <Show when="signed-in">
+        <Link href={ROUTES.tools} className={buttonClassName(variant)}>
+          {signedInLabel}
+        </Link>
+      </Show>
+    </>
   );
 }

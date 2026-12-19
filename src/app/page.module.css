@@ -1,0 +1,56 @@
+.page {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4.5rem;
+}
+
+.hero {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+  padding: var(--space-7) 0 var(--space-8);
+}
+
+.eyebrow {
+  font-family: var(--font-mono), monospace;
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-brand-700);
+}
+
+.title {
+  max-width: 14ch;
+  font-size: var(--text-2xl);
+  font-weight: 800;
+}
+
+.lead {
+  max-width: 52ch;
+  font-size: var(--text-lg);
+  color: var(--color-gray-700);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-8) 0;
+}
+
+.sectionTitle {
+  font-size: var(--text-xl);
+}
+
+.footer {
+  padding: var(--space-6) 0;
+  border-top: 1px solid var(--color-gray-200);
+  font-size: var(--text-sm);
+  color: var(--color-gray-600);
+}
