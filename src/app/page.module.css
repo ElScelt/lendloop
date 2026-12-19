@@ -1,6 +1,12 @@
-/* Landing page: one huge wide headline, the category colour index beside the call to action,
-   then the steps and today's free tools between ink rules. */
-
+/* Workshop illustration and introduction lead directly to available tools. */
+.art svg {
+  display: block;
+  width: 100%;
+}
+.art {
+  width: min(100%, 32rem);
+  justify-self: center;
+}
 .page {
   max-width: var(--content-width);
   margin: 0 auto;
@@ -17,7 +23,7 @@
 
 .hero {
   display: grid;
-  align-items: end;
+  align-items: center;
   gap: var(--space-6);
   padding: var(--space-6) 0 var(--space-7);
 }
@@ -28,25 +34,25 @@
   gap: var(--space-5);
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 48rem) {
   .hero {
-    grid-template-columns: 1.35fr 1fr;
-    padding-top: var(--space-7);
+    grid-template-columns: 1.1fr 1fr;
+    padding-block: var(--space-7);
   }
 }
 
 .title {
   font-size: var(--text-2xl);
-  font-stretch: var(--stretch-wide);
+  font-stretch: var(--stretch-normal);
   font-weight: var(--weight-display);
   line-height: 0.95;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
+  letter-spacing: -0.04em;
+  max-width: 13ch;
 }
 
 .lead {
-  max-width: 46ch;
-  font-size: var(--text-lg);
+  max-width: 41ch;
+  font-size: clamp(var(--text-md), 1.6vw, var(--text-lg));
   color: var(--color-gray-700);
 }
 
@@ -81,4 +87,20 @@
   border-top: var(--line);
   font-size: var(--text-sm);
   color: var(--color-gray-600);
+}
+@media (max-width: 47.99rem) {
+  .section {
+    padding-block: var(--space-5);
+    gap: var(--space-3);
+  }
+  .heroText {
+    gap: var(--space-4);
+  }
+  .art {
+    width: min(76%, 20rem);
+  }
+  .hero {
+    gap: var(--space-3);
+    padding-block: var(--space-5);
+  }
 }

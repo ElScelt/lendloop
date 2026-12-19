@@ -1,5 +1,5 @@
 // Each tool category has one flat colour, like the colour-coded sections of a hardware catalogue.
-// Components put the slug on `data-category`; globals.css turns it into `--cat` and `--cat-ink`.
+// Components put the slug on `data-category`; globals.css turns it into `--cat`.
 import type { ToolCategory } from "@convex/model/validators";
 
 export const CATEGORY_SLUG = {

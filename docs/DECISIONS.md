@@ -237,3 +237,7 @@ horizontal overflow (a wide admin table scrolls inside its own box), no control 
 ## 2026-12-19 · Phone navigation and moderation
 
 Keep the five labeled tabs. Reserve their height during keyboard scrolling because the second Borrow button could receive focus behind them. Stack listing facts on narrow screens so a moderator sees the tool and the full Remove action together. Horizontal scrolling separated those two facts.
+
+## 2026-12-19 · Illustrated tool library
+
+A local SVG drill and tape measure introduce the board without implying that listings have photos. Forest ink, warm paper and the existing yellow mark carry through the controls. Category links take one row on wide screens so actual availability comes before instructions. We kept local Archivo instead of adding a font download.

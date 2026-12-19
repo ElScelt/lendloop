@@ -1,23 +1,24 @@
 /* LendLoop design tokens and base styles. Components use only these variables.
-   Direction: a colour-coded tool catalogue. Black ink rules on light paper, square corners,
+   Direction: a colour-coded tool catalogue. Forest ink rules on light paper, soft corners,
    one flat colour per tool category, and type that does the decorating (see docs/DECISIONS.md). */
 
 :root {
-  /* Neutrals: near-black ink on a light, neutral paper. */
-  --color-paper: #f1f0eb;
+  /* Neutrals: forest ink on a light, neutral paper. */
+  --color-paper: #faf8ef;
+  --color-steel: #a4c4b8;
   --color-surface: #ffffff;
-  --color-ink: #111111;
+  --color-ink: #112e27;
   --color-gray-800: #262624;
-  --color-gray-700: #3d3d39;
-  --color-gray-600: #55554f;
+  --color-gray-700: #374d45;
+  --color-gray-600: #52645d;
   --color-gray-500: #73736b;
   --color-gray-400: #9c9c93;
   --color-gray-300: #c6c6bc;
-  --color-gray-200: #dcdcd3;
+  --color-gray-200: #d9dfd4;
   --color-gray-100: #e8e7e0;
 
   /* One brand accent: signal yellow, as on tool cases and warning tape. Always with ink text. */
-  --color-brand: #ffc81e;
+  --color-brand: #ffca38;
   --color-brand-soft: #fff1bd;
 
   /* Status colours (text colours pass 4.5:1 on their soft backgrounds; the 500s are for rails
@@ -32,23 +33,15 @@
   --color-danger-100: #fddcd8;
   --color-focus: #2b5bff;
 
-  /* Category colours: each category has one flat colour and a text colour that reads on it. */
-  --cat-power: #ffc81e;
-  --cat-power-ink: #111111;
+  /* Category colours: each category has one flat colour. */
+  --cat-power: var(--color-brand);
   --cat-hand: #2b4bff;
-  --cat-hand-ink: #ffffff;
   --cat-garden: #167a3e;
-  --cat-garden-ink: #ffffff;
   --cat-ladders: #ff5c1f;
-  --cat-ladders-ink: #111111;
   --cat-cleaning: #4cc4d6;
-  --cat-cleaning-ink: #111111;
   --cat-painting: #ff8fc4;
-  --cat-painting-ink: #111111;
   --cat-outdoor: #6f5228;
-  --cat-outdoor-ink: #ffffff;
   --cat-other: #c6c6bc;
-  --cat-other-ink: #111111;
 
   /* Spacing scale (px): 4, 8, 12, 16, 24, 32, 48, 64. */
   --space-1: 0.25rem;
@@ -66,7 +59,7 @@
   --text-md: 1rem;
   --text-lg: 1.25rem;
   --text-xl: 1.75rem;
-  --text-2xl: clamp(2.5rem, 6.5vw, 5rem);
+  --text-2xl: clamp(2.75rem, 6vw, 5rem);
   --leading-tight: 1;
   --leading-snug: 1.2;
   --leading-body: 1.5;
@@ -77,14 +70,15 @@
   --stretch-wide: 125%;
   --stretch-normal: 100%;
 
-  /* Lines and corners: ink rules do the separating, corners stay square. */
-  --line-width: 1.5px;
-  --line: var(--line-width) solid var(--color-ink);
+  /* Lines and corners: ink rules do the separating, corners stay rounded. */
+  --line-width: 1px;
+  --line: var(--line-width) solid var(--color-gray-300);
   --line-soft: 1px solid var(--color-gray-200);
-  --radius-sm: 2px;
+  --line-control: var(--line-width) solid var(--color-gray-500);
+  --radius-sm: 0.5rem;
   --radius-dot: 999px;
-  /* Only floating layers (dialogs, menus, toasts) get a shadow: a hard offset, like a printed card. */
-  --shadow-float: 6px 6px 0 var(--color-ink);
+  /* Only floating layers (dialogs, menus, toasts) get a shadow. */
+  --shadow-float: 0 1rem 3rem rgb(17 46 39 / 0.18);
 
   --content-width: 72rem;
   --tap-target: 2.75rem;
@@ -93,39 +87,31 @@
   --duration-fast: 120ms;
 }
 
-/* Category colours: an element with data-category gets --cat (the fill) and --cat-ink (text on it).
+/* Category colours: an element with data-category gets --cat (the fill).
    The slugs come from src/lib/categories.ts. */
 [data-category="power"] {
   --cat: var(--cat-power);
-  --cat-ink: var(--cat-power-ink);
 }
 [data-category="hand"] {
   --cat: var(--cat-hand);
-  --cat-ink: var(--cat-hand-ink);
 }
 [data-category="garden"] {
   --cat: var(--cat-garden);
-  --cat-ink: var(--cat-garden-ink);
 }
 [data-category="ladders"] {
   --cat: var(--cat-ladders);
-  --cat-ink: var(--cat-ladders-ink);
 }
 [data-category="cleaning"] {
   --cat: var(--cat-cleaning);
-  --cat-ink: var(--cat-cleaning-ink);
 }
 [data-category="painting"] {
   --cat: var(--cat-painting);
-  --cat-ink: var(--cat-painting-ink);
 }
 [data-category="outdoor"] {
   --cat: var(--cat-outdoor);
-  --cat-ink: var(--cat-outdoor-ink);
 }
 [data-category="other"] {
   --cat: var(--cat-other);
-  --cat-ink: var(--cat-other-ink);
 }
 
 *,

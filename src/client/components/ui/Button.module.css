@@ -1,4 +1,4 @@
-/* Buttons are flat, ink-outlined and nearly square, like labels on a tool case.
+/* Shared actions use stronger outlines than catalogue dividers.
    Primary is ink-filled; on hover it takes the brand yellow so the state change is obvious. */
 
 .button {
@@ -8,7 +8,7 @@
   gap: var(--space-2);
   min-height: var(--tap-target);
   padding: 0 var(--space-4);
-  border: var(--line);
+  border: var(--line-control);
   border-radius: var(--radius-sm);
   font: inherit;
   font-weight: var(--weight-ui);
@@ -44,6 +44,7 @@
 }
 
 .primary {
+  border-color: var(--color-ink);
   background: var(--color-ink);
   color: var(--color-surface);
 }

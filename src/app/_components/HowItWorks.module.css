@@ -4,7 +4,7 @@
   display: grid;
   margin: 0;
   padding: 0;
-  border-block: var(--line);
+  border-block: var(--line-soft);
   list-style: none;
 }
 
@@ -50,6 +50,6 @@
 
   .step + .step {
     border-top: 0;
-    border-left: var(--line);
+    border-left: var(--line-soft);
   }
 }

@@ -19,7 +19,7 @@
   width: 3.25rem;
   height: 1.75rem;
   padding: 2px;
-  border: var(--line);
+  border: var(--line-control);
   border-radius: var(--radius-sm);
   background: var(--color-gray-100);
   cursor: pointer;

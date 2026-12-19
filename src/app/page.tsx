@@ -7,6 +7,7 @@ import { ROUTES, TAGLINE } from "@/lib/constants";
 import { CategoryIndex } from "./_components/CategoryIndex";
 import { HowItWorks } from "./_components/HowItWorks";
 import { PublicToolList } from "./_components/PublicToolList";
+import { Workshop } from "./_components/Workshop";
 import styles from "./page.module.css";
 
 export default function LandingPage() {
@@ -21,8 +22,8 @@ export default function LandingPage() {
           <div className={styles.heroText}>
             <h1 className={styles.title}>{TAGLINE}</h1>
             <p className={styles.lead}>
-              Neighbors lend drills, ladders and garden tools they rarely use. Ask for the days you need one,
-              pick it up, bring it back.
+              Find a tool in your neighborhood, ask for the days you need it, and bring it back when you’re
+              done.
             </p>
             <AuthAction
               variant="primary"
@@ -30,18 +31,23 @@ export default function LandingPage() {
               signedInLabel="Go to the board"
             />
           </div>
-          <CategoryIndex />
+          <div className={styles.art}>
+            <Workshop />
+          </div>
         </section>
-        <HowItWorks />
+        <CategoryIndex />
         <section className={styles.section} aria-labelledby="free-today">
           <div className={styles.sectionHead}>
             <h2 id="free-today" className={styles.sectionTitle}>
               Free to borrow today
             </h2>
-            <p className={styles.sectionNote}>Names and categories only. Sign in to see who lends them.</p>
+            <p className={styles.sectionNote}>
+              <Show when="signed-out">Sign in to see who’s lending.</Show>
+            </p>
           </div>
           <PublicToolList />
         </section>
+        <HowItWorks />
       </main>
       <footer className={styles.footer}>LendLoop · a neighborhood tool-lending board</footer>
     </div>

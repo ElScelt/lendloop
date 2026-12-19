@@ -1,71 +1,47 @@
-/* Colour tiles with shared ink rules (the ink background shows through a 1.5px gap).
-   Each tile is a link to the board filtered by that category, with a hover state and an arrow. */
-
+/* One compact index of all tool families. Every link has a visible label. */
 .index {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: var(--line-width);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: var(--space-4) 0;
   margin: 0;
-  padding: 0;
-  border: var(--line);
-  background: var(--color-ink);
+  gap: var(--space-3) 0;
   list-style: none;
-}
-
-.item {
-  display: flex;
-  background: var(--cat);
-  color: var(--cat-ink);
+  border-block: var(--line);
 }
 
 .tile {
   display: grid;
-  align-content: space-between;
-  gap: var(--space-4);
-  width: 100%;
-  min-height: 6rem;
-  padding: var(--space-3);
-  color: inherit;
+  justify-items: center;
+  align-content: start;
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+  text-align: center;
   text-decoration: none;
-  transition: box-shadow var(--duration-fast);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+  font-weight: var(--weight-ui);
 }
 
-.tile:hover {
-  box-shadow: inset 0 0 0 3px currentColor;
-}
-
-.tile:focus-visible {
-  outline-offset: -5px;
-  outline-color: currentColor;
+.tile:hover .name {
+  text-decoration: underline;
 }
 
 .icon {
-  width: 1.5rem;
-  height: 1.5rem;
+  width: 2rem;
+  height: 2rem;
+  stroke-width: 1.65;
+  transition: transform var(--duration-fast);
 }
 
-.name {
-  font-size: var(--text-md);
-  font-weight: var(--weight-ui);
-  line-height: 1.2;
+.tile:hover .icon {
+  transform: translateY(calc(-1 * var(--space-1)));
 }
 
-.name::after {
-  content: " →" / "";
-}
-
-@media (min-width: 40rem) {
+@media (min-width: 56rem) {
   .index {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(8, 1fr);
   }
-
-  .tile {
-    min-height: 7rem;
-  }
-}
-
-@media (min-width: 64rem) {
-  .index {
-    grid-template-columns: repeat(2, 1fr);
+  .item + .item {
+    border-left: var(--line-soft);
   }
 }
