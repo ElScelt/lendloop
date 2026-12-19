@@ -7,7 +7,7 @@ import { DEFAULT_USER_NAME, LIST_LIMIT } from "./constants";
 type DbCtx = Pick<QueryCtx, "db">;
 
 export function toPublicTool(tool: Doc<"tools">) {
-  return { id: tool._id, name: tool.name, category: tool.category };
+  return { name: tool.name, category: tool.category };
 }
 
 /** A tool on the signed-in board: details, its lender's first name and whether it is free today. */

@@ -1,3 +1,4 @@
+// Tool permissions and the data returned to each audience.
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { api } from "../_generated/api";
 import { DRILL, listTool, NOW, requestLoan, setupBackend, signUp, signUpAdmin, TODAY } from "./setup.helpers";
@@ -116,7 +117,7 @@ describe("tools.listPublic", () => {
 
     const tools = await t.query(api.tools.listPublic, { today: TODAY });
 
-    expect(tools).toEqual([{ id: expect.any(String), name: "Cordless drill", category: "Power tools" }]);
+    expect(tools).toEqual([{ name: "Cordless drill", category: "Power tools" }]);
   });
 
   it("leaves out a tool that is lent out today", async () => {
