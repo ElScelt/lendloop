@@ -22,7 +22,12 @@ export function AdminDashboard() {
     );
   if (me?.role !== "admin") {
     return (
-      <EmptyState icon={<ShieldAlert />} title="Admins only" text="This page is for neighborhood admins." />
+      <EmptyState
+        heading="h1"
+        icon={<ShieldAlert />}
+        title="Admins only"
+        text="This page is for neighborhood admins."
+      />
     );
   }
 

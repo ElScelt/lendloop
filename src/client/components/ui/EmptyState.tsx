@@ -3,6 +3,7 @@
 import styles from "./EmptyState.module.css";
 
 type Props = {
+  heading?: "h1" | "h2";
   icon: React.ReactNode;
   title: string;
   text: string;
@@ -10,13 +11,13 @@ type Props = {
   tone?: "neutral" | "error";
 };
 
-export function EmptyState({ icon, title, text, action, tone = "neutral" }: Props) {
+export function EmptyState({ heading: Heading = "h2", icon, title, text, action, tone = "neutral" }: Props) {
   return (
     <div className={styles.empty} data-tone={tone}>
       <span className={styles.icon} aria-hidden>
         {icon}
       </span>
-      <h2 className={styles.title}>{title}</h2>
+      <Heading className={styles.title}>{title}</Heading>
       <p className={styles.text}>{text}</p>
       {action}
     </div>

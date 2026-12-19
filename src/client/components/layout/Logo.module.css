@@ -1,6 +1,7 @@
 /* Wordmark: wide, heavy caps next to a yellow tag with the loop, like a label on a tool case. */
 
 .logo {
+  min-height: var(--tap-target);
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
