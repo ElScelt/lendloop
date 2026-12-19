@@ -29,7 +29,7 @@ export const STATUS_TEXT: Record<
   DisplayStatus,
   { label: string; tone: "neutral" | "good" | "warn" | "bad" }
 > = {
-  requested: { label: "Waiting for answer", tone: "warn" },
+  requested: { label: "Awaiting reply", tone: "warn" },
   approved: { label: "Lent out", tone: "good" },
   overdue: { label: "Overdue", tone: "bad" },
   declined: { label: "Declined", tone: "neutral" },

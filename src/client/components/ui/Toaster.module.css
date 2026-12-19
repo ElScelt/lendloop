@@ -76,8 +76,8 @@
 .close {
   display: grid;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
+  width: var(--tap-target);
+  height: var(--tap-target);
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;

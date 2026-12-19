@@ -14,10 +14,7 @@ export function MyRequests() {
   const loans = useQuery(api.loans.listMyRequests);
   return (
     <>
-      <PageHeader
-        title="My requests"
-        description="Tools you asked to borrow. You'll see here when a lender answers."
-      />
+      <PageHeader title="My requests" description="Track your requests and check when each tool is due." />
       <LoanList
         loans={loans}
         viewer="borrower"

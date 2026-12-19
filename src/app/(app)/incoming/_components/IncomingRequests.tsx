@@ -16,7 +16,7 @@ export function IncomingRequests() {
     <>
       <PageHeader
         title="Incoming requests"
-        description="Neighbors who want to borrow your tools. Approve or decline, and mark tools returned when you get them back."
+        description="Review requests and mark tools returned when you get them back."
       />
       <LoanList
         loans={loans}

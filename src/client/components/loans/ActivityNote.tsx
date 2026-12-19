@@ -4,7 +4,7 @@ import { BellRing, Send, TriangleAlert } from "lucide-react";
 import { useState } from "react";
 import type { LoanView } from "@convex/model/loanViews";
 import { timeAgo } from "@/lib/dates";
-import styles from "./LoanCard.module.css";
+import styles from "./ActivityNote.module.css";
 
 export function ActivityNote({ activity }: { activity: LoanView["activity"] }) {
   const [now] = useState(() => Date.now());

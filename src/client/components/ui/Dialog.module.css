@@ -40,6 +40,7 @@
 }
 
 .title {
+  overflow-wrap: anywhere;
   padding-right: var(--space-7);
   font-size: var(--text-xl);
   font-weight: var(--weight-ui);
@@ -78,4 +79,16 @@
   margin-top: var(--space-5);
   padding-top: var(--space-4);
   border-top: var(--line-soft);
+}
+
+@media (max-width: 30rem) {
+  .popup {
+    padding: var(--space-4);
+  }
+  .title {
+    font-size: var(--text-lg);
+  }
+  .actions {
+    margin-top: var(--space-4);
+  }
 }

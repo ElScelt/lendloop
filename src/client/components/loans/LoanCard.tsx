@@ -1,9 +1,8 @@
 "use client";
 // One borrow request or loan, as the lender, the borrower or an admin sees it.
-// The left rail is coloured by status (what needs attention), not by category.
 import type { LoanView } from "@convex/model/loanViews";
 import { formatDayRange } from "@/lib/dates";
-import { actionsFor, displayStatus, type LoanViewer } from "@/lib/loanStatus";
+import { actionsFor, type LoanViewer } from "@/lib/loanStatus";
 import { CategoryIcon } from "../tools/CategoryIcon";
 import { TrustedBadge } from "../tools/TrustedBadge";
 import { ActivityNote } from "./ActivityNote";
@@ -14,17 +13,18 @@ import styles from "./LoanCard.module.css";
 type Props = { loan: LoanView; viewer: LoanViewer | "admin"; today: string };
 
 export function LoanCard({ loan, viewer, today }: Props) {
+  const Heading = viewer === "admin" ? "h3" : "h2";
   const actions = viewer === "admin" ? [] : actionsFor(loan.status, viewer);
   return (
-    <article className={styles.card} data-status={displayStatus(loan, today)}>
-      <div className={styles.header}>
-        <div className={styles.title}>
-          <p className={styles.category}>
-            <CategoryIcon category={loan.toolCategory} className={styles.icon} />
-            {loan.toolCategory}
-          </p>
-          <h3 className={styles.tool}>{loan.toolName}</h3>
-        </div>
+    <article className={styles.card}>
+      <div className={styles.title}>
+        <p className={styles.category}>
+          <CategoryIcon category={loan.toolCategory} className={styles.icon} />
+          {loan.toolCategory}
+        </p>
+        <Heading className={styles.tool}>{loan.toolName}</Heading>
+      </div>
+      <div className={styles.status}>
         <LoanStatusBadge status={loan.status} endDate={loan.endDate} today={today} />
       </div>
       <p className={styles.people}>
