@@ -249,3 +249,7 @@ The phone filter uses the existing Base UI Select, with the same URL as the wide
 ## 2026-12-19 · Loan decisions and account recovery
 
 Use a compact row for each loan on larger screens, with the status and dates together. Keep the same reading order and stack controls on phones. A written badge carries the state without repeating its color down the side. Account errors now offer reload because a neighbor cannot change deployment settings.
+
+## 2026-12-19 · Form recovery
+
+On phones an error toast covered the Save button. Keep submission failures in the form so people can retry immediately and read the message until their next attempt. When a dialog has closed, keep the toast so the failure is still reported.

@@ -14,8 +14,8 @@ export function NewToolButton() {
   const [open, setOpen] = useState(false);
   const createTool = useMutationAction(useMutation(api.tools.create), "Your tool is listed");
 
-  async function saveTool(values: ToolInput) {
-    const didSave = await createTool.run(values);
+  async function saveTool(values: ToolInput, showError: (message: string) => void) {
+    const didSave = await createTool.run(values, showError);
     if (didSave) setOpen(false);
   }
 

@@ -25,8 +25,8 @@ export function BorrowButton({ toolId, toolName, ownerName, freeFrom }: Props) {
   const today = useToday();
   const requestLoan = useMutationAction(useMutation(api.loans.request), `Request sent to ${ownerName}`);
 
-  async function sendRequest(dates: LoanDates) {
-    const didSend = await requestLoan.run({ toolId, ...dates });
+  async function sendRequest(dates: LoanDates, showError: (message: string) => void) {
+    const didSend = await requestLoan.run({ toolId, ...dates }, showError);
     if (didSend) setOpen(false);
   }
 

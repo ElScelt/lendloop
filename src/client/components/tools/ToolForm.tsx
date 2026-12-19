@@ -3,6 +3,7 @@
 import { TEXT_LIMITS } from "@convex/model/constants";
 import { TOOL_CATEGORIES, TOOL_CONDITIONS, type ToolInput } from "@convex/model/validators";
 import { useRef, useState } from "react";
+import { useFormError, type FormSubmit } from "@/client/hooks/useFormError";
 import { Button } from "../ui/Button";
 import { Select } from "../ui/Select";
 import { TextField } from "../ui/TextField";
@@ -23,7 +24,7 @@ type Props = {
   initialValues: ToolInput;
   submitLabel: string;
   isPending: boolean;
-  onSubmit: (values: ToolInput) => void;
+  onSubmit: FormSubmit<ToolInput>;
   onCancel: () => void;
 };
 
@@ -33,15 +34,18 @@ export function ToolForm({ initialValues, submitLabel, isPending, onSubmit, onCa
   const nameInput = useRef<HTMLInputElement>(null);
   const update = (change: Partial<ToolInput>) => setValues((current) => ({ ...current, ...change }));
 
+  const { message, alertRef, showError, clearError } = useFormError();
+
   function submit(event: React.FormEvent) {
     event.preventDefault();
+    clearError();
     if (values.name.trim() === "") {
       setNameError("Please give the tool a name.");
       nameInput.current?.focus(); // take keyboard and screen-reader users straight to the problem
       return;
     }
     setNameError(null);
-    onSubmit(values);
+    onSubmit(values, showError);
   }
 
   return (
@@ -79,6 +83,9 @@ export function ToolForm({ initialValues, submitLabel, isPending, onSubmit, onCa
         onChange={(description) => update({ description })}
       />
       <div className={dialogStyles.actions}>
+        <p role="alert" ref={alertRef} className={styles.failure}>
+          {message}
+        </p>
         <Button variant="ghost" onClick={onCancel}>
           Cancel
         </Button>

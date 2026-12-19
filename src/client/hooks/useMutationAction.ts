@@ -1,6 +1,6 @@
 "use client";
 // Runs a Convex mutation for a button or form: tracks "pending", blocks a second run while the first
-// is in flight (no double submit), and always shows a success or error toast.
+// is in flight (no double submit), and reports failures inline when a form supplies a handler.
 import type { ReactMutation } from "convex/react";
 import type { FunctionArgs, FunctionReference } from "convex/server";
 import { useRef, useState } from "react";
@@ -16,7 +16,10 @@ export function useMutationAction<Mutation extends FunctionReference<"mutation">
   const notify = useNotify();
 
   /** Returns true when the mutation worked. */
-  async function run(args: FunctionArgs<Mutation>): Promise<boolean> {
+  async function run(
+    args: FunctionArgs<Mutation>,
+    onError: (message: string) => void = notify.error,
+  ): Promise<boolean> {
     if (isRunning.current) return false;
     isRunning.current = true;
     setIsPending(true);
@@ -25,7 +28,7 @@ export function useMutationAction<Mutation extends FunctionReference<"mutation">
       notify.success(successMessage);
       return true;
     } catch (error) {
-      notify.error(errorMessage(error));
+      onError(errorMessage(error));
       return false;
     } finally {
       isRunning.current = false;

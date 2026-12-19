@@ -15,8 +15,8 @@ export function EditToolButton({ toolId, values }: { toolId: Id<"tools">; values
   const [open, setOpen] = useState(false);
   const updateTool = useMutationAction(useMutation(api.tools.update), "Changes saved");
 
-  async function saveChanges(next: ToolInput) {
-    const didSave = await updateTool.run({ toolId, ...next });
+  async function saveChanges(next: ToolInput, showError: (message: string) => void) {
+    const didSave = await updateTool.run({ toolId, ...next }, showError);
     if (didSave) setOpen(false);
   }
 

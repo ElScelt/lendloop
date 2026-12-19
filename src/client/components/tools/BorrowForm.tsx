@@ -5,6 +5,7 @@ import { addDays, daysBetween, type DayRange } from "@convex/model/dates";
 import { checkLoanDates } from "@convex/model/loanRules";
 import { useId, useRef, useState } from "react";
 import { formatDayRange } from "@/lib/dates";
+import { useFormError, type FormSubmit } from "@/client/hooks/useFormError";
 import { Button } from "../ui/Button";
 import { DateField } from "../ui/DateField";
 import dialogStyles from "../ui/Dialog.module.css";
@@ -20,7 +21,7 @@ type Props = {
   /** The start date the form opens with: today, or the first free day of a lent-out tool. */
   firstDay: string;
   isPending: boolean;
-  onSubmit: (dates: LoanDates) => void;
+  onSubmit: FormSubmit<LoanDates>;
   onCancel: () => void;
 };
 
@@ -33,11 +34,14 @@ export function BorrowForm({ today, firstDay, isPending, onSubmit, onCancel }: P
   const [error, setError] = useState<string | null>(null);
   const startInput = useRef<HTMLInputElement>(null);
 
+  const { message, alertRef, showError, clearError } = useFormError();
+
   function submit(event: React.FormEvent) {
     event.preventDefault();
+    clearError();
     const problem = checkLoanDates(dates, today);
     setError(problem);
-    if (problem === null) onSubmit(dates);
+    if (problem === null) onSubmit(dates, showError);
     else startInput.current?.focus();
   }
 
@@ -67,6 +71,9 @@ export function BorrowForm({ today, firstDay, isPending, onSubmit, onCancel }: P
         {error ?? <DatesSummary dates={dates} today={today} />}
       </p>
       <div className={dialogStyles.actions}>
+        <p role="alert" ref={alertRef} className={styles.failure}>
+          {message}
+        </p>
         <Button variant="ghost" onClick={onCancel}>
           Cancel
         </Button>

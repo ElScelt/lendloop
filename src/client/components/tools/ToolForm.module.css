@@ -38,3 +38,14 @@
   color: var(--color-danger-700);
   font-weight: var(--weight-ui);
 }
+
+.failure {
+  flex-basis: 100%;
+  color: var(--color-danger-700);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.failure:empty {
+  display: none;
+}
