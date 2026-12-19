@@ -138,6 +138,9 @@ rounded "hardware tag" cards with a new palette (still read as a template); a fu
 
 ## 2026-12-19 - Screen-by-screen changes in the redesign
 
+Parts of this were changed again after the design audit (next entry): cards, loan rails, type,
+landing numbers, admin Remove and the phone navigation.
+
 - **Landing:** one huge wide headline; the eight categories as a numbered colour index next to
   the call to action (shows what you can borrow before signing in); steps as three columns
   between ink rules with big mono numbers; "Free to borrow today" cards are pure colour blocks
@@ -187,3 +190,46 @@ rounded "hardware tag" cards with a new palette (still read as a template); a fu
 390px): no text below WCAG AA contrast, no horizontal overflow at 390px, no control smaller than
 24x24px ([WCAG 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum)), every
 focus stop has a visible outline, dialogs focus the right element and return focus on Esc.
+
+## 2026-12-19 - Fixes from the design audit
+
+A design audit of the redesign found 11 issues (numbered F1–F11 below). All 11 were fixed; the
+logo itself was kept on purpose.
+
+- **F1 Template-looking type:** tiny monospace capital labels, decorative 01–08 / 01–03 numbers
+  and the yellow highlighted eyebrow are gone. Wide heavy caps stay only for the landing headline,
+  page titles and tool names; labels, navigation and badges use the body font in sentence case.
+  Mono is kept only for loan dates, where fixed-width digits line up.
+- **F2 Availability buried:** on tool cards the category colour shrank from a third of the card to
+  an 8px band. Right under the name, one line says "Free today" (green) or "Lent out · free from
+  Dec 23" (amber), or "was due back …" when overdue. The server now returns `freeFrom`, the first
+  day no approved loan covers (back-to-back loans are skipped, tested), and the Borrow dialog
+  opens on that day for a lent-out tool. Every category also got a small lucide pictogram
+  (a drawn ladder, since lucide has none).
+- **F3 One colour, several meanings:** loan cards now have a rail coloured by status (red overdue,
+  amber waiting, green lent out, grey closed); the category is plain text. "Trusted lender" is an
+  ink outline with a check, and "requests waiting" is amber, so yellow means power tools and the
+  brand only.
+- **F4 Admin Remove in the Browse flow:** admins see the same Browse cards as everyone. A new
+  Listings table on Admin (`admin.listAllTools`, admin-only, tested) has the Remove button.
+- **F5 Too little on screen:** condition moved into the meta line ("Good condition · Lent by
+  Mari"), inner dividers removed, description clamped to two lines; the grid fits four cards per
+  row at 1280px.
+- **F6 Phone navigation hid Incoming and Admin:** on phones the views are a fixed bottom tab bar
+  with icons and short labels (all five visible, in thumb reach); desktop keeps the top bar.
+  Content and toasts leave room for the bar, including the iPhone home indicator.
+- **F7 Landing tiles looked clickable:** each category tile is now a link to the board filtered by
+  that category (visitors sign in first), with a hover state, an arrow and a visible focus ring.
+- **F8 Default Next.js favicon:** replaced by the LendLoop mark: `src/app/icon.svg`,
+  `apple-icon.png` (180px) and a 16/32/48px `favicon.ico`.
+- **F9 Seven font weights:** three tokens now, `--weight-body` 400, `--weight-ui` 600,
+  `--weight-display` 900. IBM Plex Mono ships one weight (500) and is only used for dates.
+  The smallest text size went from 12px to 13px.
+- **F10 Dividers stopping short:** the status badge moved into the card's header row, so the body
+  spans the full width.
+- **F11 Buttons moving around on Incoming:** every loan card ends with the same action row:
+  full-width buttons on phones, right-aligned from tablet width.
+
+**Checked after the fixes** (mock-data copy, 1280px and 390px): no contrast failures, no
+horizontal overflow (a wide admin table scrolls inside its own box), no control under 24x24px,
+5 font sizes in the app and 6 on the landing page, keyboard and dialog focus as before.
