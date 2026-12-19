@@ -94,7 +94,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Mock delivery: logs the reminder. In production, replace with an Email or Slack node.\nconst loan = $json;\nconst daysLate = `${loan.daysOverdue} ${loan.daysOverdue === 1 ? 'day' : 'days'}`;\nconst text = `Hi ${loan.borrowerFirstName}, the ${loan.toolName} was due back on ${loan.dueDate} (${daysLate} ago). Could you return it soon? Thanks!`;\nconsole.log(`[LendLoop reminder] ${text}`);\nreturn { json: { loanId: loan.loanId, reminderKey: loan.reminderKey, text } };\n",
+        "jsCode": "// Mock delivery: logs the reminder. In production, replace with an Email or Slack node.\nconst loan = $json;\nconst daysLate = `${loan.daysOverdue} ${loan.daysOverdue === 1 ? 'day' : 'days'}`;\nconst text = `Hi ${loan.borrowerFirstName}, the ${loan.toolName} was due back on ${loan.dueDate} (${daysLate} ago). Could you return it soon? Thanks!`;\nconsole.log(JSON.stringify({ eventId: loan.reminderKey, type: \"loan.overdue\", outcome: \"mock_sent\" }));\nreturn { json: { loanId: loan.loanId, reminderKey: loan.reminderKey, text } };\n",
         "mode": "runOnceForEachItem"
       },
       "id": "32969db6-4cfe-5b03-830f-81e78fae6d98",

@@ -152,7 +152,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Turns the event into a short, friendly message. Only first names, the tool and dates are used.\nconst MESSAGES = {\n  'loan.requested': (e) => `${e.otherPerson.firstName} would like to borrow your ${e.loan.toolName} from ${e.loan.startDate} to ${e.loan.endDate}. Open LendLoop to approve or decline.`,\n  'loan.approved': (e) => `${e.otherPerson.firstName} approved your request for the ${e.loan.toolName}. It's yours from ${e.loan.startDate}; please return it by ${e.loan.endDate}.`,\n  'loan.declined': (e) => `${e.otherPerson.firstName} can't lend the ${e.loan.toolName} for ${e.loan.startDate} to ${e.loan.endDate}. Maybe another neighbor can.`,\n  'loan.cancelled': (e) => `${e.otherPerson.firstName} cancelled their request for your ${e.loan.toolName}.`,\n  'loan.returned': (e) => `${e.otherPerson.firstName} marked the ${e.loan.toolName} as returned. Thanks for bringing it back!`,\n};\n\nconst event = $input.first().json.event;\nconst write = MESSAGES[event.type];\nif (!write) throw new Error(`Unknown LendLoop event type: ${event.type}`); // fails the run, so the error workflow reports it\nreturn [{ json: { eventId: event.eventId, to: event.recipient, text: `Hi ${event.recipient.firstName}, ${write(event)}` } }];\n"
+        "jsCode": "// Turns the event into a short, friendly message. Only first names, the tool and dates are used.\nconst MESSAGES = {\n  'loan.requested': (e) => `${e.otherPerson.firstName} would like to borrow your ${e.loan.toolName} from ${e.loan.startDate} to ${e.loan.endDate}. Open LendLoop to approve or decline.`,\n  'loan.approved': (e) => `${e.otherPerson.firstName} approved your request for the ${e.loan.toolName}. It's yours from ${e.loan.startDate}; please return it by ${e.loan.endDate}.`,\n  'loan.declined': (e) => `${e.otherPerson.firstName} can't lend the ${e.loan.toolName} for ${e.loan.startDate} to ${e.loan.endDate}. Maybe another neighbor can.`,\n  'loan.cancelled': (e) => `${e.otherPerson.firstName} cancelled their request for your ${e.loan.toolName}.`,\n  'loan.returned': (e) => `${e.otherPerson.firstName} marked the ${e.loan.toolName} as returned. Thanks for bringing it back!`,\n};\n\nconst event = $input.first().json.event;\nconst write = MESSAGES[event.type];\nif (!write) throw new Error(`Unknown LendLoop event type: ${event.type}`); // fails the run, so the error workflow reports it\nreturn [{ json: { eventId: event.eventId, type: event.type, to: event.recipient, text: `Hi ${event.recipient.firstName}, ${write(event)}` } }];\n"
       },
       "id": "aa0823b7-2029-5259-a3d3-7fce045ff3d8",
       "name": "Write message",
@@ -165,7 +165,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Mock delivery: logs the message (CODE_ENABLE_STDOUT=true prints it in the n8n container logs).\n// In production, replace this node with an Email or Slack node; nothing else changes.\nfor (const item of $input.all()) {\n  console.log(`[LendLoop notification] to ${item.json.to.role} ${item.json.to.firstName}: ${item.json.text}`);\n}\nreturn $input.all();\n"
+        "jsCode": "// Keep message contents out of container logs.\nfor (const item of $input.all()) {\n  const { eventId, type } = item.json;\n  console.log(JSON.stringify({ eventId, type, outcome: \"mock_sent\" }));\n}\nreturn $input.all();\n"
       },
       "id": "ab00dabd-9292-5003-a644-0556d04b1af5",
       "name": "Send notification (mock: log)",
