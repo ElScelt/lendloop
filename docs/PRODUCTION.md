@@ -13,10 +13,10 @@ LendLoop is built to be small and easy to read. Before real neighbors use it, I 
 - **Alerting:** the error workflow should post to an on-call Slack channel or a pager, not a log.
   Add a Convex cron that alerts when `notifications` rows stay `failed` or `pending` too long.
 - **Secret rotation:** add a key id header so two secrets can be valid while one is replaced.
-- **Replay protection on Convex:** the 5-minute window plus idempotent reminder keys make replays
-  harmless today. For stronger protection, store each incoming `x-lendloop-event-id` and refuse repeats.
-- **Large numbers:** the overdue endpoint returns at most 100 loans per run. Add a cursor so n8n
-  pages through all of them.
+- **Replay protection:** store incoming event IDs to detect repeated requests within the
+  five-minute window. Use provider idempotency keys to handle a send followed by a failed write-back.
+- **Large runs:** Convex reads pages of 100 and returns one combined response. Have n8n request
+  a page at a time to limit response size and avoid timeouts.
 
 ## App and data
 
