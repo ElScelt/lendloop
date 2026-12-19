@@ -4,18 +4,21 @@ import { internal } from "./_generated/api";
 import { internalAction, internalMutation, internalQuery } from "./_generated/server";
 import { NOTIFICATION_RETRY } from "./model/constants";
 import { deliverToN8n } from "./model/delivery";
-import { buildLoanEvent, type LoanEvent } from "./model/notifications";
+import { notificationSources, type LoanEvent } from "./model/notifications";
 import type { NotificationStatus } from "./model/validators";
 
 export const send = internalAction({
   args: { notificationId: v.id("notifications") },
   handler: async (ctx, { notificationId }) => {
-    const event: LoanEvent | null = await ctx.runQuery(internal.notifications.getPendingEvent, {
+    const event: LoanEvent | string | null = await ctx.runQuery(internal.notifications.getPendingEvent, {
       notificationId,
     });
     if (event === null) return; // already sent or given up
 
-    const outcome = await deliverToN8n(event.eventId, event, Date.now());
+    const outcome =
+      typeof event === "string"
+        ? { isDelivered: false, canRetry: false, error: event }
+        : await deliverToN8n(event.eventId, event, Date.now());
     await ctx.runMutation(internal.notifications.recordAttempt, { notificationId, ...outcome });
   },
 });
@@ -25,12 +28,9 @@ export const getPendingEvent = internalQuery({
   handler: async (ctx, { notificationId }) => {
     const notification = await ctx.db.get("notifications", notificationId);
     if (notification?.status !== "pending") return null;
-    const loan = await ctx.db.get("loans", notification.loanId);
-    if (loan === null) return null;
-    const lender = await ctx.db.get("users", loan.lenderId);
-    const borrower = await ctx.db.get("users", loan.borrowerId);
-    if (lender === null || borrower === null) return null;
-    return buildLoanEvent(notification.eventId, loan, lender, borrower);
+    const sources = await notificationSources(ctx, notification.loanId);
+    if (typeof sources === "string") return sources;
+    return notification.event ?? "Missing original notification snapshot";
   },
 });
 

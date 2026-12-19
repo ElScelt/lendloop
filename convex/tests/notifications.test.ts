@@ -1,3 +1,5 @@
+// Delivery, retries and failures for signed loan events.
+import { api } from "../_generated/api";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { WEBHOOK } from "../model/constants";
 import { verifySignedRequest } from "../model/webhooks";
@@ -90,5 +92,47 @@ describe("loan notifications to n8n", () => {
     expect(fetchMock).not.toHaveBeenCalled();
     expect(notification).toMatchObject({ status: "failed", attempts: 1 });
     expect(notification.lastError).toMatch(/N8N_WEBHOOK_URL/);
+  });
+});
+
+describe("queued loan events", () => {
+  it("retries the original request even after approval and a name change", async () => {
+    const t = setupBackend();
+    const lender = await signUp(t, "Mari");
+    const loanId = await requestLoan(await signUp(t, "Jaan"), await listTool(lender));
+    const fetchMock = stubN8nAnswers(500, 200, 200);
+
+    vi.runAllTimers();
+    await t.finishInProgressScheduledFunctions();
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    await lender.as.mutation(api.loans.approve, { loanId });
+    await t.run((ctx) => ctx.db.patch("users", lender.userId, { name: "Anna" }));
+    await t.finishAllScheduledFunctions(vi.runAllTimers);
+
+    const bodies = fetchMock.mock.calls.map(([, init]) => String(init?.body));
+    expect(bodies.filter((body) => body === bodies[0])).toHaveLength(2);
+    expect(JSON.parse(bodies[0])).toMatchObject({ type: "loan.requested", recipient: { firstName: "Mari" } });
+  });
+
+  it.each(["loan", "lender", "borrower"])("fails permanently for a missing %s", async (missing) => {
+    const t = setupBackend();
+    const lender = await signUp(t, "Mari");
+    const borrower = await signUp(t, "Jaan");
+    const loanId = await requestLoan(borrower, await listTool(lender));
+    const fetchMock = stubN8nAnswers();
+
+    await t.run(async (ctx) => {
+      if (missing === "loan") await ctx.db.delete("loans", loanId);
+      else await ctx.db.delete("users", missing === "lender" ? lender.userId : borrower.userId);
+    });
+    await t.finishAllScheduledFunctions(vi.runAllTimers);
+
+    expect(fetchMock).not.toHaveBeenCalled();
+    const row = await t.run((ctx) => ctx.db.query("notifications").unique());
+    expect(row).toMatchObject({
+      status: "failed",
+      attempts: 1,
+      lastError: expect.stringMatching(/missing/i),
+    });
   });
 });

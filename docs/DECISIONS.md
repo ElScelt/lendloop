@@ -253,3 +253,10 @@ Use a compact row for each loan on larger screens, with the status and dates tog
 ## 2026-12-19 · Form recovery
 
 On phones an error toast covered the Save button. Keep submission failures in the form so people can retry immediately and read the message until their next attempt. When a dialog has closed, keep the toast so the failure is still reported.
+
+## 2026-12-19 - Keep the original notification payload
+
+Store the signed message data when the loan changes. Rebuilding it at delivery time could
+notify the wrong person after an approval. Check that the loan and both people still exist
+before sending. Fail old pending rows without snapshots explicitly because the original
+names and message cannot be recovered reliably. Existing completed rows remain valid.

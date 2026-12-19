@@ -53,6 +53,25 @@ export default defineSchema({
   notifications: defineTable({
     eventId: v.string(), // "<loanId>:<status>", the same on every retry
     loanId: v.id("loans"),
+    // Older rows predate snapshots. Never reconstruct their messages from a later loan state.
+    event: v.optional(
+      v.object({
+        eventId: v.string(),
+        type: v.string(),
+        loan: v.object({
+          id: v.id("loans"),
+          toolName: v.string(),
+          startDate: v.string(),
+          endDate: v.string(),
+          status: loanStatus,
+        }),
+        recipient: v.object({
+          role: v.union(v.literal("lender"), v.literal("borrower")),
+          firstName: v.string(),
+        }),
+        otherPerson: v.object({ firstName: v.string() }),
+      }),
+    ),
     status: notificationStatus,
     attempts: v.number(),
     lastError: v.optional(v.string()),
