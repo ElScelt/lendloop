@@ -4,17 +4,22 @@ import { useConvexAuth, useMutation } from "convex/react";
 import { useEffect, useState } from "react";
 import { api } from "@convex/_generated/api";
 
-export function useStoreUserOnSignIn(): { isReady: boolean; hasFailed: boolean } {
-  const { isAuthenticated } = useConvexAuth();
+export type AccountStatus = "loading" | "ready" | "failed" | "notConnected";
+
+export function useStoreUserOnSignIn(): AccountStatus {
+  const { isLoading, isAuthenticated } = useConvexAuth();
   const storeUser = useMutation(api.users.store);
-  const [state, setState] = useState({ isReady: false, hasFailed: false });
+  const [storeResult, setStoreResult] = useState<"ready" | "failed" | null>(null);
 
   useEffect(() => {
     if (!isAuthenticated) return;
     storeUser({})
-      .then(() => setState({ isReady: true, hasFailed: false }))
-      .catch(() => setState({ isReady: false, hasFailed: true }));
+      .then(() => setStoreResult("ready"))
+      .catch(() => setStoreResult("failed"));
   }, [isAuthenticated, storeUser]);
 
-  return state;
+  if (isLoading) return "loading";
+  // Signed in with Clerk, but Convex did not accept the token: usually a setup problem.
+  if (!isAuthenticated) return "notConnected";
+  return storeResult ?? "loading";
 }

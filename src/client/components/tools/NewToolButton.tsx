@@ -4,6 +4,7 @@ import { useMutation } from "convex/react";
 import { Plus } from "lucide-react";
 import { useState } from "react";
 import { api } from "@convex/_generated/api";
+import type { ToolInput } from "@convex/model/validators";
 import { useMutationAction } from "@/client/hooks/useMutationAction";
 import { Button } from "../ui/Button";
 import { Dialog } from "../ui/Dialog";
@@ -12,6 +13,11 @@ import { EMPTY_TOOL, ToolForm } from "./ToolForm";
 export function NewToolButton() {
   const [open, setOpen] = useState(false);
   const createTool = useMutationAction(useMutation(api.tools.create), "Your tool is listed");
+
+  async function saveTool(values: ToolInput) {
+    const didSave = await createTool.run(values);
+    if (didSave) setOpen(false);
+  }
 
   return (
     <>
@@ -29,7 +35,7 @@ export function NewToolButton() {
           submitLabel="List tool"
           isPending={createTool.isPending}
           onCancel={() => setOpen(false)}
-          onSubmit={async (values) => (await createTool.run(values)) && setOpen(false)}
+          onSubmit={saveTool}
         />
       </Dialog>
     </>

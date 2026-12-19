@@ -15,6 +15,11 @@ export function EditToolButton({ toolId, values }: { toolId: Id<"tools">; values
   const [open, setOpen] = useState(false);
   const updateTool = useMutationAction(useMutation(api.tools.update), "Changes saved");
 
+  async function saveChanges(next: ToolInput) {
+    const didSave = await updateTool.run({ toolId, ...next });
+    if (didSave) setOpen(false);
+  }
+
   return (
     <>
       <Button size="sm" variant="ghost" icon={<Pencil aria-hidden />} onClick={() => setOpen(true)}>
@@ -26,7 +31,7 @@ export function EditToolButton({ toolId, values }: { toolId: Id<"tools">; values
           submitLabel="Save changes"
           isPending={updateTool.isPending}
           onCancel={() => setOpen(false)}
-          onSubmit={async (next) => (await updateTool.run({ toolId, ...next })) && setOpen(false)}
+          onSubmit={saveChanges}
         />
       </Dialog>
     </>
